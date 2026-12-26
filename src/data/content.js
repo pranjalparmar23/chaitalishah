@@ -41,13 +41,6 @@ export const reviews=[
  {n:'Mom, with Chaitali for 1.5 years',w:'Parent of a young learner',t:'Learning was unstructured and activities felt like a big task. Now we have a proper routine, he loves the activities and wants to discover new things.'},
  {n:'Level 1 mom',w:'Royal School group',t:'My child’s confidence and learning habits improved. I enjoyed the sessions and learned new concepts and tricks myself. Thank you to all the mentors.'},
  {n:'A student from Bonus Batch 1',w:'Shy speaker, now confident',t:'I was very shy to speak in class, even when I was prepared. I tried it here and improved myself.'}];
-export const chapters=[
- {t:'Five years ago',d:'I was in Navi Mumbai, training kids offline and working online across India. A simple life with one belief: brain development matters from the very beginning, from birth.'},
- {t:'The hard part',d:'Believing it and doing it are two different things. As a new mom I felt lost. What do I start with? When do I start? When do I switch to something new?'},
- {t:'Learning at home, first',d:'I read research papers, studied many live programs and worked with a right brain brand. Everything I learned, I tried with my own son first. Only when I saw it work did I feel ready to teach other parents.'},
- {t:'My biggest mistake',d:'I started when he was about 5 months old and learned some techniques late. So now I tell every parent: you don’t need to wait, and you don’t need to look back. Start where your child is today.'},
- {t:'What changed',d:'My 7-pillar framework: a 7-day plan that covers every pillar and resets every 7 days. I used to think a parent had to be smart enough to figure it all out. Now I believe that if a parent follows a system, they can get the result they want.'},
- {t:'Why I do this',d:'It helped my son a lot. Over 6 years I have helped 1,000+ kids, and they love learning this way: structured, playful, without being bombarded with facts. Next, I want to help moms do the same at home.'}];
 export const values=[
  {i:'repeat',t:'Consistency over intensity',d:'Small daily habits, like one set of flashcards and one new activity, beat big occasional efforts.'},
  {i:'leaf',t:'Structure without pressure',d:'A clear plan for parents, never a classroom at home and never a pile of facts for a child.'},
