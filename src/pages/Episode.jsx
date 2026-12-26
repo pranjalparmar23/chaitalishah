@@ -69,7 +69,7 @@ export default function Episode() {
       </section>
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <SectionHead title="You might also enjoy" numbered={false} />
+          <SectionHead title="You might also enjoy" />
           <div className="sgrid">
             {reels
               .filter((x) => x !== reel)

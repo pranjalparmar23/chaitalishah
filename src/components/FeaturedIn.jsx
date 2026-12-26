@@ -1,10 +1,11 @@
 import Icon from './Icon.jsx'
 import { associations } from '../data/content.js'
 import msfi from '../assets/logos/msfi.png'
+import rbt from '../assets/logos/right-brainy-tots.jpg'
 import brainCarnival from '../assets/logos/brain-carnival.jpg'
 import sanatanSanskar from '../assets/logos/sanatan-sanskar.jpg'
 
-const LOGOS = { msfi, brainCarnival, sanatanSanskar }
+const LOGOS = { msfi, rbt, brainCarnival, sanatanSanskar }
 
 function Item({ item, hidden }) {
   const src = item.logo ? LOGOS[item.logo] : null

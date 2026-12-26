@@ -80,7 +80,7 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-          <SectionHead badge="The Vision" title={site.vision} className="ctr vis" />
+          <SectionHead badge="The Vision" title={site.vision} className="vis" />
           <div className="bento">
             {site.cards.map((c, i) => (
               <article key={c.k} className={`bx bx${i + 1}`}>
@@ -105,9 +105,7 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <div style={{ textAlign: 'center' }}>
-            <ViewAll to="/about">Learn more about my journey</ViewAll>
-          </div>
+          <ViewAll to="/about">Learn more about my journey</ViewAll>
         </div>
       </section>
 
@@ -135,7 +133,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec assoc-sec">
         <div className="wrap">
           <FeaturedIn />
         </div>

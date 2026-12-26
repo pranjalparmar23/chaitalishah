@@ -59,15 +59,13 @@ button{font:inherit;color:inherit}
 .btn-w{background:#fff;color:var(--o900)}.btn-w:hover{background:var(--s100);transform:translateY(-2px)}
 .btn-gw{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}.btn-gw:hover{background:#fff;color:var(--o900);transform:translateY(-2px)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.more{display:inline-flex;align-items:center;gap:8px;font-weight:800;margin-top:28px;color:var(--o800);border-bottom:2px solid var(--s400);padding-bottom:2px}
+.more-row{display:flex;justify-content:center;margin-top:clamp(22px,3vw,32px)}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--o800);border-bottom:2px solid var(--s400);padding-bottom:2px}
 .more .arr{transition:transform .25s}.more:hover .arr{transform:translateX(6px)}
 
 /* ---------- section head ---------- */
-main{counter-reset:s}
-.shead{max-width:820px;margin-bottom:clamp(26px,4vw,46px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.shead.ctr{margin-inline:auto;align-items:center;text-align:center}
+.shead{max-width:820px;margin:0 auto clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
 .shead.vis{max-width:900px}.shead.vis .t-display{font-size:clamp(1.5rem,3vw,2.35rem);line-height:1.25}
-.sec .shead .badge.num::before{counter-increment:s;content:"0" counter(s);font-weight:800;color:var(--o600);padding-right:8px;margin-right:2px;border-right:1px solid rgba(89,101,79,.4)}
 
 /* ---------- NAV ---------- */
 .nv{position:sticky;top:0;z-index:50;background:rgba(246,247,242,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--s200)}
@@ -375,3 +373,8 @@ main{counter-reset:s}
   .days{gap:6px}.days span{width:38px;height:38px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* consistent vertical rhythm: a CTA band sits right under the previous section's bottom padding,
+   and the logo strip hugs the band below it */
+.cta-sec{padding-top:0}
+.assoc-sec{padding-bottom:clamp(28px,3.5vw,44px)}

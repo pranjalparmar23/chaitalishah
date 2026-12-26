@@ -3,7 +3,7 @@ import Btn from './Btn.jsx'
 
 export default function CtaBand() {
   return (
-    <section className="sec">
+    <section className="sec cta-sec">
       <div className="wrap">
         <div className="ctaband">
           <Sprig style={{ left: -30, bottom: -40, width: 220 }} />

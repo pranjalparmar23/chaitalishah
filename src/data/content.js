@@ -63,9 +63,9 @@ export const associations=[
  {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org
  {name:'World Memory Championship',logo:null}, // TODO: add the official logo
  {name:'National Memory Championship',logo:null}, // TODO: add the official logo
- {name:'Right Brainy Tots®',logo:null}, // TODO: add the brand logo
+ {name:'Right Brainy Tots®',logo:'rbt'},
  {name:'Brain Carnival',logo:'brainCarnival'},
  {name:'Sanatan Sanskar',logo:'sanatanSanskar'}];
 export const covers=[['#d9ddcf','#626c54','#323a2b'],['#c8ccbe','#59654f','#2a3124'],['#b6beaf','#6b7560','#323a2b'],['#e6e9de','#838b74','#46503d'],['#c8ccbe','#46503d','#2a3124']];
 export const nodeColors=['#323a2b','#3d4734','#46503d','#59654f','#626c54','#6b7560','#737d66'];
-export const legalLinks=[['Privacy Policy (Calendly)','https://calendly.com/privacy'],['Terms (Calendly)','https://calendly.com/terms']]; // bookings are handled by Calendly
+export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Terms','https://calendly.com/terms']]; // bookings are handled by Calendly
