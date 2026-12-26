@@ -7,7 +7,7 @@ import SectionHead from '../components/SectionHead.jsx'
 import Socials from '../components/Socials.jsx'
 import RoadmapArt from '../components/RoadmapArt.jsx'
 import portrait from '../assets/portrait-about.jpg'
-import { site, values, MEMBER_URL, CONTACT_EMAIL } from '../data/content.js'
+import { site, values, MEMBER_URL } from '../data/content.js'
 import { aboutIntro, story, journey, finale, purpose, future } from '../data/about.js'
 
 // One stop on the My Journey timeline. The first paragraphs show; the rest opens with "Read more".
@@ -248,9 +248,6 @@ export default function About() {
               )}
             </div>
             <Socials style={{ justifyContent: 'center', marginTop: 24 }} />
-            <p className="ctamail">
-              Prefer email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-            </p>
           </div>
         </div>
       </section>
