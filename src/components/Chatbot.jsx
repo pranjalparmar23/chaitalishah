@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Answer from './ChatAnswers.jsx'
-import { CHIPS, findIntent } from '../chatbot/intents.js'
+import { CHIPS, findIntent, followUps } from '../chatbot/intents.js'
+import { AGE_CHIPS, parseAge, recommend } from '../chatbot/programmes.js'
 import { isValidEmail, sendLead } from '../chatbot/email.js'
 import { LEAD_ENDPOINT } from '../data/content.js'
 import heroImg from '../assets/hero.jpg'
@@ -30,6 +31,9 @@ export default function Chatbot() {
   const [draft, setDraft] = useState('')
   const [stage, setStage] = useState('email') // 'email' first, then 'chat'
   const [error, setError] = useState('')
+  const [suggest, setSuggest] = useState([]) // quick replies under the conversation
+  const mode = useRef('normal') // 'age' while waiting for the child's age
+  const session = useRef(0) // bumped on New chat so late timers and sends are ignored
   const started = useRef(false)
   const nextId = useRef(0)
   const bodyRef = useRef(null)
@@ -38,7 +42,8 @@ export default function Chatbot() {
   const timers = useRef([])
 
   const later = (fn, ms) => {
-    const t = setTimeout(fn, ms)
+    const s = session.current
+    const t = setTimeout(() => s === session.current && fn(), ms)
     timers.current.push(t)
   }
 
@@ -83,15 +88,48 @@ export default function Chatbot() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
+  const newChat = () => {
+    session.current += 1
+    timers.current.forEach(clearTimeout)
+    timers.current.length = 0
+    mode.current = 'normal'
+    setTyping(false)
+    setStage('email')
+    setSuggest([])
+    setError('')
+    setDraft('')
+    setMessages([{ id: nextId.current++, who: 'b', body: EMAIL_ASK }])
+    later(() => inputRef.current?.focus(), 100)
+  }
+
   const ask = (q) => {
     const text = q.trim()
     if (typing || !text) return
     push('u', text)
     setTyping(true)
-    const id = findIntent(text)
+    let id
+    let data
+    if (mode.current === 'age') {
+      const a = parseAge(text)
+      const other = findIntent(text)
+      if (a) {
+        mode.current = 'normal'
+        id = 'recommend'
+        data = { a, stages: recommend(a) }
+      } else if (other !== 'fallback' && other !== 'programme') {
+        mode.current = 'normal'
+        id = other
+      } else {
+        id = 'ageRetry'
+      }
+    } else {
+      id = findIntent(text)
+      if (id === 'programme') mode.current = 'age'
+    }
     later(() => {
       setTyping(false)
-      push('b', <Answer id={id} />)
+      push('b', <Answer id={id} data={data} />)
+      setSuggest(id === 'programme' || id === 'ageRetry' ? AGE_CHIPS : followUps(id))
     }, 650)
   }
 
@@ -102,6 +140,7 @@ export default function Chatbot() {
       push('b', note)
       push('b', WELCOME)
       setStage('chat')
+      setSuggest(CHIPS)
       later(() => inputRef.current?.focus(), 100)
     }, 600)
   }
@@ -117,7 +156,9 @@ export default function Chatbot() {
     setDraft('')
     push('u', v)
     setTyping(true)
+    const s = session.current
     const sent = await sendLead(LEAD_ENDPOINT, v)
+    if (s !== session.current) return
     setTyping(false)
     if (!LEAD_ENDPOINT) goToChat('Thanks!')
     else if (sent) goToChat('Thank you, Chaitali will connect with you by email.')
@@ -169,6 +210,13 @@ export default function Chatbot() {
             <b>Brainy Tots Assistant</b>
             <small>Here to help, 24/7</small>
           </div>
+          <button className="cb-new" aria-label="Start a new chat" title="New chat" onClick={newChat}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" />
+            </svg>
+            <span>New chat</span>
+          </button>
           <button
             className="cb-x"
             aria-label="Close chat"
@@ -202,7 +250,7 @@ export default function Chatbot() {
           )}
           {open &&
             stage === 'chat' &&
-            CHIPS.map((c) => (
+            suggest.map((c) => (
               <button type="button" key={c} onClick={() => ask(c)}>
                 {c}
               </button>
