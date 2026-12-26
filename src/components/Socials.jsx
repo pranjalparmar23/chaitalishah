@@ -1,11 +1,12 @@
+import BrandIcon from './BrandIcon.jsx'
 import { socials } from '../data/content.js'
 
 export default function Socials({ style }) {
   return (
     <div className="soc" style={style}>
-      {socials.map(([short, name, url]) => (
-        <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}>
-          {short}
+      {socials.map(([icon, name, url]) => (
+        <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
+          <BrandIcon name={icon} />
         </a>
       ))}
     </div>

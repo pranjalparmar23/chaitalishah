@@ -1,6 +1,6 @@
 # Chaitali Shah · Portfolio
 
-The personal brand website of **Chaitali Shah**, founder of **Right Brainy Tots®** and creator of the **Right Brain Ritual Method**, a 7-pillar framework that turns 15 minutes a day into whole-child brain development for children, parents and educators.
+The personal brand website of **Chaitali Shah**, founder of **Right Brainy Tots®** and creator of a 7-pillar framework that turns 15 minutes a day into whole-child brain development for children, parents and educators.
 
 Chaitali holds an MBA in HR and has worked in brain development for 6+ years. She has trained 1,000+ children, is an Executive Member of the Memory Sports Federation of India, and has served as an Official Arbiter at the World Memory Championship (2023 and 2025) and the National Memory Championship (2024). The site tells her story, shows her work, and invites parents to book a free 20-minute clarity call.
 
@@ -55,7 +55,7 @@ npm run preview    # serve the production build locally
 | Chatbot questions and answers | `src/chatbot/intents.js` and `src/components/ChatAnswers.jsx` |
 | Photos | `src/assets/` |
 
-To change wording, a link or a stat, edit `src/data/content.js`. The booking link currently points to Chaitali's Instagram; swap `BOOK_URL` for a Calendly or WhatsApp link when ready.
+To change wording, a link or a stat, edit `src/data/content.js`. Every "free 20-min call" button uses `BOOK_URL`, which points to Chaitali's Calendly page.
 
 ## Branches and release flow
 

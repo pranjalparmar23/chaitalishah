@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Socials from './Socials.jsx'
-import { site, BOOK_URL } from '../data/content.js'
+import { site, BOOK_URL, legalLinks } from '../data/content.js'
 
 export default function Footer() {
   return (
@@ -43,8 +43,13 @@ export default function Footer() {
           <div>
             <h4>Legal</h4>
             <ul>
-              <li>Privacy Policy</li>
-              <li>Terms</li>
+              {legalLinks.map(([label, url]) => (
+                <li key={label}>
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

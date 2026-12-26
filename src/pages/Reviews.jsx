@@ -1,3 +1,4 @@
+import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
 import CtaBand from '../components/CtaBand.jsx'
@@ -9,7 +10,7 @@ export default function Reviews() {
       <section className="phead">
         <Sprig style={{ right: -20, top: -20, width: 220, transform: 'rotate(200deg)' }} />
         <div className="wrap">
-          <span className="badge">Reviews</span>
+          <Badge icon="star">Loved by Parents</Badge>
           <h1 className="t-hero sm">Trusted by parents and children</h1>
           <p className="t-lg muted">Kind words from moms and students who have learned with me.</p>
         </div>

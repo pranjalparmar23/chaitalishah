@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import SeriesCard from '../components/SeriesCard.jsx'
-import { reels } from '../data/content.js'
+import PregnancyCard from '../components/PregnancyCard.jsx'
+import SectionHead from '../components/SectionHead.jsx'
+import { reels, pregnancySeries } from '../data/content.js'
 import { coverStyle } from '../lib/helpers.js'
 
 const TABS = ['All', 'My Story', 'Parent Questions', '1-Minute Fixes', 'Behind the Scenes']
@@ -25,10 +28,7 @@ export default function Series() {
       <section className="phead">
         <Sprig style={{ right: -20, top: -20, width: 220, transform: 'rotate(200deg)' }} />
         <div className="wrap">
-          <span className="badge">
-            <Icon name="play" />
-            Series
-          </span>
+          <Badge icon="play">Learn With Me</Badge>
           <h1 className="t-hero sm">Watch &amp; Learn</h1>
           <p className="t-lg muted">
             30 short reels in three takes: my story, your questions answered, and real results. Start anywhere, or
@@ -37,8 +37,24 @@ export default function Series() {
           <span className="count">30 reels · 3 takes</span>
         </div>
       </section>
-      <section className="sec" style={{ paddingTop: 34 }}>
+      <section className="sec" style={{ paddingBottom: 0 }}>
         <div className="wrap">
+          <SectionHead
+            badge="Pregnancy Series"
+            icon="heart"
+            title="The Pregnancy Series"
+            sub="7 videos on how a mother’s habits shape her baby’s brain"
+          />
+          <div className="sgrid">
+            {pregnancySeries.map((r) => (
+              <PregnancyCard key={r.n} reel={r} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="sec">
+        <div className="wrap">
+          <SectionHead title="More from the series" />
           <div className="filters" role="group" aria-label="Filter reels">
             {TABS.map((f) => (
               <button
@@ -56,8 +72,6 @@ export default function Series() {
             <Link className="feat" to={`/episode/${FEATURED.n}`}>
               <div className="cwrap">
                 <div className="cover" style={coverStyle(0)}>
-                  <span className="new">LATEST</span>
-                  <span className="rn">03</span>
                   <span className="play" style={{ width: 72, height: 72 }}>
                     <Icon name="play" />
                   </span>
