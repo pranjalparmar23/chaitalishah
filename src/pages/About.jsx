@@ -130,7 +130,6 @@ export default function About() {
             badge="My Journey"
             icon="sprout"
             title="A journey of learning, discovering and transforming young minds"
-            sub="1992 – December 2026"
           />
           <ol className="tl">
             {journey.map((c, i) => (
