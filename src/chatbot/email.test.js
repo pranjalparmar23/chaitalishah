@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildSummary, isValidEmail, sendLead } from './email.js'
+import { buildSummary, interpretReply, isValidEmail, sendLead } from './email.js'
 
 describe('chat email step', () => {
   it('accepts normal addresses', () => {
@@ -14,7 +14,16 @@ describe('chat email step', () => {
   })
 
   it('sends nothing when no endpoint is configured', async () => {
-    expect(await sendLead('', { email: 'mom@example.com' })).toBe(false)
+    expect(await sendLead('', { email: 'mom@example.com' })).toEqual({ ok: false, reason: 'off' })
+  })
+
+  it('does not treat a FormSubmit "needs activation" reply as sent', () => {
+    const body = JSON.stringify({ success: 'false', message: "This form needs Activation. We've sent you an email" })
+    expect(interpretReply(200, body)).toEqual({ ok: false, reason: 'activation' })
+    expect(interpretReply(200, JSON.stringify({ success: 'true', message: 'sent' }))).toEqual({ ok: true })
+    expect(interpretReply(200, JSON.stringify({ success: true }))).toEqual({ ok: true })
+    expect(interpretReply(500, 'oops')).toEqual({ ok: false, reason: 'rejected' })
+    expect(interpretReply(200, 'ok')).toEqual({ ok: true })
   })
 
   it('builds a readable summary for Chaitali', () => {

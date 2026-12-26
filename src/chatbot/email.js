@@ -4,22 +4,44 @@ export function isValidEmail(value) {
   return v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
 }
 
-// Posts a message to the configured form-service endpoint (Formspree style: JSON in, inbox out).
-// Resolves true only when the endpoint accepted it. With no endpoint nothing is sent anywhere.
-// `keepalive` lets a send finish while the page is closing.
-export async function sendLead(endpoint, fields, { keepalive = false } = {}) {
-  if (!endpoint) return false
+// Works out what a form service's reply means. FormSubmit answers HTTP 200 even when it did NOT send the
+// message (for example "This form needs Activation"), so the body has to be read, not just the status.
+// Returns { ok: true } or { ok: false, reason: 'activation' | 'rejected' }.
+export function interpretReply(status, bodyText) {
+  let body = null
   try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ source: 'Website chatbot', ...fields }),
-      keepalive,
-    })
-    return res.ok
+    body = JSON.parse(bodyText)
   } catch {
-    return false
+    // not JSON: fall back to the status alone
   }
+  if (body && typeof body === 'object' && 'success' in body) {
+    if (String(body.success) === 'true') return { ok: true }
+    return { ok: false, reason: /activat/i.test(String(body.message)) ? 'activation' : 'rejected' }
+  }
+  return status >= 200 && status < 300 ? { ok: true } : { ok: false, reason: 'rejected' }
+}
+
+// Posts a message to the configured form-service endpoint (Formspree style: JSON in, inbox out).
+// Resolves { ok, reason }. With no endpoint nothing is sent anywhere. It never waits longer than
+// `timeoutMs` for an answer (the service can be slow), but the request itself is not cancelled.
+// `keepalive` lets a send finish while the page is closing.
+export async function sendLead(endpoint, fields, { keepalive = false, timeoutMs = 7000 } = {}) {
+  if (!endpoint) return { ok: false, reason: 'off' }
+  const request = (async () => {
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ source: 'Website chatbot', ...fields }),
+        keepalive,
+      })
+      return interpretReply(res.status, await res.text())
+    } catch {
+      return { ok: false, reason: 'network' }
+    }
+  })()
+  const timeout = new Promise((resolve) => setTimeout(() => resolve({ ok: false, reason: 'timeout' }), timeoutMs))
+  return Promise.race([request, timeout])
 }
 
 const TOPIC_LABELS = {

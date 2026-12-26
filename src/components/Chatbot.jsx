@@ -3,7 +3,7 @@ import Answer from './ChatAnswers.jsx'
 import { CHIPS, findIntent, followUps } from '../chatbot/intents.js'
 import { AGE_CHIPS, parseAge, recommend } from '../chatbot/programmes.js'
 import { buildSummary, isValidEmail, sendLead } from '../chatbot/email.js'
-import { LEAD_ENDPOINT } from '../data/content.js'
+import { BOOK_URL, LEAD_ENDPOINT } from '../data/content.js'
 import { future } from '../data/about.js'
 import heroImg from '../assets/hero.jpg'
 
@@ -20,10 +20,10 @@ const EMAIL_ASK = (
   </>
 )
 
-const WELCOME = (
+// `lead` matches what just happened, so the line after a failure never says "thank you" as if it worked.
+const WELCOME = (lead) => (
   <>
-    Lovely, thank you! Ask me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity
-    call.
+    {lead} {lead.endsWith(',') ? 'ask' : 'Ask'} me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity call.
   </>
 )
 
@@ -172,12 +172,12 @@ export default function Chatbot() {
     }, 650)
   }
 
-  const goToChat = (note) => {
+  const goToChat = (note, lead = 'Lovely, thank you!') => {
     setTyping(true)
     later(() => {
       setTyping(false)
       push('b', note)
-      push('b', WELCOME)
+      push('b', WELCOME(lead))
       setStage('chat')
       setSuggest(CHIPS)
       later(() => inputRef.current?.focus(), 100)
@@ -196,17 +196,24 @@ export default function Chatbot() {
     push('u', v)
     setTyping(true)
     const s = session.current
-    const sent = await sendLead(LEAD_ENDPOINT, {
+    const result = await sendLead(LEAD_ENDPOINT, {
       _subject: 'Chatbot: new visitor email',
       email: v,
       message: `${v} opened the chatbot and shared their email.`,
     })
     if (s !== session.current) return
     setTyping(false)
-    if (sent) log.current = { email: v, events: [], sent: 0 }
+    if (result.ok) log.current = { email: v, events: [], sent: 0 }
     if (!LEAD_ENDPOINT) goToChat('Thanks!')
-    else if (sent) goToChat('Thank you, Chaitali will connect with you by email.')
-    else goToChat('I couldn’t send your email just now. You can book a call with Chaitali anytime.')
+    else if (result.ok) goToChat('Thank you, Chaitali will connect with you by email.')
+    else {
+      goToChat(
+        <>
+          I couldn’t pass your email to Chaitali just now. You can still <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call with her</a> anytime.
+        </>,
+        'In the meantime,',
+      )
+    }
   }
 
   const skipEmail = () => {
