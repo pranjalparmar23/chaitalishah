@@ -1,18 +1,38 @@
 import Icon from './Icon.jsx'
 import { associations } from '../data/content.js'
+import msfi from '../assets/logos/msfi.png'
+import brainCarnival from '../assets/logos/brain-carnival.jpg'
+import sanatanSanskar from '../assets/logos/sanatan-sanskar.jpg'
+
+const LOGOS = { msfi, brainCarnival, sanatanSanskar }
+
+function Item({ item, hidden }) {
+  const src = item.logo ? LOGOS[item.logo] : null
+  return (
+    <span className="assoc" aria-hidden={hidden ? 'true' : undefined}>
+      {src ? (
+        <img className="alogo" src={src} alt={hidden ? '' : `${item.name} logo`} />
+      ) : (
+        <span className="alogo ph-logo">
+          <Icon name="award" />
+        </span>
+      )}
+      {item.name}
+    </span>
+  )
+}
 
 export default function FeaturedIn() {
-  const items = [...associations, ...associations]
   return (
     <div className="featuredin">
       <span className="lbl">Proudly associated with</span>
       <div className="logos">
         <div className="track">
-          {items.map((m, i) => (
-            <span key={i} aria-hidden={i >= associations.length ? 'true' : undefined}>
-              <Icon name="award" />
-              {m}
-            </span>
+          {associations.map((a) => (
+            <Item key={a.name} item={a} />
+          ))}
+          {associations.map((a) => (
+            <Item key={`${a.name}-2`} item={a} hidden />
           ))}
         </div>
       </div>

@@ -58,7 +58,14 @@ export const achievementGroups=[
   {i:'spark',t:'Certified Phonics Trainer and Memory Trainer',d:'Memory, phonics and early learning, taught with a structured system.',y:'Certified'},
   {i:'heart',t:'Certified Garbha Sanskar Trainer',d:'Educational programs for parents of 0 to 3 year olds, doable from home.',y:'0–3 yrs'},
   {i:'party',t:'Brain Carnival',d:'A community event for Nagher Samaj where children learn by playing and experimenting.',y:'Community'}]}];
-export const socials=[['IG','Instagram','https://www.instagram.com/chaittali_shahh'],['f','Facebook','https://www.facebook.com/chaitalikothari'],['X','X','https://x.com/Chaittalishahh'],['@','Threads','https://www.threads.com/@chaittali_shahh'],['P','Pinterest','https://www.pinterest.com/chaitalishah25/'],['in','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['▶','YouTube','https://youtube.com/@chaitalikothari478']];
-export const associations=['Memory Sports Federation of India','World Memory Championship','National Memory Championship','Right Brainy Tots®','Brain Carnival'];
+export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478']];
+export const associations=[
+ {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org
+ {name:'World Memory Championship',logo:null}, // TODO: add the official logo
+ {name:'National Memory Championship',logo:null}, // TODO: add the official logo
+ {name:'Right Brainy Tots®',logo:null}, // TODO: add the brand logo
+ {name:'Brain Carnival',logo:'brainCarnival'},
+ {name:'Sanatan Sanskar',logo:'sanatanSanskar'}];
 export const covers=[['#d9ddcf','#626c54','#323a2b'],['#c8ccbe','#59654f','#2a3124'],['#b6beaf','#6b7560','#323a2b'],['#e6e9de','#838b74','#46503d'],['#c8ccbe','#46503d','#2a3124']];
 export const nodeColors=['#323a2b','#3d4734','#46503d','#59654f','#626c54','#6b7560','#737d66'];
+export const legalLinks=[['Privacy Policy (Calendly)','https://calendly.com/privacy'],['Terms (Calendly)','https://calendly.com/terms']]; // bookings are handled by Calendly
