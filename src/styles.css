@@ -491,7 +491,7 @@ button{font:inherit;color:inherit}
 @media (max-width:860px){
   .story{grid-template-columns:1fr}
   .tl::before{left:27px;transform:none}
-  .tl-item{grid-template-columns:56px 1fr;column-gap:18px}
+  .tl-item{grid-template-columns:56px 1fr;column-gap:18px;row-gap:14px}
   .tl-node{grid-column:1;justify-self:start}
   .tl-item.left .tcard,.tl-item.right .tcard{grid-column:2;grid-row:1}
   .tl-item.left .taside,.tl-item.right .taside{grid-column:2;grid-row:2;padding:0;position:static}
