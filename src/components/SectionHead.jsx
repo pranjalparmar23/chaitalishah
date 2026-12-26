@@ -1,7 +1,9 @@
-export default function SectionHead({ badge, title, sub, className = '' }) {
+import Badge from './Badge.jsx'
+
+export default function SectionHead({ badge, icon, title, sub, className = '' }) {
   return (
     <div className={`shead ${className}`.trim()}>
-      {badge && <span className="badge">{badge}</span>}
+      {badge && <Badge icon={icon}>{badge}</Badge>}
       <h2 className="t-display">{title}</h2>
       {sub && <p className="t-lg muted">{sub}</p>}
     </div>

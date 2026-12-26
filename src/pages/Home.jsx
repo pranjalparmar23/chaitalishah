@@ -80,7 +80,7 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-          <SectionHead badge="The Vision" title={site.vision} className="vis" />
+          <SectionHead badge="Why I Do This" icon="heart" title={site.vision} className="vis" />
           <div className="bento">
             {site.cards.map((c, i) => (
               <article key={c.k} className={`bx bx${i + 1}`}>
@@ -107,7 +107,7 @@ export default function Home() {
 
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <SectionHead badge="Watch & Learn" title="Follow the series, one step at a time" />
+          <SectionHead badge="Learn With Me" icon="play" title="Follow the series, one step at a time" />
           <div className="hs">
             {reels.slice(0, 6).map((s, i) => (
               <SeriesCard key={s.n} reel={s} index={i} latest={i === 0} />
@@ -119,7 +119,7 @@ export default function Home() {
 
       <section className="sec" style={{ background: 'var(--s100)' }}>
         <div className="wrap">
-          <SectionHead badge="Reviews" title="What parents say" />
+          <SectionHead badge="Loved by Parents" icon="star" title="What parents say" />
           <div className="rwrap">
             {reviews.slice(0, 3).map((r) => (
               <ReviewCard key={r.n} review={r} />

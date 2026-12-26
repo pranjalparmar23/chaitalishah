@@ -1,3 +1,4 @@
+import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Icon from '../components/Icon.jsx'
 import CtaBand from '../components/CtaBand.jsx'
@@ -9,10 +10,7 @@ export default function Achievements() {
       <section className="phead ach-head">
         <Sprig style={{ right: -20, top: -20, width: 220, transform: 'rotate(200deg)' }} />
         <div className="wrap">
-          <span className="badge">
-            <Icon name="award" />
-            Achievements
-          </span>
+          <Badge icon="trophy">Milestones &amp; Honours</Badge>
           <h1 className="t-hero sm">What I have achieved</h1>
           <p className="t-lg muted">
             A path of choosing passion over a conventional career, to nurture the next generation, one family at a

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
@@ -25,10 +26,7 @@ export default function Series() {
       <section className="phead">
         <Sprig style={{ right: -20, top: -20, width: 220, transform: 'rotate(200deg)' }} />
         <div className="wrap">
-          <span className="badge">
-            <Icon name="play" />
-            Series
-          </span>
+          <Badge icon="play">Learn With Me</Badge>
           <h1 className="t-hero sm">Watch &amp; Learn</h1>
           <p className="t-lg muted">
             30 short reels in three takes: my story, your questions answered, and real results. Start anywhere, or

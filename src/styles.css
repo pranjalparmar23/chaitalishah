@@ -43,6 +43,9 @@ button{font:inherit;color:inherit}
 /* ---------- buttons / badges ---------- */
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.55);color:var(--o800);border:1px solid rgba(89,101,79,.35)}
 .badge .n{color:var(--o600);padding-right:8px;border-right:1px solid rgba(89,101,79,.4);font-weight:800}
+.badge.pill{gap:10px;padding:6px 18px 6px 6px;font-size:.78rem;letter-spacing:.12em;color:var(--o800);background:rgba(255,255,255,.7);border:1px solid var(--s400);box-shadow:0 8px 20px -14px rgba(50,58,43,.6)}
+.badge .bi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:radial-gradient(circle at 30% 25%,var(--s500),var(--o800));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.badge .bi .ic{width:16px;height:16px;vertical-align:0}
 .badge.brand{position:relative;overflow:hidden;color:#fff;border:1px solid rgba(255,255,255,.28);white-space:nowrap;
   font-size:clamp(.56rem,1.5vw,.72rem);letter-spacing:.06em;padding:10px 16px;
   background:linear-gradient(180deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.06) 46%,rgba(0,0,0,.1) 100%),var(--o700);
