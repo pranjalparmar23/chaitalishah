@@ -23,7 +23,7 @@ export default function Home() {
         <div className="wrap">
           <div className="hg">
             <div className="t hero-in">
-              <span className="badge">
+              <span className="badge brand">
                 {site.brand} · {site.bt}
               </span>
               <h1 className="t-hero">{site.name}</h1>
@@ -57,7 +57,7 @@ export default function Home() {
                 </span>
               ))}
               <div className="ph">
-                <img src={heroImg} alt="Chaitali Shah, founder of the Right Brain Ritual Method" width="760" height="760" />
+                <img src={heroImg} alt="Chaitali Shah, founder of Right Brainy Tots" width="760" height="760" />
               </div>
             </div>
           </div>

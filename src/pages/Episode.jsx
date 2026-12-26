@@ -61,7 +61,7 @@ export default function Episode() {
                 ))}
               </div>
               <div className="cta">
-                <Btn href="https://www.instagram.com/chaittali_shahh">Comment PLAN for a free 20-min clarity call</Btn>
+                <Btn>Book a free 20-min clarity call</Btn>
               </div>
             </div>
           </div>

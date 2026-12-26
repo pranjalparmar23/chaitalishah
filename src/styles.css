@@ -43,6 +43,9 @@ button{font:inherit;color:inherit}
 /* ---------- buttons / badges ---------- */
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.55);color:var(--o800);border:1px solid rgba(89,101,79,.35)}
 .badge .n{color:var(--o600);padding-right:8px;border-right:1px solid rgba(89,101,79,.4);font-weight:800}
+.badge.brand{position:relative;overflow:hidden;color:#fff;border:1px solid rgba(255,255,255,.35);font-size:.82rem;padding:10px 18px;
+  background:linear-gradient(110deg,#1f3a22 0%,#2f5a33 30%,#4f8a4f 48%,#79b36a 52%,#2f5a33 70%,#1f3a22 100%);background-size:260% 100%;
+  box-shadow:0 12px 26px -10px rgba(31,58,34,.75),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.25);text-shadow:0 1px 1px rgba(0,0,0,.3);animation:sheen 6s linear infinite}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:.8em 1.6em;border-radius:14px;font-weight:800;font-size:.94rem;border:1.5px solid transparent;transition:transform .25s,box-shadow .25s,background .25s,color .25s;cursor:pointer;font-family:var(--fb);white-space:nowrap}
 .btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(5px)}
 .btn-p{background:var(--o700);color:#fff;box-shadow:0 14px 30px -12px rgba(50,58,43,.7),inset 0 1px 0 rgba(255,255,255,.25)}
@@ -71,10 +74,8 @@ main{counter-reset:s}
 .mark svg{width:20px;height:20px}
 .navl{display:flex;gap:4px;align-items:center}
 .navl a{padding:9px 14px;font-weight:700;font-size:.88rem;border-radius:11px;transition:.25s;min-height:42px;display:inline-flex;align-items:center;color:var(--ink-2)}
-.navl a em{font:800 .66rem var(--fb);font-style:normal;color:var(--o600);margin-right:7px;letter-spacing:.06em}
 .navl a:hover:not(.on){background:var(--s100);color:var(--o900)}
 .navl a.on{background:var(--o700);color:#fff;box-shadow:0 8px 22px -8px rgba(50,58,43,.7)}
-.navl a.on em{color:rgba(255,255,255,.7)}
 .nav-r{display:flex;gap:10px;align-items:center}
 .burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--s400);background:rgba(255,255,255,.6);cursor:pointer;place-items:center}
 .burger svg{width:22px;height:22px}

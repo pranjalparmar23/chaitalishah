@@ -53,14 +53,13 @@ export default function Nav({ active, pathname }) {
         <div className="wrap">
           <Logo />
           <nav className="navl" aria-label="Main">
-            {site.nav.map(([name, key], i) => (
+            {site.nav.map(([name, key]) => (
               <Link
                 key={key}
                 to={key === 'home' ? '/' : `/${key}`}
                 className={key === active ? 'on' : ''}
                 aria-current={key === active ? 'page' : undefined}
               >
-                <em>0{i + 1}</em>
                 {name}
               </Link>
             ))}

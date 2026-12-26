@@ -1,10 +1,10 @@
 // Site content. Everything shown on the website lives here so it can be edited in one place.
 // Facts come from Chaitali's approved brief; keep them in sync with the chatbot answers.
 
-export const BOOK_URL='https://www.instagram.com/chaittali_shahh/'; // swap for the booking link (Calendly, WhatsApp, etc.)
+export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 20-min call" button points here
 export const site={
  name:'Chaitali Shah',
- role:'Founder of the Right Brain Ritual Method',
+ role:'Founder of Right Brainy Tots',
  lede:'A 7-pillar framework that turns 15 minutes a day into whole-child brain development, from the comfort of your home.',
  brand:'Right Brainy Tots®',bt:'Pathway to Holistic Brain Development',
  nav:[['Home','home'],['About','about'],['Series','series'],['Reviews','reviews'],['Achievements','achievements']],
@@ -13,7 +13,7 @@ export const site={
  vision:'Creating a revolution by generating mindful parents and educators who give a holistic brain development approach from the comfort of their home',
  cards:[
   {i:'heart',k:'What I believe',l:'Philosophy',t:'Every child is born with extraordinary potential',d:'All they need is the right opportunities, guidance and a strong foundation. Learning is more than books and marks: children should think, imagine, explore, question and create.'},
-  {i:'sprout',k:"What I'm building",l:'Mission',t:'A community of mindful parents and teachers',d:'A home-first community for teachers and parents, powered by my 7-pillar framework and the Right Brain Ritual Method: a simple 15-minute daily plan.'},
+  {i:'sprout',k:"What I'm building",l:'Mission',t:'A community of mindful parents and teachers',d:'A home-first community for teachers and parents, powered by my 7-pillar framework: a simple 15-minute daily plan.'},
   {i:'users',k:'Who I help',l:'Purpose',t:'Parents ready to start, at any age',d:'New moms, expecting parents, educators, experts and coaches who are ready to help a child grow with holistic brain development.'},
   {i:'spark',k:'How I do it',l:'Method',t:'7 pillars. 15 minutes. Every day.',d:'A 7-day plan that covers every pillar and resets every 7 days, so nothing gets missed and home never turns into a classroom.'}],
  pillars:['Sensory Stimulation','Memory & Thinking','Language','Movement','Feelings & Social','Creative','Math']};
@@ -27,7 +27,7 @@ export const reels=[
  {n:11,t:'Question 1: When should I start?',tk:'Parent Questions',d:'The honest answer to the question I hear from moms the most.'},
  {n:16,t:'Flashcards the right way',tk:'1-Minute Fixes',d:'One small change that makes daily flashcards work better.'},
  {n:19,t:'Music, not a screen',tk:'1-Minute Fixes',d:'Different ragas and kinds of music as a daily brain habit.'},
- {n:25,t:'Inside my 15-minute ritual',tk:'Behind the Scenes',d:'A look at one real day of the Right Brain Ritual Method.'}];
+ {n:25,t:'Inside my 15-minute ritual',tk:'Behind the Scenes',d:'A look at one real day of my 7-pillar, 15-minute plan.'}];
 export const reviews=[
  {n:'Mom of a Level 7 student',w:'Joined at age 3, in 2023',t:'Sharper memory, more imagination and more confidence in expressing his thoughts. He loved the memory games, storytelling and the lava game.'},
  {n:'Mom, with Chaitali for 1.5 years',w:'Parent of a young learner',t:'Learning was unstructured and activities felt like a big task. Now we have a proper routine, he loves the activities and wants to discover new things.'},
@@ -38,7 +38,7 @@ export const chapters=[
  {t:'The hard part',d:'Believing it and doing it are two different things. As a new mom I felt lost. What do I start with? When do I start? When do I switch to something new?'},
  {t:'Learning at home, first',d:'I read research papers, studied many live programs and worked with a right brain brand. Everything I learned, I tried with my own son first. Only when I saw it work did I feel ready to teach other parents.'},
  {t:'My biggest mistake',d:'I started when he was about 5 months old and learned some techniques late. So now I tell every parent: you don’t need to wait, and you don’t need to look back. Start where your child is today.'},
- {t:'What changed',d:'My 7-pillar framework, and the Right Brain Ritual Method: a 7-day plan that covers every pillar and resets every 7 days. I used to think a parent had to be smart enough to figure it all out. Now I believe that if a parent follows a system, they can get the result they want.'},
+ {t:'What changed',d:'My 7-pillar framework: a 7-day plan that covers every pillar and resets every 7 days. I used to think a parent had to be smart enough to figure it all out. Now I believe that if a parent follows a system, they can get the result they want.'},
  {t:'Why I do this',d:'It helped my son a lot. Over 6 years I have helped 1,000+ kids, and they love learning this way: structured, playful, without being bombarded with facts. Next, I want to help moms do the same at home.'}];
 export const values=[
  {i:'repeat',t:'Consistency over intensity',d:'Small daily habits, like one set of flashcards and one new activity, beat big occasional efforts.'},

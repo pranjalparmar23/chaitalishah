@@ -7,7 +7,7 @@ const WELCOME = (
   <>
     Hi, I’m the Brainy Tots assistant 🌿
     <br />
-    Ask me about the <b>Right Brain Ritual Method</b>, the 7 pillars, or the free 20-minute clarity call.
+    Ask me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity call.
   </>
 )
 

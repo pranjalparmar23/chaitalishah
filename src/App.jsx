@@ -10,14 +10,7 @@ import Episode from './pages/Episode.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Reviews from './pages/Reviews.jsx'
 
-const BASE_TITLE = 'Chaitali Shah · Founder of the Right Brain Ritual Method'
-const TITLES = {
-  about: 'About · ',
-  series: 'Series · ',
-  episode: 'Series · ',
-  achievements: 'Achievements · ',
-  reviews: 'Reviews · ',
-}
+const PAGE_TITLE = 'Chaitali Shah'
 
 function sectionOf(pathname) {
   const seg = pathname.split('/')[1] || 'home'
@@ -31,8 +24,8 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = (TITLES[section] || '') + BASE_TITLE
-  }, [pathname, section])
+    document.title = PAGE_TITLE
+  }, [pathname])
 
   return (
     <>
