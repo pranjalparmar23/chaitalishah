@@ -1,11 +1,72 @@
+import { useState } from 'react'
 import Sprig from '../components/Sprig.jsx'
 import Badge from '../components/Badge.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import SectionHead from '../components/SectionHead.jsx'
 import Socials from '../components/Socials.jsx'
-import portrait from '../assets/portrait.jpg'
-import { site, chapters, values } from '../data/content.js'
+import RoadmapArt from '../components/RoadmapArt.jsx'
+import portrait from '../assets/portrait-about.jpg'
+import { site, values, MEMBER_URL } from '../data/content.js'
+import { aboutIntro, story, journey, finale, purpose, future } from '../data/about.js'
+
+// One stop on the My Journey timeline. The first paragraphs show; the rest opens with "Read more".
+function Stop({ c, side }) {
+  const [open, setOpen] = useState(false)
+  const hasMore = Boolean(c.more?.length)
+  return (
+    <li className={`tl-item ${side}`}>
+      <span className="tl-node" aria-hidden="true">
+        <Icon name={c.icon} />
+      </span>
+      <article className="tcard">
+        <span className="tyear">{c.years}</span>
+        <h3 className="ttitle">{c.title}</h3>
+        <p className="tsub">{c.sub}</p>
+        {c.lead.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        {hasMore && open && c.more.map((p) => <p key={p}>{p}</p>)}
+        {c.programs && (
+          <div className="tprogs">
+            {c.programs.map((g) => (
+              <div className="tprog" key={g.n}>
+                <span className="tage">{g.age}</span>
+                <h4>{g.n}</h4>
+                <p>{g.d}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {c.after && <p className="tafter">{c.after}</p>}
+        {hasMore && (
+          <button type="button" className="tmore" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? 'Show less' : 'Read more'}
+            <span className="arr">{open ? '↑' : '↓'}</span>
+          </button>
+        )}
+      </article>
+      <aside className="taside">
+        <div className="tstat">
+          <b>{c.stat[0]}</b>
+          <span>{c.stat[1]}</span>
+        </div>
+        {c.highlight && <p className="thl">{c.highlight}</p>}
+        {c.points && (
+          <div className="tpoints">
+            <b>{c.pointsTitle}</b>
+            <ul>
+              {c.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {c.quote && <blockquote className="tquote">{c.quote}</blockquote>}
+      </aside>
+    </li>
+  )
+}
 
 export default function About() {
   return (
@@ -18,12 +79,14 @@ export default function About() {
               <Badge icon="leaf">Meet Chaitali</Badge>
               <h1 className="t-hero sm">{site.name}</h1>
               <p className="role script" style={{ fontSize: 'clamp(1.3rem,2.6vw,1.9rem)', color: 'var(--o800)' }}>
-                {site.role}
+                {aboutIntro.tag}
               </p>
-              <p className="t-lg">
-                I started as a confused mom with one baby and no plan. Today I help parents turn simple everyday
-                moments into brain-building ones.
-              </p>
+              <p className="t-lg">{aboutIntro.lead}</p>
+              <ul className="achips">
+                {aboutIntro.chips.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
               <div className="cta">
                 <Btn>{site.cta1}</Btn>
                 <Btn kind="g" href="https://www.instagram.com/chaittali_shahh">
@@ -32,7 +95,7 @@ export default function About() {
               </div>
             </div>
             <div className="arch">
-              <img src={portrait} alt="Portrait of Chaitali Shah" width="720" height="990" />
+              <img src={portrait} alt="Portrait of Chaitali Shah" width="825" height="960" />
             </div>
           </div>
         </div>
@@ -40,15 +103,96 @@ export default function About() {
 
       <section className="sec">
         <div className="wrap">
-          <SectionHead badge="My Journey" icon="sprout" title="From a confused mom to a confident brain coach" />
-          <div className="chapters">
-            {chapters.map((c, i) => (
-              <article className="chap" key={c.t}>
-                <span className="cn">0{i + 1}</span>
-                <h3 className="t-title">{c.t}</h3>
-                <p>{c.d}</p>
-              </article>
+          <SectionHead badge="My Story" icon="book" title={story.title} />
+          <div className="story">
+            <div className="story-text">
+              {story.paras.map((p) => (
+                <p key={p} className="t-lg">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <dl className="story-facts">
+              {story.facts.map(([n, l]) => (
+                <div key={l}>
+                  <dt>{n}</dt>
+                  <dd>{l}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec journey-sec">
+        <div className="wrap">
+          <SectionHead
+            badge="My Journey"
+            icon="sprout"
+            title="A journey of learning, discovering and transforming young minds"
+          />
+          <ol className="tl">
+            {journey.map((c, i) => (
+              <Stop key={c.years} c={c} side={i % 2 ? 'right' : 'left'} />
             ))}
+            <li className="tl-item end">
+              <span className="tl-node big" aria-hidden="true">
+                <Icon name="compass" />
+              </span>
+              <article className="tfinale">
+                <span className="tyear">{finale.when}</span>
+                <h3 className="ttitle">{finale.title}</h3>
+                <p className="tfi">{finale.intro}</p>
+                <ul className="twas">
+                  {finale.was.map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
+                <p className="ttoday">{finale.today}</p>
+                <p>{finale.lesson}</p>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec purpose">
+        <Sprig style={{ left: -30, bottom: -50, width: 240 }} />
+        <div className="wrap">
+          <span className="qi">
+            <Icon name="heart" />
+          </span>
+          <h2 className="t-display">{purpose.title}</h2>
+          {purpose.paras.map((p, i) => (
+            <p key={p} className={i === 1 ? 'pbig' : ''}>
+              {p}
+            </p>
+          ))}
+          <p className="pclose">{purpose.close}</p>
+          <p className="pend">{purpose.end}</p>
+        </div>
+      </section>
+
+      <section className="sec future">
+        <div className="wrap">
+          <SectionHead badge={future.badge} icon="spark" title={future.title} sub={future.sub} />
+          <ol className="roadmap">
+            {future.stages.map((s) => (
+              <li className="rm-stage" key={s.title}>
+                <div className="rm-pic">
+                  <RoadmapArt name={s.art} />
+                </div>
+                <div className="rm-body">
+                  <span className="rm-age">{s.age}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.d}</p>
+                  <span className={`rm-status ${s.status}`}>{s.status === 'live' ? 'Live today' : 'In development'}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="cta" style={{ justifyContent: 'center', marginTop: 34 }}>
+            <Btn>{site.cta1}</Btn>
           </div>
         </div>
       </section>
@@ -89,13 +233,19 @@ export default function About() {
             <Sprig style={{ right: -30, bottom: -40, width: 220, transform: 'rotate(-10deg)' }} />
             <h2 className="t-display">Let’s connect</h2>
             <p className="t-lg">
-              Follow along for simple, age-wise brain activities, or book a free 20-minute clarity call.
+              Follow along for simple, age-wise brain activities, then choose where you are right now.
             </p>
             <div className="cta">
-              <Btn kind="w">{site.cta1}</Btn>
-              <Btn kind="gw" to="/series">
-                Watch the series
-              </Btn>
+              <Btn kind="w">I’m new here</Btn>
+              {MEMBER_URL ? (
+                <Btn kind="gw" href={MEMBER_URL}>
+                  I’m a member
+                </Btn>
+              ) : (
+                <span className="btn btn-gw is-pending" role="link" aria-disabled="true" title="Link coming soon">
+                  I’m a member
+                </span>
+              )}
             </div>
             <Socials style={{ justifyContent: 'center', marginTop: 24 }} />
           </div>
