@@ -154,7 +154,7 @@ button{font:inherit;color:inherit}
 .bx .vl{font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4)}
 .bx2 .vl,.bx3 .vl{background:rgba(255,255,255,.4);border-color:rgba(70,80,61,.35)}
 .bx .vk{font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.9;margin-bottom:-6px}
-.bx .t-title{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.2;max-width:460px}
+.bx p{font:500 clamp(1.05rem,1.7vw,1.2rem)/1.55 var(--fd);max-width:480px;opacity:.97}
 .pillrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
 .pillrow span{display:inline-flex;align-items:center;gap:9px;padding:8px 15px 8px 9px;border-radius:99px;background:var(--paper);font-size:.86rem;font-weight:700;border:1px solid var(--s300);color:var(--o800)}
 .pillrow b{width:24px;height:24px;border-radius:50%;background:var(--o700);color:#fff;display:grid;place-items:center;font-size:.72rem}

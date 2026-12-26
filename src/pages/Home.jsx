@@ -89,7 +89,7 @@ export default function Home() {
                   <Icon name={c.i} />
                 </div>
                 <span className="vk">{c.k}</span>
-                <h3 className="t-title">{c.t}</h3>
+                <p>{c.d}</p>
               </article>
             ))}
           </div>

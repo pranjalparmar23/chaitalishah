@@ -12,7 +12,7 @@ export const site={
  stats:[['6+','Years in brain development'],['1,000+','Kids trained'],['30+','Video series on brain development']],
  vision:'Creating a revolution by generating mindful parents and educators who give a holistic brain development approach from the comfort of their home',
  cards:[
-  {i:'heart',k:'What I believe',l:'Philosophy',t:'Every child is born with extraordinary potential',d:'All they need is the right opportunities, guidance and a strong foundation. Learning is more than books and marks: children should think, imagine, explore, question and create.'},
+  {i:'heart',k:'What I believe',l:'Philosophy',t:'Every child is born with extraordinary potential',d:'Every child is born with extraordinary potential. All they need is the right opportunities, guidance and a strong foundation.'},
   {i:'sprout',k:"What I'm building",l:'Mission',t:'A community of mindful parents and teachers',d:'A home-first community for teachers and parents, powered by my 7-pillar framework: a simple 15-minute daily plan.'},
   {i:'users',k:'Who I help',l:'Purpose',t:'Parents ready to start, at any age',d:'New moms, expecting parents, educators, experts and coaches who are ready to help a child grow with holistic brain development.'},
   {i:'spark',k:'How I do it',l:'Method',t:'7 pillars. 15 minutes. Every day.',d:'A 7-day plan that covers every pillar and resets every 7 days, so nothing gets missed and home never turns into a classroom.'}],
