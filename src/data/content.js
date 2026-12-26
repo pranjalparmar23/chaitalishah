@@ -11,9 +11,12 @@ import ps7 from '../assets/series/7.jpg'
 
 // Paid course for members. Chaitali will send the link; until it is set the "I’m a member" button shows as "coming soon".
 export const MEMBER_URL=''
-// Where the chatbot sends a visitor's email (a form-service URL that forwards to Chaitali's inbox).
-// Empty = the email is NOT sent or stored anywhere; the chatbot then asks without promising a follow-up.
-export const LEAD_ENDPOINT=''
+// Where the chatbot sends a visitor's email and a short summary of their chat (a form-service URL that
+// forwards to Chaitali's inbox). FormSubmit needs a one-time activation: the first message makes it email
+// CONTACT_EMAIL a confirmation link. Can be overridden at build time with VITE_LEAD_ENDPOINT.
+// Empty = nothing is sent or stored anywhere; the chatbot then asks without promising a follow-up.
+export const CONTACT_EMAIL='chaitalikothari200@gmail.com'
+export const LEAD_ENDPOINT=import.meta.env.VITE_LEAD_ENDPOINT||`https://formsubmit.co/ajax/${CONTACT_EMAIL}`
 export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 20-min call" button points here
 export const site={
  name:'Chaitali Shah',
@@ -64,7 +67,7 @@ export const achievementGroups=[
   {i:'spark',t:'Certified Phonics Trainer and Memory Trainer',d:'Memory, phonics and early learning, taught with a structured system.',y:'Certified'},
   {i:'heart',t:'Certified Garbha Sanskar Trainer',d:'Educational programs for parents of 0 to 3 year olds, doable from home.',y:'0–3 yrs'},
   {i:'party',t:'Brain Carnival',d:'A community event for Nagher Samaj where children learn by playing and experimenting.',y:'Community'}]}];
-export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478']];
+export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478'],['email','Email','mailto:'+CONTACT_EMAIL]];
 export const associations=[
  {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org
  {name:'World Memory Championship',logo:null}, // TODO: add the official logo

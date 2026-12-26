@@ -504,3 +504,6 @@ button{font:inherit;color:inherit}
 .btn.is-pending:hover{transform:none;background:transparent}
 .cb-err{padding:0 16px 8px;background:var(--paper);color:#9a3b2e;font:700 .78rem var(--fb)}
 @media (max-width:560px){.cb-new span{display:none}.cb-new{width:36px;padding:0;justify-content:center}.cb-head b{font-size:.92rem}.cb-head>div{min-width:0}.cb-head img{width:40px;height:40px}}
+.cb-priv{display:block;margin-top:8px;font-size:.74rem;line-height:1.4;color:var(--ink-2)}
+.ctamail{position:relative;margin:18px 0 0;font-size:.92rem;color:rgba(255,255,255,.85);text-align:center}
+.ctamail a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}

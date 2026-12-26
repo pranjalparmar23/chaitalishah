@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Socials from './Socials.jsx'
-import { site, BOOK_URL, legalLinks } from '../data/content.js'
+import { site, BOOK_URL, CONTACT_EMAIL, legalLinks } from '../data/content.js'
 
 export default function Footer() {
   return (
@@ -31,6 +31,9 @@ export default function Footer() {
                 <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">
                   Free clarity call
                 </a>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`}>Email Chaitali</a>
               </li>
               <li>
                 <Link to="/">The 7 pillars</Link>

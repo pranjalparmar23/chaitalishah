@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import Answer from './ChatAnswers.jsx'
 import { CHIPS, findIntent, followUps } from '../chatbot/intents.js'
 import { AGE_CHIPS, parseAge, recommend } from '../chatbot/programmes.js'
-import { isValidEmail, sendLead } from '../chatbot/email.js'
+import { buildSummary, isValidEmail, sendLead } from '../chatbot/email.js'
 import { LEAD_ENDPOINT } from '../data/content.js'
+import { future } from '../data/about.js'
 import heroImg from '../assets/hero.jpg'
 
 const EMAIL_ASK = (
@@ -13,6 +14,9 @@ const EMAIL_ASK = (
     {LEAD_ENDPOINT
       ? 'May I have your email id? Chaitali can then connect with you by email.'
       : 'May I have your email id? Then you can ask me anything below.'}
+    {LEAD_ENDPOINT && (
+      <small className="cb-priv">Your email and what you ask here are shared with Chaitali.</small>
+    )}
   </>
 )
 
@@ -23,6 +27,20 @@ const WELCOME = (
   </>
 )
 
+// Sends the not-yet-sent part of the visitor's chat to Chaitali. Only when an endpoint is configured
+// and the visitor gave an email.
+function flushLog(log, keepalive = false) {
+  if (!LEAD_ENDPOINT || !log.email) return
+  const fresh = log.events.slice(log.sent)
+  if (!fresh.length) return
+  log.sent = log.events.length
+  sendLead(
+    LEAD_ENDPOINT,
+    { _subject: 'Chatbot conversation summary', email: log.email, message: buildSummary(log.email, fresh) },
+    { keepalive },
+  )
+}
+
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([]) // {id, who:'b'|'u', body}
@@ -32,6 +50,7 @@ export default function Chatbot() {
   const [stage, setStage] = useState('email') // 'email' first, then 'chat'
   const [error, setError] = useState('')
   const [suggest, setSuggest] = useState([]) // quick replies under the conversation
+  const log = useRef({ email: '', events: [], sent: 0 }) // what this visitor did, for Chaitali's summary
   const mode = useRef('normal') // 'age' while waiting for the child's age
   const session = useRef(0) // bumped on New chat so late timers and sends are ignored
   const started = useRef(false)
@@ -59,6 +78,13 @@ export default function Chatbot() {
     }
   }, [])
 
+  // send the summary if the visitor leaves the page mid-chat
+  useEffect(() => {
+    const onHide = () => flushLog(log.current, true)
+    window.addEventListener('pagehide', onHide)
+    return () => window.removeEventListener('pagehide', onHide)
+  }, [])
+
   useEffect(() => {
     const el = bodyRef.current
     if (el) el.scrollTop = el.scrollHeight
@@ -67,6 +93,7 @@ export default function Chatbot() {
   const push = (who, body) => setMessages((m) => [...m, { id: nextId.current++, who, body }])
 
   const toggle = (next) => {
+    if (!next) flushLog(log.current)
     setOpen(next)
     setNudge(false)
     if (next && !started.current) {
@@ -80,6 +107,7 @@ export default function Chatbot() {
     if (!open) return undefined
     const onKey = (e) => {
       if (e.key === 'Escape') {
+        flushLog(log.current)
         setOpen(false)
         fabRef.current?.focus()
       }
@@ -89,6 +117,8 @@ export default function Chatbot() {
   }, [open])
 
   const newChat = () => {
+    flushLog(log.current)
+    log.current = { email: '', events: [], sent: 0 }
     session.current += 1
     timers.current.forEach(clearTimeout)
     timers.current.length = 0
@@ -109,6 +139,7 @@ export default function Chatbot() {
     setTyping(true)
     let id
     let data
+    const wasAgeStep = mode.current === 'age'
     if (mode.current === 'age') {
       const a = parseAge(text)
       const other = findIntent(text)
@@ -125,6 +156,14 @@ export default function Chatbot() {
     } else {
       id = findIntent(text)
       if (id === 'programme') mode.current = 'age'
+    }
+    log.current.events.push({ kind: 'q', text, topic: wasAgeStep && id === 'recommend' ? 'programme' : id })
+    if (data) {
+      log.current.events.push({
+        kind: 'rec',
+        age: text,
+        titles: data.stages.map((i) => future.stages[i].title),
+      })
     }
     later(() => {
       setTyping(false)
@@ -157,9 +196,14 @@ export default function Chatbot() {
     push('u', v)
     setTyping(true)
     const s = session.current
-    const sent = await sendLead(LEAD_ENDPOINT, v)
+    const sent = await sendLead(LEAD_ENDPOINT, {
+      _subject: 'Chatbot: new visitor email',
+      email: v,
+      message: `${v} opened the chatbot and shared their email.`,
+    })
     if (s !== session.current) return
     setTyping(false)
+    if (sent) log.current = { email: v, events: [], sent: 0 }
     if (!LEAD_ENDPOINT) goToChat('Thanks!')
     else if (sent) goToChat('Thank you, Chaitali will connect with you by email.')
     else goToChat('I couldn’t send your email just now. You can book a call with Chaitali anytime.')
@@ -170,7 +214,7 @@ export default function Chatbot() {
     setError('')
     setDraft('')
     push('u', 'Skip for now')
-    goToChat('No problem.')
+    goToChat(LEAD_ENDPOINT ? 'No problem, nothing is shared.' : 'No problem.')
   }
 
   const submit = (e) => {
