@@ -30,7 +30,6 @@ export default function Episode() {
           </div>
           <div className="ep" style={{ marginTop: 22 }}>
             <div className="player" style={coverStyle(i)}>
-              <span className="rn">{pad(reel.n)}</span>
               <span className="play">
                 <Icon name="play" />
               </span>
@@ -61,7 +60,7 @@ export default function Episode() {
                 ))}
               </div>
               <div className="cta">
-                <Btn href="https://www.instagram.com/chaittali_shahh">Comment PLAN for a free 20-min clarity call</Btn>
+                <Btn>Book a free 20-min clarity call</Btn>
               </div>
             </div>
           </div>
@@ -69,7 +68,7 @@ export default function Episode() {
       </section>
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <SectionHead title="You might also enjoy" numbered={false} />
+          <SectionHead title="You might also enjoy" />
           <div className="sgrid">
             {reels
               .filter((x) => x !== reel)

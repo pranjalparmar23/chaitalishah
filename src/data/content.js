@@ -1,10 +1,18 @@
 // Site content. Everything shown on the website lives here so it can be edited in one place.
 // Facts come from Chaitali's approved brief; keep them in sync with the chatbot answers.
 
-export const BOOK_URL='https://www.instagram.com/chaittali_shahh/'; // swap for the booking link (Calendly, WhatsApp, etc.)
+import ps1 from '../assets/series/1.jpg'
+import ps2 from '../assets/series/2.jpg'
+import ps3 from '../assets/series/3.jpg'
+import ps4 from '../assets/series/4.jpg'
+import ps5 from '../assets/series/5.jpg'
+import ps6 from '../assets/series/6.jpg'
+import ps7 from '../assets/series/7.jpg'
+
+export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 20-min call" button points here
 export const site={
  name:'Chaitali Shah',
- role:'Founder of the Right Brain Ritual Method',
+ role:'Founder of Right Brainy Tots',
  lede:'A 7-pillar framework that turns 15 minutes a day into whole-child brain development, from the comfort of your home.',
  brand:'Right Brainy Tots®',bt:'Pathway to Holistic Brain Development',
  nav:[['Home','home'],['About','about'],['Series','series'],['Reviews','reviews'],['Achievements','achievements']],
@@ -12,8 +20,8 @@ export const site={
  stats:[['6+','Years in brain development'],['1,000+','Kids trained'],['30+','Video series on brain development']],
  vision:'Creating a revolution by generating mindful parents and educators who give a holistic brain development approach from the comfort of their home',
  cards:[
-  {i:'heart',k:'What I believe',l:'Philosophy',t:'Every child is born with extraordinary potential',d:'All they need is the right opportunities, guidance and a strong foundation. Learning is more than books and marks: children should think, imagine, explore, question and create.'},
-  {i:'sprout',k:"What I'm building",l:'Mission',t:'A community of mindful parents and teachers',d:'A home-first community for teachers and parents, powered by my 7-pillar framework and the Right Brain Ritual Method: a simple 15-minute daily plan.'},
+  {i:'heart',k:'What I believe',l:'Philosophy',t:'Every child is born with extraordinary potential',d:'Every child is born with extraordinary potential. All they need is the right opportunities, guidance and a strong foundation.'},
+  {i:'sprout',k:"What I'm building",l:'Mission',t:'A community of mindful parents and teachers',d:'A home-first community for teachers and parents, powered by my 7-pillar framework: a simple 15-minute daily plan.'},
   {i:'users',k:'Who I help',l:'Purpose',t:'Parents ready to start, at any age',d:'New moms, expecting parents, educators, experts and coaches who are ready to help a child grow with holistic brain development.'},
   {i:'spark',k:'How I do it',l:'Method',t:'7 pillars. 15 minutes. Every day.',d:'A 7-day plan that covers every pillar and resets every 7 days, so nothing gets missed and home never turns into a classroom.'}],
  pillars:['Sensory Stimulation','Memory & Thinking','Language','Movement','Feelings & Social','Creative','Math']};
@@ -27,7 +35,7 @@ export const reels=[
  {n:11,t:'Question 1: When should I start?',tk:'Parent Questions',d:'The honest answer to the question I hear from moms the most.'},
  {n:16,t:'Flashcards the right way',tk:'1-Minute Fixes',d:'One small change that makes daily flashcards work better.'},
  {n:19,t:'Music, not a screen',tk:'1-Minute Fixes',d:'Different ragas and kinds of music as a daily brain habit.'},
- {n:25,t:'Inside my 15-minute ritual',tk:'Behind the Scenes',d:'A look at one real day of the Right Brain Ritual Method.'}];
+ {n:25,t:'Inside my 15-minute ritual',tk:'Behind the Scenes',d:'A look at one real day of my 7-pillar, 15-minute plan.'}];
 export const reviews=[
  {n:'Mom of a Level 7 student',w:'Joined at age 3, in 2023',t:'Sharper memory, more imagination and more confidence in expressing his thoughts. He loved the memory games, storytelling and the lava game.'},
  {n:'Mom, with Chaitali for 1.5 years',w:'Parent of a young learner',t:'Learning was unstructured and activities felt like a big task. Now we have a proper routine, he loves the activities and wants to discover new things.'},
@@ -38,7 +46,7 @@ export const chapters=[
  {t:'The hard part',d:'Believing it and doing it are two different things. As a new mom I felt lost. What do I start with? When do I start? When do I switch to something new?'},
  {t:'Learning at home, first',d:'I read research papers, studied many live programs and worked with a right brain brand. Everything I learned, I tried with my own son first. Only when I saw it work did I feel ready to teach other parents.'},
  {t:'My biggest mistake',d:'I started when he was about 5 months old and learned some techniques late. So now I tell every parent: you don’t need to wait, and you don’t need to look back. Start where your child is today.'},
- {t:'What changed',d:'My 7-pillar framework, and the Right Brain Ritual Method: a 7-day plan that covers every pillar and resets every 7 days. I used to think a parent had to be smart enough to figure it all out. Now I believe that if a parent follows a system, they can get the result they want.'},
+ {t:'What changed',d:'My 7-pillar framework: a 7-day plan that covers every pillar and resets every 7 days. I used to think a parent had to be smart enough to figure it all out. Now I believe that if a parent follows a system, they can get the result they want.'},
  {t:'Why I do this',d:'It helped my son a lot. Over 6 years I have helped 1,000+ kids, and they love learning this way: structured, playful, without being bombarded with facts. Next, I want to help moms do the same at home.'}];
 export const values=[
  {i:'repeat',t:'Consistency over intensity',d:'Small daily habits, like one set of flashcards and one new activity, beat big occasional efforts.'},
@@ -58,7 +66,26 @@ export const achievementGroups=[
   {i:'spark',t:'Certified Phonics Trainer and Memory Trainer',d:'Memory, phonics and early learning, taught with a structured system.',y:'Certified'},
   {i:'heart',t:'Certified Garbha Sanskar Trainer',d:'Educational programs for parents of 0 to 3 year olds, doable from home.',y:'0–3 yrs'},
   {i:'party',t:'Brain Carnival',d:'A community event for Nagher Samaj where children learn by playing and experimenting.',y:'Community'}]}];
-export const socials=[['IG','Instagram','https://www.instagram.com/chaittali_shahh'],['f','Facebook','https://www.facebook.com/chaitalikothari'],['X','X','https://x.com/Chaittalishahh'],['@','Threads','https://www.threads.com/@chaittali_shahh'],['P','Pinterest','https://www.pinterest.com/chaitalishah25/'],['in','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['▶','YouTube','https://youtube.com/@chaitalikothari478']];
-export const associations=['Memory Sports Federation of India','World Memory Championship','National Memory Championship','Right Brainy Tots®','Brain Carnival'];
+export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478']];
+export const associations=[
+ {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org
+ {name:'World Memory Championship',logo:null}, // TODO: add the official logo
+ {name:'National Memory Championship',logo:null}, // TODO: add the official logo
+ {name:'Right Brainy Tots®',logo:'rbt'},
+ {name:'Brain Carnival',logo:'brainCarnival'},
+ {name:'Sanatan Sanskar',logo:'sanatanSanskar'}];
 export const covers=[['#d9ddcf','#626c54','#323a2b'],['#c8ccbe','#59654f','#2a3124'],['#b6beaf','#6b7560','#323a2b'],['#e6e9de','#838b74','#46503d'],['#c8ccbe','#46503d','#2a3124']];
 export const nodeColors=['#323a2b','#3d4734','#46503d','#59654f','#626c54','#6b7560','#737d66'];
+export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Terms','https://calendly.com/terms']]; // bookings are handled by Calendly
+
+// Instagram "Pregnancy Series": 7 videos in series order (the first is the main video of the series).
+// Covers are her own reel covers, saved in src/assets/series. Each card opens its reel on Instagram.
+export const INSTAGRAM_REELS_URL='https://www.instagram.com/chaittali_shahh/reels/';
+export const pregnancySeries=[
+ {n:1,img:ps1,cover:'Brain development during pregnancy',t:'How your baby’s brain begins',d:'In week 5 the neural tube forms. It becomes your baby’s brain and spinal cord.',url:'https://www.instagram.com/reels/DNQpUWXzpGg/'},
+ {n:2,img:ps2,cover:'Did you know your baby can hear and remember things in womb?',t:'Your baby can hear you',d:'Hearing starts at week 8. By week 24 your baby knows your voice.',url:'https://www.instagram.com/reels/DNTBw1CzCAz/'},
+ {n:3,img:ps3,cover:'Pregnancy stress = stressed baby',t:'Your stress reaches your baby',d:'Calming your mind protects your baby’s developing brain.',url:'https://www.instagram.com/reels/DNWCrOSzuSO/'},
+ {n:4,img:ps4,cover:'You might be unknowingly harming your baby',t:'5 pregnancy mistakes to avoid',d:'Smoking, caffeine, junk food, toxic cleaners and stress, and what to do instead.',url:'https://www.instagram.com/reels/DNYnhsDz_w4/'},
+ {n:5,img:ps5,cover:'Pregnancy sleep = baby’s brain fuel',t:'Sleep fuels your baby’s brain',d:'Good rest supports your baby’s brain development.',url:'https://www.instagram.com/reels/DNakTlUTz6Y/'},
+ {n:6,img:ps6,cover:'Exercise: move your body and get a smarter and calmer baby!',t:'Move for a calmer baby',d:'Regular activity supports fetal brain development and lowers stress.',url:'https://www.instagram.com/reels/DNdy7MBiGih/'},
+ {n:7,img:ps7,cover:'Mom’s emotions during pregnancy play an important role in brain development',t:'Your emotions shape your baby’s brain',d:'A calm, happy mom gives her baby a nurturing start.',url:'https://www.instagram.com/reels/DNfv4iGTYf1/'}];

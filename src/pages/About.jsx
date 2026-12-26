@@ -1,4 +1,5 @@
 import Sprig from '../components/Sprig.jsx'
+import Badge from '../components/Badge.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import SectionHead from '../components/SectionHead.jsx'
@@ -14,7 +15,7 @@ export default function About() {
         <div className="wrap">
           <div className="ah">
             <div className="aht hero-in">
-              <span className="badge">About</span>
+              <Badge icon="leaf">Meet Chaitali</Badge>
               <h1 className="t-hero sm">{site.name}</h1>
               <p className="role script" style={{ fontSize: 'clamp(1.3rem,2.6vw,1.9rem)', color: 'var(--o800)' }}>
                 {site.role}
@@ -39,7 +40,7 @@ export default function About() {
 
       <section className="sec">
         <div className="wrap">
-          <SectionHead badge="My story" title="From a confused mom to a confident brain coach" />
+          <SectionHead badge="My Journey" icon="sprout" title="From a confused mom to a confident brain coach" />
           <div className="chapters">
             {chapters.map((c, i) => (
               <article className="chap" key={c.t}>
@@ -67,7 +68,7 @@ export default function About() {
 
       <section className="sec">
         <div className="wrap">
-          <SectionHead badge="What guides me" title="My approach to work and life" />
+          <SectionHead badge="What Guides Me" icon="compass" title="My approach to work and life" />
           <div className="vals">
             {values.map((v) => (
               <div className="val" key={v.t}>

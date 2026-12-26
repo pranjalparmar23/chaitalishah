@@ -10,7 +10,7 @@ const Book = ({ children }) => (
 const ANSWERS = {
   greeting: () => (
     <>
-      Hi, lovely to meet you! I can tell you about the Right Brain Ritual Method, the free clarity call, or
+      Hi, lovely to meet you! I can tell you about the 15-minute daily ritual, the free clarity call, or
       Chaitali’s story. What would you like to know?
     </>
   ),
@@ -38,7 +38,7 @@ const ANSWERS = {
   ),
   method: () => (
     <>
-      The <b>Right Brain Ritual Method</b> is a simple 15-minute daily plan built on the 7 pillars. It runs as a
+      The <b>15-minute daily ritual</b> is a simple daily plan built on the 7 pillars. It runs as a
       7-day plan that covers every pillar and resets every 7 days, so nothing gets missed and home never turns into a
       classroom.
     </>
@@ -52,7 +52,7 @@ const ANSWERS = {
   ),
   about: () => (
     <>
-      Chaitali Shah is the founder of the Right Brain Ritual Method and of Right Brainy Tots®. She holds an MBA in
+      Chaitali Shah is the founder of Right Brainy Tots®, a pathway to holistic brain development. She holds an MBA in
       HR, has worked in brain development for 6+ years, and has trained 1,000+ children. Her journey began as a
       confused new mom with no plan. Read it all on the <Link to="/about">About page</Link>.
     </>

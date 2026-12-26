@@ -3,13 +3,13 @@ import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import Stats from '../components/Stats.jsx'
 import SectionHead from '../components/SectionHead.jsx'
-import SeriesCard from '../components/SeriesCard.jsx'
+import PregnancyCard from '../components/PregnancyCard.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
 import FeaturedIn from '../components/FeaturedIn.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import ViewAll from '../components/ViewAll.jsx'
 import heroImg from '../assets/hero.jpg'
-import { site, reels, reviews, nodeColors } from '../data/content.js'
+import { site, pregnancySeries, reviews, nodeColors, INSTAGRAM_REELS_URL } from '../data/content.js'
 
 const angle = (i) => ((-90 + (i * 360) / 7) * Math.PI) / 180
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
@@ -23,7 +23,7 @@ export default function Home() {
         <div className="wrap">
           <div className="hg">
             <div className="t hero-in">
-              <span className="badge">
+              <span className="badge brand">
                 {site.brand} · {site.bt}
               </span>
               <h1 className="t-hero">{site.name}</h1>
@@ -57,7 +57,7 @@ export default function Home() {
                 </span>
               ))}
               <div className="ph">
-                <img src={heroImg} alt="Chaitali Shah, founder of the Right Brain Ritual Method" width="760" height="760" />
+                <img src={heroImg} alt="Chaitali Shah, founder of Right Brainy Tots" width="760" height="760" />
               </div>
             </div>
           </div>
@@ -80,20 +80,16 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-          <SectionHead badge="The Vision" title={site.vision} className="ctr vis" />
+          <SectionHead badge="Why I Do This" icon="heart" title={site.vision} className="vis" />
           <div className="bento">
             {site.cards.map((c, i) => (
               <article key={c.k} className={`bx bx${i + 1}`}>
+                <span className="vl">{c.l}</span>
                 <div className="vic">
                   <Icon name={c.i} />
                 </div>
                 <span className="vk">{c.k}</span>
-                <small className="vl">{c.l}</small>
-                <h3 className="t-title">{c.t}</h3>
                 <p>{c.d}</p>
-                <span className="bn" aria-hidden="true">
-                  0{i + 1}
-                </span>
               </article>
             ))}
           </div>
@@ -105,27 +101,32 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <div style={{ textAlign: 'center' }}>
-            <ViewAll to="/about">Learn more about my journey</ViewAll>
-          </div>
+          <ViewAll to="/about">Learn more about my journey</ViewAll>
         </div>
       </section>
 
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <SectionHead badge="Watch & Learn" title="Follow the series, one step at a time" />
+          <SectionHead
+            badge="Learn With Me"
+            icon="play"
+            title="The Pregnancy Series"
+            sub="7 videos on how a mother’s habits shape her baby’s brain"
+          />
           <div className="hs">
-            {reels.slice(0, 6).map((s, i) => (
-              <SeriesCard key={s.n} reel={s} index={i} latest={i === 0} />
+            {pregnancySeries.map((r) => (
+              <PregnancyCard key={r.n} reel={r} />
             ))}
           </div>
-          <ViewAll to="/series">View all series</ViewAll>
+          <div className="cta" style={{ justifyContent: 'center' }}>
+            <Btn href={INSTAGRAM_REELS_URL}>Watch all videos on Instagram</Btn>
+          </div>
         </div>
       </section>
 
       <section className="sec" style={{ background: 'var(--s100)' }}>
         <div className="wrap">
-          <SectionHead badge="Reviews" title="What parents say" />
+          <SectionHead badge="Loved by Parents" icon="star" title="What parents say" />
           <div className="rwrap">
             {reviews.slice(0, 3).map((r) => (
               <ReviewCard key={r.n} review={r} />
@@ -135,7 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec assoc-sec">
         <div className="wrap">
           <FeaturedIn />
         </div>
