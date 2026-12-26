@@ -55,9 +55,8 @@ export const values=[
  {i:'heart',t:'Giving back',d:'I grew up in Nagher Samaj. The Brain Carnival is my small way of returning the love and values I received.'}];
 export const achievementGroups=[
  {g:'On the world stage',items:[
-  {i:'trophy',t:'Official Arbiter, World Memory Championship 2023',d:'Served as an official arbiter at the world-level championship.',y:'2023'},
-  {i:'trophy',t:'Official Arbiter, National Memory Championship 2024',d:'Served as an official arbiter at the national championship.',y:'2024'},
-  {i:'trophy',t:'Official Arbiter, World Memory Championship 2025',d:'Served as an official arbiter for the second time at the world-level championship.',y:'2025'}]},
+  {i:'trophy',t:'Official Arbiter, World Memory Championship (2023–2025)',d:'Served as an official arbiter at the world-level championship.',y:'2023–25'},
+  {i:'trophy',t:'Official Arbiter, National Memory Championship (2024–2026)',d:'Served as an official arbiter at the national championship.',y:'2024–26'}]},
  {g:'What I have built',items:[
   {i:'sprout',t:'Founder, Right Brainy Tots®',d:'Started four years ago as a brand for holistic brain development: Pathway to Holistic Brain Development.',y:'4 yrs'},
   {i:'users',t:'1,000+ children trained',d:'Through offline and online learning, in a structured and playful way.',y:'1,000+'},

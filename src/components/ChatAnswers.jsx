@@ -61,7 +61,7 @@ const ANSWERS = {
   achievements: () => (
     <>
       Chaitali is an Executive Member of the Memory Sports Federation of India and has served as an Official Arbiter
-      at the World Memory Championship (2023 and 2025) and the National Memory Championship 2024. See more on the{' '}
+      at the World Memory Championship (2023 to 2025) and the National Memory Championship (2024 to 2026). See more on the{' '}
       <Link to="/achievements">Achievements page</Link>.
     </>
   ),

@@ -106,7 +106,7 @@ export const journey = [
     icon: 'users',
     lead: [
       'In 2019, while searching for a structured programme to learn from and train my son, I reconnected with an old friend who had considerable experience in this field.',
-      'Through that connection, I began teaching with Brain Finite and its Project Baby Einstein (PB Einstein). I started conducting regular online classes and training children. My journey as a right-brain educator had officially begun.',
+      'Through that connection, I began teaching with Brain Infinite and its Project Baby Einstein (PB Einstein). I started conducting regular online classes and training children. My journey as a right-brain educator had officially begun.',
     ],
     highlight: 'I started with just three students at home, including my own son.',
     more: [
@@ -114,7 +114,7 @@ export const journey = [
       'Meanwhile, something else was quietly taking shape. I started designing my own flashcards across different categories, developing age-appropriate books, creating workbooks and building learning resources for my students.',
       'I also explored multiple right-brain education brands and enrolled my son in different programmes to understand their approaches more deeply. These experiences helped me gain insights into curriculum structures, teaching methodologies and the practical implementation of right-brain education.',
       'I was learning, teaching, experimenting and creating simultaneously. Right Brainy Tots® was being built quietly, one flashcard, one workbook and one child at a time.',
-      'I have continued my association with Brain Finite throughout this journey.',
+      'I have continued my association with Brain Infinite throughout this journey.',
     ],
   },
   {
@@ -152,7 +152,7 @@ export const journey = [
       'My journey into memory training and cognitive development continued to evolve. I became a Memory Trainer and an Executive Member of the Federation of Memory Sports Council of India.',
     ],
     pointsTitle: 'I also had the privilege of serving as',
-    points: ['Official Arbiter at the World Memory Championship 2023.', 'Official Arbiter at the National Memory Championship 2024.'],
+    points: ['Official Arbiter at the World Memory Championship, 2023 to 2025.', 'Official Arbiter at the National Memory Championship, 2024 to 2026.'],
     more: [
       'These experiences further strengthened my understanding of memory, concentration, visualisation and cognitive skills. They also gave me opportunities to connect with the wider memory sports community.',
     ],
