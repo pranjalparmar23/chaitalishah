@@ -3,13 +3,13 @@ import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import Stats from '../components/Stats.jsx'
 import SectionHead from '../components/SectionHead.jsx'
-import SeriesCard from '../components/SeriesCard.jsx'
+import PregnancyCard from '../components/PregnancyCard.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
 import FeaturedIn from '../components/FeaturedIn.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import ViewAll from '../components/ViewAll.jsx'
 import heroImg from '../assets/hero.jpg'
-import { site, reels, reviews, nodeColors } from '../data/content.js'
+import { site, pregnancySeries, reviews, nodeColors, INSTAGRAM_REELS_URL } from '../data/content.js'
 
 const angle = (i) => ((-90 + (i * 360) / 7) * Math.PI) / 180
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
@@ -107,13 +107,20 @@ export default function Home() {
 
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <SectionHead badge="Learn With Me" icon="play" title="Follow the series, one step at a time" />
+          <SectionHead
+            badge="Learn With Me"
+            icon="play"
+            title="The Pregnancy Series: 7 reels on your baby’s brain"
+            sub="Short, simple videos on how your emotions, sleep, movement and stress shape your baby’s brain before birth."
+          />
           <div className="hs">
-            {reels.slice(0, 6).map((s, i) => (
-              <SeriesCard key={s.n} reel={s} index={i} />
+            {pregnancySeries.map((r) => (
+              <PregnancyCard key={r.cover} reel={r} />
             ))}
           </div>
-          <ViewAll to="/series">View all series</ViewAll>
+          <div className="cta" style={{ justifyContent: 'center' }}>
+            <Btn href={INSTAGRAM_REELS_URL}>Watch all reels on Instagram</Btn>
+          </div>
         </div>
       </section>
 

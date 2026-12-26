@@ -69,3 +69,15 @@ export const associations=[
 export const covers=[['#d9ddcf','#626c54','#323a2b'],['#c8ccbe','#59654f','#2a3124'],['#b6beaf','#6b7560','#323a2b'],['#e6e9de','#838b74','#46503d'],['#c8ccbe','#46503d','#2a3124']];
 export const nodeColors=['#323a2b','#3d4734','#46503d','#59654f','#626c54','#6b7560','#737d66'];
 export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Terms','https://calendly.com/terms']]; // bookings are handled by Calendly
+
+// Instagram "Pregnancy Series" (7 reels). Covers are rebuilt in the site, not copied from Instagram.
+// `url` = the exact reel link. Until it is added, a card opens her Reels tab instead.
+export const INSTAGRAM_REELS_URL='https://www.instagram.com/chaittali_shahh/reels/';
+export const pregnancySeries=[
+ {cover:"Mom's emotions during pregnancy plays an important role in brain development",t:"Your emotions shape your baby's brain",d:'Why a calm, happy mom matters for brain development before birth.',url:null},
+ {cover:'Exercise: move your body and get a smarter and calmer baby!',t:'Move your body, grow a calmer baby',d:'How staying active in pregnancy supports a smarter, calmer baby.',url:null},
+ {cover:"Pregnancy sleep = baby's brain fuel",t:'Sleep is brain fuel for your baby',d:'Why good rest during pregnancy matters for brain development.',url:null},
+ {cover:'You might be unknowingly harming your baby',t:'Everyday habits to watch out for',d:'Small things during pregnancy that you may not realise matter.',url:null},
+ {cover:'Pregnancy stress = stressed baby',t:'Calm mom, calm baby',d:'How stress in pregnancy reaches your baby, and what helps.',url:null},
+ {cover:'Did you know your baby can hear and remember things in womb?',t:'Your baby is already listening',d:'What your baby can hear and remember before birth.',url:null},
+ {cover:'Brain development during pregnancy',t:"How your baby's brain grows before birth",d:'A simple overview of brain development during pregnancy.',url:null}];

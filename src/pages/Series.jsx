@@ -5,7 +5,9 @@ import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import SeriesCard from '../components/SeriesCard.jsx'
-import { reels } from '../data/content.js'
+import PregnancyCard from '../components/PregnancyCard.jsx'
+import SectionHead from '../components/SectionHead.jsx'
+import { reels, pregnancySeries } from '../data/content.js'
 import { coverStyle } from '../lib/helpers.js'
 
 const TABS = ['All', 'My Story', 'Parent Questions', '1-Minute Fixes', 'Behind the Scenes']
@@ -35,8 +37,24 @@ export default function Series() {
           <span className="count">30 reels · 3 takes</span>
         </div>
       </section>
-      <section className="sec" style={{ paddingTop: 34 }}>
+      <section className="sec" style={{ paddingBottom: 0 }}>
         <div className="wrap">
+          <SectionHead
+            badge="Pregnancy Series"
+            icon="heart"
+            title="7 reels for your baby’s brain, before birth"
+            sub="Short videos for expecting moms. Each one opens on Instagram."
+          />
+          <div className="sgrid">
+            {pregnancySeries.map((r) => (
+              <PregnancyCard key={r.cover} reel={r} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="sec">
+        <div className="wrap">
+          <SectionHead title="More from the series" />
           <div className="filters" role="group" aria-label="Filter reels">
             {TABS.map((f) => (
               <button
