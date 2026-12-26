@@ -7,7 +7,7 @@ import SectionHead from '../components/SectionHead.jsx'
 import Socials from '../components/Socials.jsx'
 import RoadmapArt from '../components/RoadmapArt.jsx'
 import portrait from '../assets/portrait-about.jpg'
-import { site, values } from '../data/content.js'
+import { site, values, MEMBER_URL } from '../data/content.js'
 import { aboutIntro, story, journey, finale, purpose, future } from '../data/about.js'
 
 // One stop on the My Journey timeline. The first paragraphs show; the rest opens with "Read more".
@@ -234,13 +234,19 @@ export default function About() {
             <Sprig style={{ right: -30, bottom: -40, width: 220, transform: 'rotate(-10deg)' }} />
             <h2 className="t-display">Let’s connect</h2>
             <p className="t-lg">
-              Follow along for simple, age-wise brain activities, or book a free 20-minute clarity call.
+              Follow along for simple, age-wise brain activities, then choose where you are right now.
             </p>
             <div className="cta">
-              <Btn kind="w">{site.cta1}</Btn>
-              <Btn kind="gw" to="/series">
-                Watch the series
-              </Btn>
+              <Btn kind="w">I’m new here</Btn>
+              {MEMBER_URL ? (
+                <Btn kind="gw" href={MEMBER_URL}>
+                  I’m a member
+                </Btn>
+              ) : (
+                <span className="btn btn-gw is-pending" role="link" aria-disabled="true" title="Link coming soon">
+                  I’m a member
+                </span>
+              )}
             </div>
             <Socials style={{ justifyContent: 'center', marginTop: 24 }} />
           </div>
