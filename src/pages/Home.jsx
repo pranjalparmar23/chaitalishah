@@ -110,7 +110,7 @@ export default function Home() {
           <SectionHead badge="Learn With Me" icon="play" title="Follow the series, one step at a time" />
           <div className="hs">
             {reels.slice(0, 6).map((s, i) => (
-              <SeriesCard key={s.n} reel={s} index={i} latest={i === 0} />
+              <SeriesCard key={s.n} reel={s} index={i} />
             ))}
           </div>
           <ViewAll to="/series">View all series</ViewAll>

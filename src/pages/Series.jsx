@@ -54,8 +54,6 @@ export default function Series() {
             <Link className="feat" to={`/episode/${FEATURED.n}`}>
               <div className="cwrap">
                 <div className="cover" style={coverStyle(0)}>
-                  <span className="new">LATEST</span>
-                  <span className="rn">03</span>
                   <span className="play" style={{ width: 72, height: 72 }}>
                     <Icon name="play" />
                   </span>

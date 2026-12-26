@@ -30,7 +30,6 @@ export default function Episode() {
           </div>
           <div className="ep" style={{ marginTop: 22 }}>
             <div className="player" style={coverStyle(i)}>
-              <span className="rn">{pad(reel.n)}</span>
               <span className="play">
                 <Icon name="play" />
               </span>
