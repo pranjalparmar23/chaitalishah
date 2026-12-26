@@ -1,20 +1,18 @@
 import Icon from './Icon.jsx'
-import { INSTAGRAM_REELS_URL } from '../data/content.js'
 
-// A reel from the Instagram "Pregnancy Series". Opens the reel in a new tab.
+// A reel from the Instagram "Pregnancy Series", shown with her own reel cover. Opens the reel in a new tab.
 export default function PregnancyCard({ reel }) {
-  const href = reel.url || INSTAGRAM_REELS_URL
   return (
-    <a className="pcard" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${reel.t}: watch on Instagram`}>
+    <a className="pcard" href={reel.url} target="_blank" rel="noopener noreferrer" aria-label={`${reel.t}: watch on Instagram`}>
       <div className="pcover">
-        <span className="plabel">Pregnancy Series</span>
+        <img src={reel.img} alt={`Reel cover: ${reel.cover}`} width="540" height="960" />
         <span className="pplay">
           <Icon name="play" />
         </span>
-        <span className="ptitle">{reel.cover}</span>
+        {reel.main && <span className="pmain">Start here</span>}
       </div>
       <div className="sbody">
-        <small>Pregnancy Series · Instagram reel</small>
+        <small>Pregnancy Series · Part {reel.n}</small>
         <h3>{reel.t}</h3>
         <p>{reel.d}</p>
         <span className="pwatch">

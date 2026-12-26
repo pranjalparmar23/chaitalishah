@@ -111,11 +111,11 @@ export default function Home() {
             badge="Learn With Me"
             icon="play"
             title="The Pregnancy Series: 7 reels on your baby’s brain"
-            sub="Short, simple videos on how your emotions, sleep, movement and stress shape your baby’s brain before birth."
+            sub="Seven short reels on how your emotions, sleep, movement and stress shape your baby’s brain before birth. Start with part 1."
           />
           <div className="hs">
             {pregnancySeries.map((r) => (
-              <PregnancyCard key={r.cover} reel={r} />
+              <PregnancyCard key={r.n} reel={r} />
             ))}
           </div>
           <div className="cta" style={{ justifyContent: 'center' }}>

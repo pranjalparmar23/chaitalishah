@@ -43,11 +43,11 @@ export default function Series() {
             badge="Pregnancy Series"
             icon="heart"
             title="7 reels for your baby’s brain, before birth"
-            sub="Short videos for expecting moms. Each one opens on Instagram."
+            sub="Short videos for expecting moms, starting with part 1. Each one opens on Instagram."
           />
           <div className="sgrid">
             {pregnancySeries.map((r) => (
-              <PregnancyCard key={r.cover} reel={r} />
+              <PregnancyCard key={r.n} reel={r} />
             ))}
           </div>
         </div>

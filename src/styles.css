@@ -381,11 +381,10 @@ button{font:inherit;color:inherit}
 /* ---------- Instagram Pregnancy Series cards (covers rebuilt in the site's own code) ---------- */
 .pcard{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--s200);border-top:3px solid var(--o600);transition:transform .3s,box-shadow .3s}
 .pcard:hover{transform:translateY(-6px);box-shadow:0 30px 56px -26px rgba(50,58,43,.6)}
-.pcover{position:relative;aspect-ratio:4/5;background:radial-gradient(circle at 85% 105%,rgba(131,139,116,.4),transparent 55%),#0b0c0a;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.pcover::after{content:"";position:absolute;right:-46px;bottom:-46px;width:170px;height:170px;border-radius:50%;border:2px solid rgba(157,165,142,.3);box-shadow:0 0 0 18px rgba(157,165,142,.08)}
-.plabel{position:absolute;left:18px;top:16px;font:400 1.05rem var(--fc);letter-spacing:.14em;text-transform:uppercase;color:var(--s300)}
-.pplay{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:9px;background:#fff;color:#0b0c0a;display:grid;place-items:center}
+.pcover{position:relative;aspect-ratio:3/4;background:#0b0c0a;overflow:hidden}
+.pcover img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.pplay{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.95);color:#0b0c0a;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
 .pplay .ic{width:15px;height:15px;vertical-align:0}
-.ptitle{position:relative;z-index:1;font:400 clamp(1.8rem,3vw,2.2rem)/1.04 var(--fc);text-transform:uppercase;letter-spacing:.01em;margin-top:30px;max-width:90%}
+.pmain{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:var(--o700);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 .pwatch{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;color:var(--o800)}
 .pwatch .arr{transition:transform .25s}.pcard:hover .pwatch .arr{transform:translateX(5px)}

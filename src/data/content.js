@@ -1,6 +1,14 @@
 // Site content. Everything shown on the website lives here so it can be edited in one place.
 // Facts come from Chaitali's approved brief; keep them in sync with the chatbot answers.
 
+import ps1 from '../assets/series/1.jpg'
+import ps2 from '../assets/series/2.jpg'
+import ps3 from '../assets/series/3.jpg'
+import ps4 from '../assets/series/4.jpg'
+import ps5 from '../assets/series/5.jpg'
+import ps6 from '../assets/series/6.jpg'
+import ps7 from '../assets/series/7.jpg'
+
 export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 20-min call" button points here
 export const site={
  name:'Chaitali Shah',
@@ -70,14 +78,14 @@ export const covers=[['#d9ddcf','#626c54','#323a2b'],['#c8ccbe','#59654f','#2a31
 export const nodeColors=['#323a2b','#3d4734','#46503d','#59654f','#626c54','#6b7560','#737d66'];
 export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Terms','https://calendly.com/terms']]; // bookings are handled by Calendly
 
-// Instagram "Pregnancy Series" (7 reels). Covers are rebuilt in the site, not copied from Instagram.
-// `url` = the exact reel link. Until it is added, a card opens her Reels tab instead.
+// Instagram "Pregnancy Series": 7 reels in series order (the first is the main video of the series).
+// Covers are her own reel covers, saved in src/assets/series. Each card opens its reel on Instagram.
 export const INSTAGRAM_REELS_URL='https://www.instagram.com/chaittali_shahh/reels/';
 export const pregnancySeries=[
- {cover:"Mom's emotions during pregnancy plays an important role in brain development",t:"Your emotions shape your baby's brain",d:'Why a calm, happy mom matters for brain development before birth.',url:null},
- {cover:'Exercise: move your body and get a smarter and calmer baby!',t:'Move your body, grow a calmer baby',d:'How staying active in pregnancy supports a smarter, calmer baby.',url:null},
- {cover:"Pregnancy sleep = baby's brain fuel",t:'Sleep is brain fuel for your baby',d:'Why good rest during pregnancy matters for brain development.',url:null},
- {cover:'You might be unknowingly harming your baby',t:'Everyday habits to watch out for',d:'Small things during pregnancy that you may not realise matter.',url:null},
- {cover:'Pregnancy stress = stressed baby',t:'Calm mom, calm baby',d:'How stress in pregnancy reaches your baby, and what helps.',url:null},
- {cover:'Did you know your baby can hear and remember things in womb?',t:'Your baby is already listening',d:'What your baby can hear and remember before birth.',url:null},
- {cover:'Brain development during pregnancy',t:"How your baby's brain grows before birth",d:'A simple overview of brain development during pregnancy.',url:null}];
+ {n:1,img:ps1,cover:'Brain development during pregnancy',t:'The Spark of Life: how your baby’s brain begins',d:'In week 5 the neural tube forms, the start of your baby’s brain and spinal cord.',url:'https://www.instagram.com/reels/DNQpUWXzpGg/',main:true},
+ {n:2,img:ps2,cover:'Did you know your baby can hear and remember things in womb?',t:'Your baby is listening in the womb',d:'Hearing starts at week 8, and by week 24 your baby knows your voice.',url:'https://www.instagram.com/reels/DNTBw1CzCAz/'},
+ {n:3,img:ps3,cover:'Pregnancy stress = stressed baby',t:'Mom’s stress is baby’s brain stress',d:'Calm your mind to give your baby a healthy start, with a free affirmations list.',url:'https://www.instagram.com/reels/DNWCrOSzuSO/'},
+ {n:4,img:ps4,cover:'You might be unknowingly harming your baby',t:'5 pregnancy pitfalls to avoid',d:'Common mistakes that can affect your baby’s health, and what to do instead.',url:'https://www.instagram.com/reels/DNYnhsDz_w4/'},
+ {n:5,img:ps5,cover:'Pregnancy sleep = baby’s brain fuel',t:'Rest, recharge, repeat',d:'Why sleep during pregnancy supports your baby’s brain development.',url:'https://www.instagram.com/reels/DNakTlUTz6Y/'},
+ {n:6,img:ps6,cover:'Exercise: move your body and get a smarter and calmer baby!',t:'Exercise for a smarter, calmer baby',d:'How regular activity helps fetal brain development and lowers stress.',url:'https://www.instagram.com/reels/DNdy7MBiGih/'},
+ {n:7,img:ps7,cover:'Mom’s emotions during pregnancy play an important role in brain development',t:'Mom’s emotions matter',d:'A calm, happy mom gives her baby’s brain a nurturing place to grow.',url:'https://www.instagram.com/reels/DNfv4iGTYf1/'}];
