@@ -78,7 +78,7 @@ export const covers=[['#d9ddcf','#626c54','#323a2b'],['#c8ccbe','#59654f','#2a31
 export const nodeColors=['#323a2b','#3d4734','#46503d','#59654f','#626c54','#6b7560','#737d66'];
 export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Terms','https://calendly.com/terms']]; // bookings are handled by Calendly
 
-// Instagram "Pregnancy Series": 7 reels in series order (the first is the main video of the series).
+// Instagram "Pregnancy Series": 7 videos in series order (the first is the main video of the series).
 // Covers are her own reel covers, saved in src/assets/series. Each card opens its reel on Instagram.
 export const INSTAGRAM_REELS_URL='https://www.instagram.com/chaittali_shahh/reels/';
 export const pregnancySeries=[

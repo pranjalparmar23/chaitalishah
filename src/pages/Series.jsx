@@ -43,7 +43,7 @@ export default function Series() {
             badge="Pregnancy Series"
             icon="heart"
             title="The Pregnancy Series"
-            sub="7 reels on how a mother’s habits shape her baby’s brain"
+            sub="7 videos on how a mother’s habits shape her baby’s brain"
           />
           <div className="sgrid">
             {pregnancySeries.map((r) => (

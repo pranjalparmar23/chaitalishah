@@ -111,7 +111,7 @@ export default function Home() {
             badge="Learn With Me"
             icon="play"
             title="The Pregnancy Series"
-            sub="7 reels on how a mother’s habits shape her baby’s brain"
+            sub="7 videos on how a mother’s habits shape her baby’s brain"
           />
           <div className="hs">
             {pregnancySeries.map((r) => (
@@ -119,7 +119,7 @@ export default function Home() {
             ))}
           </div>
           <div className="cta" style={{ justifyContent: 'center' }}>
-            <Btn href={INSTAGRAM_REELS_URL}>Watch all reels on Instagram</Btn>
+            <Btn href={INSTAGRAM_REELS_URL}>Watch all videos on Instagram</Btn>
           </div>
         </div>
       </section>

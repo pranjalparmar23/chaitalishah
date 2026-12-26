@@ -1,11 +1,11 @@
 import Icon from './Icon.jsx'
 
-// A reel from the Instagram "Pregnancy Series", shown with her own reel cover. Opens the reel in a new tab.
+// A video from the Instagram "Pregnancy Series", shown with its own cover. Opens the video in a new tab.
 export default function PregnancyCard({ reel }) {
   return (
     <a className="pcard" href={reel.url} target="_blank" rel="noopener noreferrer" aria-label={`${reel.t}: watch on Instagram`}>
       <div className="pcover">
-        <img src={reel.img} alt={`Reel cover: ${reel.cover}`} width="540" height="752" />
+        <img src={reel.img} alt={`Video cover: ${reel.cover}`} width="540" height="752" />
         <span className="pplay">
           <Icon name="play" />
         </span>
