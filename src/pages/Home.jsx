@@ -84,16 +84,12 @@ export default function Home() {
           <div className="bento">
             {site.cards.map((c, i) => (
               <article key={c.k} className={`bx bx${i + 1}`}>
+                <span className="vl">{c.l}</span>
                 <div className="vic">
                   <Icon name={c.i} />
                 </div>
                 <span className="vk">{c.k}</span>
-                <small className="vl">{c.l}</small>
                 <h3 className="t-title">{c.t}</h3>
-                <p>{c.d}</p>
-                <span className="bn" aria-hidden="true">
-                  0{i + 1}
-                </span>
               </article>
             ))}
           </div>
