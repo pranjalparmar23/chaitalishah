@@ -11,6 +11,9 @@ import ps7 from '../assets/series/7.jpg'
 
 // Paid course for members. Chaitali will send the link; until it is set the "I’m a member" button shows as "coming soon".
 export const MEMBER_URL=''
+// Where the chatbot sends a visitor's email (a form-service URL that forwards to Chaitali's inbox).
+// Empty = the email is NOT sent or stored anywhere; the chatbot then asks without promising a follow-up.
+export const LEAD_ENDPOINT=''
 export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 20-min call" button points here
 export const site={
  name:'Chaitali Shah',

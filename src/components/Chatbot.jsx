@@ -1,13 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import Answer from './ChatAnswers.jsx'
 import { CHIPS, findIntent } from '../chatbot/intents.js'
+import { isValidEmail, sendLead } from '../chatbot/email.js'
+import { LEAD_ENDPOINT } from '../data/content.js'
 import heroImg from '../assets/hero.jpg'
 
-const WELCOME = (
+const EMAIL_ASK = (
   <>
     Hi, I’m the Brainy Tots assistant 🌿
     <br />
-    Ask me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity call.
+    {LEAD_ENDPOINT
+      ? 'May I have your email id? Chaitali can then connect with you by email.'
+      : 'May I have your email id? Then you can ask me anything below.'}
+  </>
+)
+
+const WELCOME = (
+  <>
+    Lovely, thank you! Ask me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity
+    call.
   </>
 )
 
@@ -17,6 +28,8 @@ export default function Chatbot() {
   const [typing, setTyping] = useState(false)
   const [nudge, setNudge] = useState(false)
   const [draft, setDraft] = useState('')
+  const [stage, setStage] = useState('email') // 'email' first, then 'chat'
+  const [error, setError] = useState('')
   const started = useRef(false)
   const nextId = useRef(0)
   const bodyRef = useRef(null)
@@ -53,7 +66,7 @@ export default function Chatbot() {
     setNudge(false)
     if (next && !started.current) {
       started.current = true
-      push('b', WELCOME)
+      push('b', EMAIL_ASK)
     }
     if (next) later(() => inputRef.current?.focus(), 300)
   }
@@ -82,8 +95,49 @@ export default function Chatbot() {
     }, 650)
   }
 
+  const goToChat = (note) => {
+    setTyping(true)
+    later(() => {
+      setTyping(false)
+      push('b', note)
+      push('b', WELCOME)
+      setStage('chat')
+      later(() => inputRef.current?.focus(), 100)
+    }, 600)
+  }
+
+  const submitEmail = async () => {
+    const v = draft.trim()
+    if (typing) return
+    if (!isValidEmail(v)) {
+      setError('Please enter a valid email id, like name@example.com')
+      return
+    }
+    setError('')
+    setDraft('')
+    push('u', v)
+    setTyping(true)
+    const sent = await sendLead(LEAD_ENDPOINT, v)
+    setTyping(false)
+    if (!LEAD_ENDPOINT) goToChat('Thanks!')
+    else if (sent) goToChat('Thank you, Chaitali will connect with you by email.')
+    else goToChat('I couldn’t send your email just now. You can book a call with Chaitali anytime.')
+  }
+
+  const skipEmail = () => {
+    if (typing) return
+    setError('')
+    setDraft('')
+    push('u', 'Skip for now')
+    goToChat('No problem.')
+  }
+
   const submit = (e) => {
     e.preventDefault()
+    if (stage === 'email') {
+      submitEmail()
+      return
+    }
     const v = draft
     setDraft('')
     ask(v)
@@ -141,22 +195,37 @@ export default function Chatbot() {
           )}
         </div>
         <div className="cb-chips">
+          {open && stage === 'email' && (
+            <button type="button" onClick={skipEmail}>
+              Skip for now
+            </button>
+          )}
           {open &&
+            stage === 'chat' &&
             CHIPS.map((c) => (
               <button type="button" key={c} onClick={() => ask(c)}>
                 {c}
               </button>
             ))}
         </div>
-        <form className="cb-form" autoComplete="off" onSubmit={submit}>
+        {error && (
+          <div className="cb-err" role="alert">
+            {error}
+          </div>
+        )}
+        <form className="cb-form" autoComplete={stage === 'email' ? 'email' : 'off'} noValidate onSubmit={submit}>
           <input
             ref={inputRef}
-            type="text"
-            placeholder="Type your question…"
-            aria-label="Your question"
-            maxLength={200}
+            type={stage === 'email' ? 'email' : 'text'}
+            inputMode={stage === 'email' ? 'email' : 'text'}
+            placeholder={stage === 'email' ? 'Your email id…' : 'Type your question…'}
+            aria-label={stage === 'email' ? 'Your email id' : 'Your question'}
+            maxLength={stage === 'email' ? 254 : 200}
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => {
+              setDraft(e.target.value)
+              if (error) setError('')
+            }}
           />
           <button type="submit" aria-label="Send">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

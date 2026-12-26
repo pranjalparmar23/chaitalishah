@@ -499,3 +499,4 @@ button{font:inherit;color:inherit}
 
 .btn.is-pending{opacity:.6;cursor:not-allowed}
 .btn.is-pending:hover{transform:none;background:transparent}
+.cb-err{padding:0 16px 8px;background:var(--paper);color:#9a3b2e;font:700 .78rem var(--fb)}
