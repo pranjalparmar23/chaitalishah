@@ -82,10 +82,10 @@ export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Ter
 // Covers are her own reel covers, saved in src/assets/series. Each card opens its reel on Instagram.
 export const INSTAGRAM_REELS_URL='https://www.instagram.com/chaittali_shahh/reels/';
 export const pregnancySeries=[
- {n:1,img:ps1,cover:'Brain development during pregnancy',t:'The Spark of Life: how your baby’s brain begins',d:'In week 5 the neural tube forms, the start of your baby’s brain and spinal cord.',url:'https://www.instagram.com/reels/DNQpUWXzpGg/',main:true},
- {n:2,img:ps2,cover:'Did you know your baby can hear and remember things in womb?',t:'Your baby is listening in the womb',d:'Hearing starts at week 8, and by week 24 your baby knows your voice.',url:'https://www.instagram.com/reels/DNTBw1CzCAz/'},
- {n:3,img:ps3,cover:'Pregnancy stress = stressed baby',t:'Mom’s stress is baby’s brain stress',d:'Calm your mind to give your baby a healthy start, with a free affirmations list.',url:'https://www.instagram.com/reels/DNWCrOSzuSO/'},
- {n:4,img:ps4,cover:'You might be unknowingly harming your baby',t:'5 pregnancy pitfalls to avoid',d:'Common mistakes that can affect your baby’s health, and what to do instead.',url:'https://www.instagram.com/reels/DNYnhsDz_w4/'},
- {n:5,img:ps5,cover:'Pregnancy sleep = baby’s brain fuel',t:'Rest, recharge, repeat',d:'Why sleep during pregnancy supports your baby’s brain development.',url:'https://www.instagram.com/reels/DNakTlUTz6Y/'},
- {n:6,img:ps6,cover:'Exercise: move your body and get a smarter and calmer baby!',t:'Exercise for a smarter, calmer baby',d:'How regular activity helps fetal brain development and lowers stress.',url:'https://www.instagram.com/reels/DNdy7MBiGih/'},
- {n:7,img:ps7,cover:'Mom’s emotions during pregnancy play an important role in brain development',t:'Mom’s emotions matter',d:'A calm, happy mom gives her baby’s brain a nurturing place to grow.',url:'https://www.instagram.com/reels/DNfv4iGTYf1/'}];
+ {n:1,img:ps1,cover:'Brain development during pregnancy',t:'How your baby’s brain begins',d:'In week 5 the neural tube forms. It becomes your baby’s brain and spinal cord.',url:'https://www.instagram.com/reels/DNQpUWXzpGg/'},
+ {n:2,img:ps2,cover:'Did you know your baby can hear and remember things in womb?',t:'Your baby can hear you',d:'Hearing starts at week 8. By week 24 your baby knows your voice.',url:'https://www.instagram.com/reels/DNTBw1CzCAz/'},
+ {n:3,img:ps3,cover:'Pregnancy stress = stressed baby',t:'Your stress reaches your baby',d:'Calming your mind protects your baby’s developing brain.',url:'https://www.instagram.com/reels/DNWCrOSzuSO/'},
+ {n:4,img:ps4,cover:'You might be unknowingly harming your baby',t:'5 pregnancy mistakes to avoid',d:'Smoking, caffeine, junk food, toxic cleaners and stress, and what to do instead.',url:'https://www.instagram.com/reels/DNYnhsDz_w4/'},
+ {n:5,img:ps5,cover:'Pregnancy sleep = baby’s brain fuel',t:'Sleep fuels your baby’s brain',d:'Good rest supports your baby’s brain development.',url:'https://www.instagram.com/reels/DNakTlUTz6Y/'},
+ {n:6,img:ps6,cover:'Exercise: move your body and get a smarter and calmer baby!',t:'Move for a calmer baby',d:'Regular activity supports fetal brain development and lowers stress.',url:'https://www.instagram.com/reels/DNdy7MBiGih/'},
+ {n:7,img:ps7,cover:'Mom’s emotions during pregnancy play an important role in brain development',t:'Your emotions shape your baby’s brain',d:'A calm, happy mom gives her baby a nurturing start.',url:'https://www.instagram.com/reels/DNfv4iGTYf1/'}];

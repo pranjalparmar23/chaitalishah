@@ -42,8 +42,8 @@ export default function Series() {
           <SectionHead
             badge="Pregnancy Series"
             icon="heart"
-            title="7 reels for your baby’s brain, before birth"
-            sub="Short videos for expecting moms, starting with part 1. Each one opens on Instagram."
+            title="The Pregnancy Series"
+            sub="7 reels on how a mother’s habits shape her baby’s brain"
           />
           <div className="sgrid">
             {pregnancySeries.map((r) => (

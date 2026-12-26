@@ -5,11 +5,10 @@ export default function PregnancyCard({ reel }) {
   return (
     <a className="pcard" href={reel.url} target="_blank" rel="noopener noreferrer" aria-label={`${reel.t}: watch on Instagram`}>
       <div className="pcover">
-        <img src={reel.img} alt={`Reel cover: ${reel.cover}`} width="540" height="960" />
+        <img src={reel.img} alt={`Reel cover: ${reel.cover}`} width="540" height="752" />
         <span className="pplay">
           <Icon name="play" />
         </span>
-        {reel.main && <span className="pmain">Start here</span>}
       </div>
       <div className="sbody">
         <small>Pregnancy Series · Part {reel.n}</small>

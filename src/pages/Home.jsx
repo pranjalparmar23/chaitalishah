@@ -110,8 +110,8 @@ export default function Home() {
           <SectionHead
             badge="Learn With Me"
             icon="play"
-            title="The Pregnancy Series: 7 reels on your baby’s brain"
-            sub="Seven short reels on how your emotions, sleep, movement and stress shape your baby’s brain before birth. Start with part 1."
+            title="The Pregnancy Series"
+            sub="7 reels on how a mother’s habits shape her baby’s brain"
           />
           <div className="hs">
             {pregnancySeries.map((r) => (

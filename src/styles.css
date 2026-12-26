@@ -169,7 +169,7 @@ button{font:inherit;color:inherit}
 .hs{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 22px;scroll-snap-type:x mandatory}
 .hs .scard,.hs .pcard{flex:0 0 min(78%,300px);scroll-snap-align:start}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
-.scard{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--s200);border-top:3px solid var(--o600);transition:transform .3s,box-shadow .3s}
+.scard{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--s200);transition:transform .3s,box-shadow .3s}
 .scard:hover{transform:translateY(-6px);box-shadow:0 30px 56px -26px rgba(50,58,43,.6)}
 .cwrap{overflow:hidden}
 .cover{aspect-ratio:16/10;position:relative;overflow:hidden;background:radial-gradient(circle at 22% 12%,var(--a),transparent 60%),linear-gradient(135deg,var(--b),var(--c));display:flex;align-items:flex-end;padding:14px;transition:transform .6s}
@@ -379,12 +379,14 @@ button{font:inherit;color:inherit}
 .assoc-sec{padding-bottom:clamp(28px,3.5vw,44px)}
 
 /* ---------- Instagram Pregnancy Series cards (covers rebuilt in the site's own code) ---------- */
-.pcard{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--s200);border-top:3px solid var(--o600);transition:transform .3s,box-shadow .3s}
+.pcard{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--s200);transition:transform .3s,box-shadow .3s}
 .pcard:hover{transform:translateY(-6px);box-shadow:0 30px 56px -26px rgba(50,58,43,.6)}
-.pcover{position:relative;aspect-ratio:3/4;background:#0b0c0a;overflow:hidden}
-.pcover img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.pcover{position:relative;aspect-ratio:540/752;background:#000;overflow:hidden}
+.pcover img{width:100%;height:100%;object-fit:cover;display:block}
 .pplay{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.95);color:#0b0c0a;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
 .pplay .ic{width:15px;height:15px;vertical-align:0}
-.pmain{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:var(--o700);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 .pwatch{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;color:var(--o800)}
 .pwatch .arr{transition:transform .25s}.pcard:hover .pwatch .arr{transform:translateX(5px)}
+.pcard .sbody p{display:block;-webkit-line-clamp:unset;overflow:visible}
+.pcard .sbody{flex:1;display:flex;flex-direction:column}
+.pcard .pwatch{margin-top:auto;padding-top:10px}
