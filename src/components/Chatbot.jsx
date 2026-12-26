@@ -1,15 +1,45 @@
 import { useEffect, useRef, useState } from 'react'
 import Answer from './ChatAnswers.jsx'
-import { CHIPS, findIntent } from '../chatbot/intents.js'
+import { CHIPS, findIntent, followUps } from '../chatbot/intents.js'
+import { AGE_CHIPS, parseAge, recommend } from '../chatbot/programmes.js'
+import { buildSummary, isValidEmail, sendLead } from '../chatbot/email.js'
+import { LEAD_ENDPOINT } from '../data/content.js'
+import { future } from '../data/about.js'
 import heroImg from '../assets/hero.jpg'
 
-const WELCOME = (
+const EMAIL_ASK = (
   <>
     Hi, I’m the Brainy Tots assistant 🌿
     <br />
-    Ask me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity call.
+    {LEAD_ENDPOINT
+      ? 'May I have your email id? Chaitali can then connect with you by email.'
+      : 'May I have your email id? Then you can ask me anything below.'}
+    {LEAD_ENDPOINT && (
+      <small className="cb-priv">Your email and what you ask here are shared with Chaitali.</small>
+    )}
   </>
 )
+
+const WELCOME = (
+  <>
+    Lovely, thank you! Ask me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity
+    call.
+  </>
+)
+
+// Sends the not-yet-sent part of the visitor's chat to Chaitali. Only when an endpoint is configured
+// and the visitor gave an email.
+function flushLog(log, keepalive = false) {
+  if (!LEAD_ENDPOINT || !log.email) return
+  const fresh = log.events.slice(log.sent)
+  if (!fresh.length) return
+  log.sent = log.events.length
+  sendLead(
+    LEAD_ENDPOINT,
+    { _subject: 'Chatbot conversation summary', email: log.email, message: buildSummary(log.email, fresh) },
+    { keepalive },
+  )
+}
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
@@ -17,6 +47,12 @@ export default function Chatbot() {
   const [typing, setTyping] = useState(false)
   const [nudge, setNudge] = useState(false)
   const [draft, setDraft] = useState('')
+  const [stage, setStage] = useState('email') // 'email' first, then 'chat'
+  const [error, setError] = useState('')
+  const [suggest, setSuggest] = useState([]) // quick replies under the conversation
+  const log = useRef({ email: '', events: [], sent: 0 }) // what this visitor did, for Chaitali's summary
+  const mode = useRef('normal') // 'age' while waiting for the child's age
+  const session = useRef(0) // bumped on New chat so late timers and sends are ignored
   const started = useRef(false)
   const nextId = useRef(0)
   const bodyRef = useRef(null)
@@ -25,7 +61,8 @@ export default function Chatbot() {
   const timers = useRef([])
 
   const later = (fn, ms) => {
-    const t = setTimeout(fn, ms)
+    const s = session.current
+    const t = setTimeout(() => s === session.current && fn(), ms)
     timers.current.push(t)
   }
 
@@ -41,6 +78,13 @@ export default function Chatbot() {
     }
   }, [])
 
+  // send the summary if the visitor leaves the page mid-chat
+  useEffect(() => {
+    const onHide = () => flushLog(log.current, true)
+    window.addEventListener('pagehide', onHide)
+    return () => window.removeEventListener('pagehide', onHide)
+  }, [])
+
   useEffect(() => {
     const el = bodyRef.current
     if (el) el.scrollTop = el.scrollHeight
@@ -49,11 +93,12 @@ export default function Chatbot() {
   const push = (who, body) => setMessages((m) => [...m, { id: nextId.current++, who, body }])
 
   const toggle = (next) => {
+    if (!next) flushLog(log.current)
     setOpen(next)
     setNudge(false)
     if (next && !started.current) {
       started.current = true
-      push('b', WELCOME)
+      push('b', EMAIL_ASK)
     }
     if (next) later(() => inputRef.current?.focus(), 300)
   }
@@ -62,6 +107,7 @@ export default function Chatbot() {
     if (!open) return undefined
     const onKey = (e) => {
       if (e.key === 'Escape') {
+        flushLog(log.current)
         setOpen(false)
         fabRef.current?.focus()
       }
@@ -70,20 +116,113 @@ export default function Chatbot() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
+  const newChat = () => {
+    flushLog(log.current)
+    log.current = { email: '', events: [], sent: 0 }
+    session.current += 1
+    timers.current.forEach(clearTimeout)
+    timers.current.length = 0
+    mode.current = 'normal'
+    setTyping(false)
+    setStage('email')
+    setSuggest([])
+    setError('')
+    setDraft('')
+    setMessages([{ id: nextId.current++, who: 'b', body: EMAIL_ASK }])
+    later(() => inputRef.current?.focus(), 100)
+  }
+
   const ask = (q) => {
     const text = q.trim()
     if (typing || !text) return
     push('u', text)
     setTyping(true)
-    const id = findIntent(text)
+    let id
+    let data
+    const wasAgeStep = mode.current === 'age'
+    if (mode.current === 'age') {
+      const a = parseAge(text)
+      const other = findIntent(text)
+      if (a) {
+        mode.current = 'normal'
+        id = 'recommend'
+        data = { a, stages: recommend(a) }
+      } else if (other !== 'fallback' && other !== 'programme') {
+        mode.current = 'normal'
+        id = other
+      } else {
+        id = 'ageRetry'
+      }
+    } else {
+      id = findIntent(text)
+      if (id === 'programme') mode.current = 'age'
+    }
+    log.current.events.push({ kind: 'q', text, topic: wasAgeStep && id === 'recommend' ? 'programme' : id })
+    if (data) {
+      log.current.events.push({
+        kind: 'rec',
+        age: text,
+        titles: data.stages.map((i) => future.stages[i].title),
+      })
+    }
     later(() => {
       setTyping(false)
-      push('b', <Answer id={id} />)
+      push('b', <Answer id={id} data={data} />)
+      setSuggest(id === 'programme' || id === 'ageRetry' ? AGE_CHIPS : followUps(id))
     }, 650)
+  }
+
+  const goToChat = (note) => {
+    setTyping(true)
+    later(() => {
+      setTyping(false)
+      push('b', note)
+      push('b', WELCOME)
+      setStage('chat')
+      setSuggest(CHIPS)
+      later(() => inputRef.current?.focus(), 100)
+    }, 600)
+  }
+
+  const submitEmail = async () => {
+    const v = draft.trim()
+    if (typing) return
+    if (!isValidEmail(v)) {
+      setError('Please enter a valid email id, like name@example.com')
+      return
+    }
+    setError('')
+    setDraft('')
+    push('u', v)
+    setTyping(true)
+    const s = session.current
+    const sent = await sendLead(LEAD_ENDPOINT, {
+      _subject: 'Chatbot: new visitor email',
+      email: v,
+      message: `${v} opened the chatbot and shared their email.`,
+    })
+    if (s !== session.current) return
+    setTyping(false)
+    if (sent) log.current = { email: v, events: [], sent: 0 }
+    if (!LEAD_ENDPOINT) goToChat('Thanks!')
+    else if (sent) goToChat('Thank you, Chaitali will connect with you by email.')
+    else goToChat('I couldn’t send your email just now. You can book a call with Chaitali anytime.')
+  }
+
+  const skipEmail = () => {
+    if (typing) return
+    setError('')
+    setDraft('')
+    push('u', 'Skip for now')
+    goToChat(LEAD_ENDPOINT ? 'No problem, nothing is shared.' : 'No problem.')
   }
 
   const submit = (e) => {
     e.preventDefault()
+    if (stage === 'email') {
+      submitEmail()
+      return
+    }
     const v = draft
     setDraft('')
     ask(v)
@@ -115,6 +254,13 @@ export default function Chatbot() {
             <b>Brainy Tots Assistant</b>
             <small>Here to help, 24/7</small>
           </div>
+          <button className="cb-new" aria-label="Start a new chat" title="New chat" onClick={newChat}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" />
+            </svg>
+            <span>New chat</span>
+          </button>
           <button
             className="cb-x"
             aria-label="Close chat"
@@ -141,22 +287,37 @@ export default function Chatbot() {
           )}
         </div>
         <div className="cb-chips">
+          {open && stage === 'email' && (
+            <button type="button" onClick={skipEmail}>
+              Skip for now
+            </button>
+          )}
           {open &&
-            CHIPS.map((c) => (
+            stage === 'chat' &&
+            suggest.map((c) => (
               <button type="button" key={c} onClick={() => ask(c)}>
                 {c}
               </button>
             ))}
         </div>
-        <form className="cb-form" autoComplete="off" onSubmit={submit}>
+        {error && (
+          <div className="cb-err" role="alert">
+            {error}
+          </div>
+        )}
+        <form className="cb-form" autoComplete={stage === 'email' ? 'email' : 'off'} noValidate onSubmit={submit}>
           <input
             ref={inputRef}
-            type="text"
-            placeholder="Type your question…"
-            aria-label="Your question"
-            maxLength={200}
+            type={stage === 'email' ? 'email' : 'text'}
+            inputMode={stage === 'email' ? 'email' : 'text'}
+            placeholder={stage === 'email' ? 'Your email id…' : 'Type your question…'}
+            aria-label={stage === 'email' ? 'Your email id' : 'Your question'}
+            maxLength={stage === 'email' ? 254 : 200}
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => {
+              setDraft(e.target.value)
+              if (error) setError('')
+            }}
           />
           <button type="submit" aria-label="Send">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

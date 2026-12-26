@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { BOOK_URL, site } from '../data/content.js'
+import { future } from '../data/about.js'
 
 const Book = ({ children }) => (
   <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">
@@ -89,6 +90,57 @@ const ANSWERS = {
     </>
   ),
   thanks: () => <>You’re welcome! Anything else I can help with?</>,
+  programme: () => (
+    <>
+      Happy to help you find it. <b>How old is your child?</b> Pick one below, or type an age like “4 years” or “18
+      months”. If you’re expecting, just say so.
+    </>
+  ),
+  ageRetry: () => (
+    <>
+      I didn’t catch that age. Pick one below, or type it like “4 years” or “18 months”. You can also{' '}
+      <Book>book a free call</Book> and Chaitali will help you choose.
+    </>
+  ),
+  programmes: () => (
+    <>
+      Chaitali’s roadmap runs from pregnancy to 9 years and beyond:
+      <ul>
+        {future.stages.map((s) => (
+          <li key={s.title}>
+            <b>{s.title}</b> ({s.age}){s.status === 'building' ? ', in development' : ''}
+          </li>
+        ))}
+      </ul>
+      Say “find the right programme” and I’ll match one to your child’s age. See it all on the{' '}
+      <Link to="/about">About page</Link>.
+    </>
+  ),
+  recommend: ({ data }) => {
+    const picks = data.stages.map((i) => future.stages[i])
+    if (!picks.length) {
+      return (
+        <>
+          That’s outside the ages I know about (pregnancy to 12 years). A free 20-minute call is the best way to
+          talk it through with Chaitali. <Book>Book it here →</Book>
+        </>
+      )
+    }
+    return (
+      <>
+        {data.a.kind === 'expecting' ? 'Congratulations! 🌿 For this stage:' : 'For that age, these fit best:'}
+        <ul>
+          {picks.map((s) => (
+            <li key={s.title}>
+              <b>{s.title}</b> ({s.age}): {s.d}
+              {s.status === 'building' ? ' This one is still in development.' : ''}
+            </li>
+          ))}
+        </ul>
+        A free 20-minute call will match it to your child. <Book>Book it here →</Book>
+      </>
+    )
+  },
   fallback: () => (
     <>
       I’m not sure about that one. For anything personal to your child, a free 20-minute call with Chaitali is the
@@ -100,7 +152,7 @@ const ANSWERS = {
   ),
 }
 
-export default function Answer({ id }) {
+export default function Answer({ id, data }) {
   const render = ANSWERS[id] || ANSWERS.fallback
-  return render()
+  return render({ data })
 }

@@ -2,7 +2,7 @@ import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Icon from '../components/Icon.jsx'
 import CtaBand from '../components/CtaBand.jsx'
-import { site, achievementGroups } from '../data/content.js'
+import { achievementGroups } from '../data/content.js'
 
 export default function Achievements() {
   return (
@@ -18,16 +18,8 @@ export default function Achievements() {
           </p>
         </div>
       </section>
-      <section className="sec" style={{ paddingTop: 'clamp(28px,4vw,52px)' }}>
+      <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="statband">
-            {site.stats.map(([n, l]) => (
-              <div key={l}>
-                <b>{n}</b>
-                <span>{l}</span>
-              </div>
-            ))}
-          </div>
           <div className="spot">
             <div className="vic">
               <Icon name="award" />
