@@ -1,7 +1,7 @@
 import Icon from './Icon.jsx'
 
-// A video from an Instagram series, shown with its own cover. Opens the video in a new tab.
-export default function PregnancyCard({ reel, series = 'Pregnancy Series' }) {
+// A video from the Instagram "Pregnancy Series", shown with its own cover. Opens the video in a new tab.
+export default function PregnancyCard({ reel }) {
   return (
     <a className="pcard" href={reel.url} target="_blank" rel="noopener noreferrer" aria-label={`${reel.t}: watch on Instagram`}>
       <div className="pcover">
@@ -11,9 +11,7 @@ export default function PregnancyCard({ reel, series = 'Pregnancy Series' }) {
         </span>
       </div>
       <div className="sbody">
-        <small>
-          {series} · {reel.part || `Part ${reel.n}`}
-        </small>
+        <small>Pregnancy Series · Part {reel.n}</small>
         <h3>{reel.t}</h3>
         <p>{reel.d}</p>
         <span className="pwatch">

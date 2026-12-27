@@ -12,7 +12,7 @@ The design is calm and sage green: soft ivory pages, olive cards, serif headings
 | --- | --- |
 | **Home** | Hero with the seven pillar nodes around Chaitali's photo, headline stats (6+ years, 1,000+ kids, 30+ videos), the 15-minute daily ritual, her vision, a preview of the series, reviews and a call to action |
 | **About** | Her story from "confused new mom" to brain coach, the guiding values, and the Brain Carnival for Nagher Samaj |
-| **Series** | The 8-video Brain Development Series, each card opening its Instagram video |
+| **Series** | A selector for the Brain Development and Pregnancy series; each shows its first video as a large card and the rest as small cards, and every video has a page with its summary, tags, description and takeaways |
 | **Reviews** | What parents and students say |
 | **Achievements** | Federation role, world and national championship arbiter work, certifications and milestones |
 | **Chat assistant** | A scripted sage-green chatbot that answers common questions from facts already on the site. It uses no live AI and never invents fees or dates. It points people to the free call instead |
@@ -47,7 +47,7 @@ npm run preview    # serve the production build locally
 
 | What | Where |
 | --- | --- |
-| All copy, stats, series videos, reviews, achievements, social links | `src/data/content.js` |
+| All copy, stats, series videos (summaries and takeaways in `src/data/series.js`), reviews, achievements, social links | `src/data/content.js` |
 | Booking link (`BOOK_URL`) | `src/data/content.js` |
 | Colours, fonts, layout (tokens at the top) | `src/styles.css` |
 | Pages | `src/pages/` |

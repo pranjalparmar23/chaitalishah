@@ -1,10 +1,17 @@
+import { Link, useParams } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
-import PregnancyCard from '../components/PregnancyCard.jsx'
-import { brainSeries, INSTAGRAM_REELS_URL } from '../data/content.js'
+import Icon from '../components/Icon.jsx'
+import VideoCard from '../components/VideoCard.jsx'
+import { seriesList, findSeries } from '../data/series.js'
+import { INSTAGRAM_REELS_URL } from '../data/content.js'
 
 export default function Series() {
+  const { sid } = useParams()
+  const series = findSeries(sid)
+  const [first, ...rest] = series.videos
+
   return (
     <>
       <section className="phead">
@@ -13,17 +20,54 @@ export default function Series() {
           <Badge icon="play">Learn With Me</Badge>
           <h1 className="t-hero sm">Watch &amp; Learn</h1>
           <p className="t-lg muted">
-            The Brain Development Series: 8 short videos on how everyday play, movement, music and talk build your
-            child’s brain. Start with the intro, then watch in order.
+            Short videos on how a child’s brain grows, from pregnancy onwards. Pick a series, then open any video for
+            its summary, tags and full description.
           </p>
-          <span className="count">8 videos</span>
         </div>
       </section>
       <section className="sec">
         <div className="wrap">
+          <nav className="filters" aria-label="Choose a series">
+            {seriesList.map((s) => (
+              <Link
+                key={s.id}
+                to={`/series/${s.id}`}
+                className={`fchip${s.id === series.id ? ' on' : ''}`}
+                aria-current={s.id === series.id ? 'page' : undefined}
+              >
+                {s.name} · {s.videos.length}
+              </Link>
+            ))}
+          </nav>
+          <p className="t-lg muted ser-blurb">{series.blurb}</p>
+
+          <Link className="feat vfeat" to={`/series/${series.id}/${first.n}`}>
+            <div className="pcover">
+              <img src={first.img} alt={`Video cover: ${first.cover}`} width="540" height="960" />
+              <span className="pplay">
+                <Icon name="play" />
+              </span>
+            </div>
+            <div className="fb">
+              <span className="count">
+                {series.name} · {first.part || `Part ${first.n}`}
+              </span>
+              <h2 className="t-display">{first.t}</h2>
+              <p className="t-lg muted">{first.summary}</p>
+              <div className="meta">
+                {first.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+              <span className="btn btn-p">
+                Summary &amp; details<span className="arr">→</span>
+              </span>
+            </div>
+          </Link>
+
           <div className="sgrid">
-            {brainSeries.map((r) => (
-              <PregnancyCard key={r.n} reel={r} series="Brain Development Series" />
+            {rest.map((v) => (
+              <VideoCard key={v.n} series={series} video={v} />
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: 34 }}>
