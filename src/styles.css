@@ -198,6 +198,7 @@ button{font:inherit;color:inherit}
 .track{display:flex;gap:46px;width:max-content;animation:marq 34s linear infinite}
 .track .assoc{font:600 1.15rem var(--fd);color:var(--o700);white-space:nowrap;display:inline-flex;align-items:center;gap:12px}
 .alogo{height:56px;width:auto;max-width:130px;object-fit:contain;border-radius:12px;background:#fff;padding:5px;border:1px solid var(--s200);flex:none}
+.alogo.big{height:84px;max-width:170px;padding:4px}
 .alogo.ph-logo{width:56px;display:grid;place-items:center;border-radius:50%;color:var(--o600);font-size:1.3rem;padding:0}
 
 /* ---------- CTA band ---------- */

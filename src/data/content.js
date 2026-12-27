@@ -80,8 +80,8 @@ export const achievementGroups=[
 export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478'],['email','Email','mailto:'+CONTACT_EMAIL]];
 export const associations=[
  {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org
- {name:'World Memory Championship',logo:null}, // TODO: add the official logo
- {name:'National Memory Championship',logo:null}, // TODO: add the official logo
+ {name:'World Memory Championship',logo:'worldMemory',big:true},
+ {name:'National Memory Championship',logo:'nationalMemory',big:true}, // 2026 year cropped out of the logo
  {name:'Right Brainy Tots®',logo:'rbt'},
  {name:'Brain Carnival',logo:'brainCarnival'},
  {name:'Sanatan Sanskar',logo:'sanatanSanskar'}];
