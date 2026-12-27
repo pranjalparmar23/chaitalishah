@@ -17,7 +17,7 @@ const ANSWERS = {
   ),
   call: () => (
     <>
-      The free clarity call is <b>20 minutes</b>. Chaitali learns about your child and your day, shows you where the
+      The free clarity call is <b>30 minutes</b>. Chaitali learns about your child and your day, shows you where the
       gaps are across the 7 pillars, and gives you one activity to start with. If it feels right she will share how
       she can help, and if not, no problem at all.
       <br />
@@ -67,8 +67,9 @@ const ANSWERS = {
   ),
   series: () => (
     <>
-      There are 30+ short reels covering Chaitali’s story, parent questions and quick fixes.{' '}
-      <Link to="/series">Browse the series</Link> or follow her on <Book>Instagram</Book>.
+      The Series page has Chaitali’s 8-video Brain Development Series, from the intro to messy play, music and
+      brain gym, plus the 14-video 0-9 Months Video Series, from tummy time and eye gazing to toys and flashcards. <Link to="/series">Browse the series</Link> or follow her on{' '}
+      <Book>Instagram</Book>.
     </>
   ),
   reviews: () => (
@@ -79,7 +80,7 @@ const ANSWERS = {
   ),
   pricing: () => (
     <>
-      I don’t have fees or batch dates here, and I don’t want to guess. The best way is a free 20-minute call where
+      I don’t have fees or batch dates here, and I don’t want to guess. The best way is a free 30-minute call where
       Chaitali can suggest what fits your child. <Book>Book it here →</Book>
     </>
   ),
@@ -121,7 +122,7 @@ const ANSWERS = {
     if (!picks.length) {
       return (
         <>
-          That’s outside the ages I know about (pregnancy to 12 years). A free 20-minute call is the best way to
+          That’s outside the ages I know about (pregnancy to 12 years). A free 30-minute call is the best way to
           talk it through with Chaitali. <Book>Book it here →</Book>
         </>
       )
@@ -137,13 +138,13 @@ const ANSWERS = {
             </li>
           ))}
         </ul>
-        A free 20-minute call will match it to your child. <Book>Book it here →</Book>
+        A free 30-minute call will match it to your child. <Book>Book it here →</Book>
       </>
     )
   },
   fallback: () => (
     <>
-      I’m not sure about that one. For anything personal to your child, a free 20-minute call with Chaitali is the
+      I’m not sure about that one. For anything personal to your child, a free 30-minute call with Chaitali is the
       best way. <Book>Book it here →</Book>
       <br />
       <br />

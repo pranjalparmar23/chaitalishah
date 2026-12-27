@@ -65,7 +65,7 @@ export default function Nav({ active, pathname }) {
             ))}
           </nav>
           <span className="nav-r">
-            <Btn small>Free 20-min call</Btn>
+            <Btn small>Free 30-min call</Btn>
             <button
               className="burger"
               aria-label="Open menu"
@@ -99,7 +99,7 @@ export default function Nav({ active, pathname }) {
               {name}
             </Link>
           ))}
-          <Btn>Free 20-min clarity call</Btn>
+          <Btn>Free 30-min clarity call</Btn>
         </div>
       </div>
     </>

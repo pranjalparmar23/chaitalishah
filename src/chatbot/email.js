@@ -22,10 +22,12 @@ export function interpretReply(status, bodyText) {
 }
 
 // Posts a message to the configured form-service endpoint (Formspree style: JSON in, inbox out).
-// Resolves { ok, reason }. With no endpoint nothing is sent anywhere. It never waits longer than
-// `timeoutMs` for an answer (the service can be slow), but the request itself is not cancelled.
+// Resolves { ok, reason }. With no endpoint nothing is sent anywhere. FormSubmit often takes 20 seconds or
+// more to answer (measured: ~20 s) even though the message is delivered, so the default wait is 40 s. After
+// `timeoutMs` it resolves { ok: false, reason: 'timeout' } (the message may still arrive: the request is not
+// cancelled), which callers must not present as a plain failure.
 // `keepalive` lets a send finish while the page is closing.
-export async function sendLead(endpoint, fields, { keepalive = false, timeoutMs = 7000 } = {}) {
+export async function sendLead(endpoint, fields, { keepalive = false, timeoutMs = 40000 } = {}) {
   if (!endpoint) return { ok: false, reason: 'off' }
   const request = (async () => {
     try {

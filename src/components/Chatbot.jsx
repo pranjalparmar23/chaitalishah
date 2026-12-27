@@ -23,7 +23,7 @@ const EMAIL_ASK = (
 // `lead` matches what just happened, so the line after a failure never says "thank you" as if it worked.
 const WELCOME = (lead) => (
   <>
-    {lead} {lead.endsWith(',') ? 'ask' : 'Ask'} me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity call.
+    {lead} {lead.endsWith(',') ? 'ask' : 'Ask'} me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 30-minute clarity call.
   </>
 )
 
@@ -40,6 +40,9 @@ function flushLog(log, keepalive = false) {
     { keepalive },
   )
 }
+
+// An age with a unit, such as "4 years" or "18 months".
+const AGE_IN_TEXT = /\b\d+(?:\.\d+)?\s*(?:years?|yrs?|months?|mos?)\b/i
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
@@ -155,7 +158,12 @@ export default function Chatbot() {
       }
     } else {
       id = findIntent(text)
-      if (id === 'programme') mode.current = 'age'
+      const a = parseAge(text)
+      // "my baby is 4 years old": answer with the programme that fits, without asking again.
+      if (a && AGE_IN_TEXT.test(text) && ['start', 'programme', 'programmes', 'fallback'].includes(id)) {
+        id = 'recommend'
+        data = { a, stages: recommend(a) }
+      } else if (id === 'programme') mode.current = 'age'
     }
     log.current.events.push({ kind: 'q', text, topic: wasAgeStep && id === 'recommend' ? 'programme' : id })
     if (data) {
@@ -194,6 +202,7 @@ export default function Chatbot() {
     setError('')
     setDraft('')
     push('u', v)
+    if (LEAD_ENDPOINT) push('b', 'Sending your email to Chaitali. This can take up to half a minute…')
     setTyping(true)
     const s = session.current
     const result = await sendLead(LEAD_ENDPOINT, {
@@ -203,10 +212,18 @@ export default function Chatbot() {
     })
     if (s !== session.current) return
     setTyping(false)
-    if (result.ok) log.current = { email: v, events: [], sent: 0 }
+    // A timeout means no answer in time, not that sending failed: the message is usually delivered anyway.
+    if (result.ok || result.reason === 'timeout') log.current = { email: v, events: [], sent: 0 }
     if (!LEAD_ENDPOINT) goToChat('Thanks!')
     else if (result.ok) goToChat('Thank you, Chaitali will connect with you by email.')
-    else {
+    else if (result.reason === 'timeout') {
+      goToChat(
+        <>
+          I’ve sent your email to Chaitali, but the confirmation is taking longer than usual. If you don’t hear back, you can <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call with her</a> anytime.
+        </>,
+        'In the meantime,',
+      )
+    } else {
       goToChat(
         <>
           I couldn’t pass your email to Chaitali just now. You can still <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call with her</a> anytime.
@@ -221,7 +238,7 @@ export default function Chatbot() {
     setError('')
     setDraft('')
     push('u', 'Skip for now')
-    goToChat(LEAD_ENDPOINT ? 'No problem, nothing is shared.' : 'No problem.')
+    goToChat(LEAD_ENDPOINT ? 'No problem, nothing is shared.' : 'No problem.', 'Happy to help!')
   }
 
   const submit = (e) => {

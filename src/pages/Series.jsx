@@ -1,27 +1,16 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
-import SeriesCard from '../components/SeriesCard.jsx'
-import PregnancyCard from '../components/PregnancyCard.jsx'
-import SectionHead from '../components/SectionHead.jsx'
-import { reels, pregnancySeries } from '../data/content.js'
-import { coverStyle } from '../lib/helpers.js'
-
-const TABS = ['All', 'My Story', 'Parent Questions', '1-Minute Fixes', 'Behind the Scenes']
-const FEATURED = reels[0]
+import VideoCard from '../components/VideoCard.jsx'
+import { seriesList, findSeries } from '../data/series.js'
+import { INSTAGRAM_REELS_URL } from '../data/content.js'
 
 export default function Series() {
-  const [filter, setFilter] = useState('All')
-  const list = reels.filter((s) => filter === 'All' || s.tk === filter)
-
-  const pick = (f) => {
-    setFilter(f)
-    const bar = document.querySelector('.filters')
-    if (bar) window.scrollTo(0, bar.offsetTop - 90)
-  }
+  const { sid } = useParams()
+  const series = findSeries(sid)
+  const [first, ...rest] = series.videos
 
   return (
     <>
@@ -31,73 +20,59 @@ export default function Series() {
           <Badge icon="play">Learn With Me</Badge>
           <h1 className="t-hero sm">Watch &amp; Learn</h1>
           <p className="t-lg muted">
-            30 short reels in three takes: my story, your questions answered, and real results. Start anywhere, or
-            watch in order.
+            Short videos on how a child’s brain grows, from the first days onwards. Pick a series, then open any video
+            for its summary, tags and full description.
           </p>
-          <span className="count">30 reels · 3 takes</span>
-        </div>
-      </section>
-      <section className="sec" style={{ paddingBottom: 0 }}>
-        <div className="wrap">
-          <SectionHead
-            badge="Pregnancy Series"
-            icon="heart"
-            title="The Pregnancy Series"
-            sub="7 videos on how a mother’s habits shape her baby’s brain"
-          />
-          <div className="sgrid">
-            {pregnancySeries.map((r) => (
-              <PregnancyCard key={r.n} reel={r} />
-            ))}
-          </div>
         </div>
       </section>
       <section className="sec">
         <div className="wrap">
-          <SectionHead title="More from the series" />
-          <div className="filters" role="group" aria-label="Filter reels">
-            {TABS.map((f) => (
-              <button
-                key={f}
-                className={`fchip${f === filter ? ' on' : ''}`}
-                aria-pressed={f === filter}
-                onClick={() => pick(f)}
+          <nav className="filters" aria-label="Choose a series">
+            {seriesList.map((s) => (
+              <Link
+                key={s.id}
+                to={`/series/${s.id}`}
+                className={`fchip${s.id === series.id ? ' on' : ''}`}
+                aria-current={s.id === series.id ? 'page' : undefined}
               >
-                {f}
-              </button>
+                {s.name} · {s.videos.length}
+              </Link>
             ))}
-          </div>
+          </nav>
+          <p className="t-lg muted ser-blurb">{series.blurb}</p>
 
-          {filter === 'All' && (
-            <Link className="feat" to={`/episode/${FEATURED.n}`}>
-              <div className="cwrap">
-                <div className="cover" style={coverStyle(0)}>
-                  <span className="play" style={{ width: 72, height: 72 }}>
-                    <Icon name="play" />
-                  </span>
-                </div>
+          <Link className="feat vfeat" to={`/series/${series.id}/${first.n}`} style={{ '--ar': series.ratio }}>
+            <div className="pcover">
+              <img src={first.img} alt={`Video cover: ${first.cover}`} width="540" height={series.ratio.endsWith('960') ? 960 : 710} />
+              <span className="pplay">
+                <Icon name="play" />
+              </span>
+            </div>
+            <div className="fb">
+              <span className="count">
+                {series.name} · {first.part || `Part ${first.n}`}
+              </span>
+              <h2 className="t-display">{first.t}</h2>
+              <p className="t-lg muted">{first.summary}</p>
+              <div className="meta">
+                {first.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
               </div>
-              <div className="fb">
-                <span className="count">Reel {FEATURED.n} · My Story</span>
-                <h2 className="t-display">{FEATURED.t}</h2>
-                <p className="t-lg muted">{FEATURED.d}</p>
-                <span className="btn btn-p">
-                  Watch this reel<span className="arr">→</span>
-                </span>
-              </div>
-            </Link>
-          )}
+              <span className="btn btn-p">
+                Summary &amp; details<span className="arr">→</span>
+              </span>
+            </div>
+          </Link>
 
           <div className="sgrid">
-            {list
-              .filter((s) => filter !== 'All' || s.n !== FEATURED.n)
-              .map((s) => (
-                <SeriesCard key={s.n} reel={s} index={reels.indexOf(s)} />
-              ))}
+            {rest.map((v) => (
+              <VideoCard key={v.n} series={series} video={v} />
+            ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: 34 }}>
-            <Btn kind="g" href="https://www.instagram.com/chaittali_shahh">
-              See all 30 reels on Instagram
+            <Btn kind="g" href={INSTAGRAM_REELS_URL}>
+              Watch all videos on Instagram
             </Btn>
           </div>
         </div>
