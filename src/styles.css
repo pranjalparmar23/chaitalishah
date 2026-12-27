@@ -509,10 +509,10 @@ button{font:inherit;color:inherit}
 /* ---------- series selector, featured video and video detail ---------- */
 .ser-blurb{margin:0 0 24px;max-width:62ch}
 .vfeat{grid-template-columns:minmax(220px,340px) 1fr;align-items:stretch}
-.vfeat .pcover{aspect-ratio:9/16;height:100%}
+.vfeat .pcover{aspect-ratio:var(--ar,9/16);height:100%}
 .vfeat .pcover .pplay{width:40px;height:40px;right:16px;top:16px}
 .vfeat .fb .meta{margin:2px 0 6px}
-.vplayer{display:block;position:relative;aspect-ratio:9/16;border-radius:calc(var(--r) + 6px);overflow:hidden;background:#000;box-shadow:0 0 0 6px var(--paper),var(--shadow)}
+.vplayer{display:block;position:relative;aspect-ratio:var(--ar,9/16);border-radius:calc(var(--r) + 6px);overflow:hidden;background:#000;box-shadow:0 0 0 6px var(--paper),var(--shadow)}
 .vplayer img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .vplayer:hover img{transform:scale(1.03)}
 .vplayer .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--o800);display:grid;place-items:center;font-size:1.6rem;box-shadow:0 0 40px rgba(255,255,255,.6)}

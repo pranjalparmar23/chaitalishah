@@ -1,6 +1,6 @@
 // The Series page and the video detail pages are built from this file.
 // Summaries, descriptions and takeaways restate what each Instagram video's own caption says.
-import { brainSeries, pregnancySeries } from './content.js'
+import { brainSeries, zeroNineSeries } from './content.js'
 
 const brainDetails = {
   1: {
@@ -119,67 +119,139 @@ const brainDetails = {
   },
 }
 
-const pregnancyDetails = {
+const zeroNineDetails = {
   1: {
-    tags: ['Week 5', 'Neural tube', 'Fetal brain'],
-    summary: 'In week 5 of pregnancy the neural tube forms, the start of your baby’s brain and spinal cord.',
+    tags: ['0-3 months', 'First 1000 days', 'Brain development'],
+    summary: 'Your baby’s first 1000 days are a window of opportunity for brain development, growth and future success.',
     about: [
-      'During week 5 of pregnancy a tiny miracle happens: the neural tube forms. It will eventually give rise to the brain and spinal cord, setting the stage for a lifetime of learning, creativity and connection.',
-      'This is the first video of the Pregnancy Series, where Chaitali explores how a baby’s brain develops and how it shapes the potential of our little ones.',
+      'From pregnancy to age 2, your baby’s first 1000 days are crucial for their brain development, growth and future success.',
+      'During this time their brain is wired, and the foundation for learning, behaviour and health is built.',
     ],
-    pointsTitle: 'Key ideas',
-    points: ['Week 5: the neural tube forms', 'It becomes the brain and spinal cord', 'It sets the stage for the networks of neurons and synapses that follow'],
+    pointsTitle: 'Nourish your baby’s potential with',
+    points: ['Love and affection', 'Proper nutrition', 'Stimulating play and interaction', 'Positive environments'],
   },
   2: {
-    tags: ['Hearing', 'Talking to baby', 'Bonding'],
-    summary: 'Your baby starts hearing early in pregnancy and learns to know your voice.',
-    about: ['Your baby is listening in the womb. Chaitali shares the timeline and encourages moms-to-be to talk, sing and read to their baby.'],
-    pointsTitle: 'The timeline',
-    points: ['Week 8: hearing starts', 'Week 16: baby tunes in', 'Week 24: baby knows your voice', 'Talk, sing and read to your baby'],
+    tags: ['0-3 months', 'Skin-to-skin', 'Bonding'],
+    summary: 'Skin-to-skin contact with your newborn can work wonders for both of you.',
+    about: ['Chaitali explains how skin-to-skin contact with your newborn helps, and encourages you to get cozy with your little one.'],
+    pointsTitle: 'Skin-to-skin helps to',
+    points: [
+      'Regulate baby’s heartbeat and breathing',
+      'Boost baby’s immune system',
+      'Promote bonding and attachment',
+      'Reduce stress and anxiety',
+      'Support brain development',
+    ],
   },
   3: {
-    tags: ['Stress', 'Calm', 'Mom’s wellbeing'],
-    summary: 'A mother’s stress reaches her baby, so calming the mind protects a healthy start.',
-    about: ['Mom’s stress means stress for the baby’s brain too. Chaitali’s message is to calm the mind and nurture a healthy start, and the original post offers a list of affirmations for expecting moms.'],
-    pointsTitle: 'Key idea',
-    points: ['Calm the mind to nurture a healthy start for your baby'],
+    tags: ['0-3 months', 'Newborn sounds', 'Lullabies'],
+    summary: 'Three special sounds that bring peace, comfort and joy to your newborn.',
+    about: ['Your newborn loves these 3 special sounds. Chaitali also invites parents to share their favourite lullabies or mom moments.'],
+    pointsTitle: 'The 3 sounds',
+    points: ['Your heartbeat: familiar and comforting', 'Lullabies: calming and soothing', 'Mom’s voice: the most loved and recognizable'],
   },
   4: {
-    tags: ['Pregnancy mistakes', 'Nutrition', 'Healthy habits'],
-    summary: 'Five common pregnancy mistakes to avoid, and healthier swaps.',
+    tags: ['0-3 months', 'Calm environment', 'Routine'],
+    summary: 'A calm, peaceful space can boost your baby’s brain development.',
     about: [
-      'Chaitali lists five common mistakes that can affect your baby’s health, and then suggests healthier alternatives.',
-      'The alternatives: soothing herbal teas, brain-boosting foods like nuts, leafy greens and eggs, natural cleaning products, and mindful meditation.',
+      'A calm environment supports healthy neural connections and cognitive growth. Chaitali suggests creating a happy and peaceful space for your little one to thrive.',
+      'Loud environments can overload a baby’s sensitive brain, so a serene atmosphere is the better choice.',
     ],
-    pointsTitle: 'The 5 mistakes',
-    points: ['Alcohol and smoking', 'Excessive caffeine', 'Junk food', 'Toxic cleaning products and pesticides', 'Stress'],
+    pointsTitle: 'How to create a peaceful space',
+    points: ['Soft pastel colours', 'Soothing music or white noise', 'A consistent routine', 'Avoid loud environments'],
   },
   5: {
-    tags: ['Sleep', 'Fetal brain', 'Wellness'],
-    summary: 'Good sleep supports your baby’s brain development.',
-    about: ['Your body and baby are working hard, so rest matters. Chaitali encourages moms-to-be to prioritise sleep and lists what it does for you and your baby.'],
-    pointsTitle: 'Benefits of sleep in pregnancy',
-    points: ['Supports fetal brain development', 'Regulates stress hormones', 'Prepares your body for motherhood'],
+    tags: ['0-3 months', 'Visual stimulation', 'High contrast'],
+    summary: 'High-contrast colours can stimulate your newborn’s vision and brain development.',
+    about: ['Brainpower can start from day 1. For 0-3 months, Chaitali shares visual stimulation activities to engage your little one’s senses.'],
+    pointsTitle: 'Visual stimulation activities',
+    points: ['Black and white patterns', 'High-contrast colors', 'Simple shapes and faces'],
   },
   6: {
-    tags: ['Exercise', 'Prenatal yoga', 'Fetal brain'],
-    summary: 'How staying active during pregnancy can support your baby’s brain and your own wellbeing.',
-    about: [
-      'Exercise during pregnancy is beneficial for both mom and baby. Chaitali notes that regular physical activity can improve fetal brain development, enhance cognitive function in children, reduce stress and anxiety, boost mood and energy, and support a healthy pregnancy and birth.',
-      'She reminds moms-to-be to consult their healthcare provider before starting any new exercise routine.',
-    ],
-    pointsTitle: 'Great exercises she suggests',
-    points: ['Prenatal yoga', 'Brisk walking', 'Swimming', 'Low-impact aerobics'],
+    tags: ['0-3 months', 'Tummy time', 'Brain wiring'],
+    summary: 'Tummy time is crucial for your baby’s brain development, not just their muscles.',
+    about: ['Tummy time is not only about strengthening neck and back muscles. Chaitali explains what else it helps your baby develop.'],
+    pointsTitle: 'Tummy time helps develop',
+    points: ['Balance and coordination', 'Early reading skills', 'Brain wiring and neural connections'],
   },
   7: {
-    tags: ['Emotions', 'Mental health', 'Self-care'],
-    summary: 'A mother’s emotions during pregnancy can shape her baby’s brain growth.',
+    tags: ['0-3 months', 'Eye gazing', 'Social skills'],
+    summary: 'Eye gazing is a simple yet powerful ritual for your baby’s brain development.',
+    about: ['Taking a moment to gaze into your baby’s eyes can boost their brain development.'],
+    pointsTitle: 'Eye gazing helps',
+    points: ['Strengthen emotional bonds', 'Develop social skills', 'Enhance cognitive development'],
+  },
+  8: {
+    tags: ['6-9 months', 'Babbling', 'Language'],
+    summary: 'When your baby babbles, respond: it builds language and brain growth.',
     about: [
-      'When mom feels calm and happy, her baby’s brain develops in a nurturing environment. Chronic stress or anxiety can affect that development, so Chaitali asks moms-to-be to prioritise their mental health.',
-      'Take a deep breath, practise self-care, and know that you are shaping a brighter future for your child.',
+      'This video starts Chaitali’s reel series of activities for 6-9 month olds.',
+      'By responding to your baby’s babbles, you are building a strong foundation for language development and cognitive growth.',
+    ],
+    pointsTitle: 'Why respond to babbles',
+    points: ['Boosts language skills', 'Develops communication skills', 'Enhances brain growth'],
+  },
+  9: {
+    tags: ['6-9 months', 'Toys', 'Sensory play'],
+    summary: 'The right toys boost motor skills, hand-eye coordination and sensory development at 6-9 months.',
+    about: [
+      'At this stage babies are curious explorers. They love touching, mouthing, banging, shaking and discovering new textures.',
+      'Simple is best: babies don’t need fancy toys, just safe, engaging ones that let them explore the world around them.',
+    ],
+    pointsTitle: 'Toys to have at 6-9 months',
+    points: [
+      'Soft rattles and teethers: for grasping and soothing gums',
+      'Stacking cups and rings: motor skills and problem-solving',
+      'Musical toys: rhythm and cause-effect learning',
+      'Baby-safe mirror: self-recognition and social development',
+      'Cloth or board books: colourful visuals spark imagination',
+      'Soft blocks: safe for building and knocking down',
+      'Sensory balls: textures and colours for endless exploration',
+      'Cause and effect toy, object permanence toy, and a ball to roll',
+    ],
+  },
+  10: {
+    tags: ['6-9 months', 'Shadow play', 'Creativity'],
+    summary: 'Shadow play is more than fun: it can boost your child’s brain development.',
+    about: ['Chaitali shares what shadow play enhances, and invites parents to book a one-on-one consultation to start their child’s brain development journey.'],
+    pointsTitle: 'Shadow play enhances',
+    points: ['Cognitive skills', 'Creativity', 'Problem-solving'],
+  },
+  11: {
+    tags: ['6-9 months', 'Cause and effect', 'Toys'],
+    summary: 'Cause and effect toys teach babies that their actions have results.',
+    about: ['These toys help babies learn that their actions have consequences, promoting problem-solving, cognitive development and hand-eye coordination.'],
+    pointsTitle: 'Examples of cause and effect toys',
+    points: ['Pop-up toys', 'Musical instruments', 'Rolling balls', 'Sensory toys with sounds or lights', 'Push-pull toys'],
+  },
+  12: {
+    tags: ['6-9 months', 'Sensory play', 'Focus'],
+    summary: 'Ten minutes a day of interactive sensory play can replace passive play.',
+    about: ['Stressed about keeping your 6-9 month old engaged? Chaitali suggests switching to interactive sensory play for just 10 minutes a day.'],
+    pointsTitle: 'Sensory play',
+    points: ['Boosts imagination', 'Improves focus', 'Enhances creativity', 'Replaces passive play'],
+  },
+  13: {
+    tags: ['6-9 months', 'Right brain method', 'Early learning'],
+    summary: 'Don’t wait for your baby to speak: by 6-9 months their brain is absorbing like a sponge.',
+    about: [
+      'Most parents wait until their child starts talking to begin real learning. Chaitali explains that by 6-9 months a baby’s brain is absorbing everything like a sponge, even without words, and waiting too long misses this golden window.',
+      'Babies learn through images, rhythm and repetition, and teaching this way helps their brain build memory and recognition much faster.',
+      'Her example: show your baby quick picture cards of animals while saying the names in a sing-song voice. They can’t say the words yet, but their brain is storing the images and sounds, creating early memory links.',
     ],
     pointsTitle: 'Key ideas',
-    points: ['Calm and happy emotions create a nurturing environment', 'Chronic stress or anxiety can affect brain development', 'Self-care is part of caring for your baby'],
+    points: [
+      'A 6-9 month old’s brain absorbs everything, even without words',
+      'Babies learn through images, rhythm and repetition',
+      'Quick picture cards with sing-song names create early memory links',
+    ],
+  },
+  14: {
+    tags: ['6-9 months', 'Flashcards', 'Focus and memory'],
+    summary: 'Right brain flashcards can boost your baby’s focus in just 2 minutes a day.',
+    about: ['If your 6-9 month old gets bored with toys quickly, Chaitali’s answer is right brain flashcards, the best tool for right brain development in her view.'],
+    pointsTitle: 'How to use them',
+    points: ['Use colorful, real-life pictures', 'Show them quickly, 1-2 seconds per card', 'Use a cheerful voice and keep your baby engaged', 'Result: more focus, faster recognition and stronger memory pathways'],
   },
 }
 
@@ -190,15 +262,17 @@ export const seriesList = [
     id: 'brain',
     name: 'Brain Development Series',
     short: 'Brain Development',
+    ratio: '540 / 960',
     blurb: 'How everyday play, movement, music and talk build your child’s brain. Start with the intro, then watch in order.',
     videos: withDetails(brainSeries, brainDetails),
   },
   {
-    id: 'pregnancy',
-    name: 'Pregnancy Series',
-    short: 'Pregnancy',
-    blurb: 'How a mother’s habits, emotions and routines shape her baby’s brain before birth.',
-    videos: withDetails(pregnancySeries, pregnancyDetails),
+    id: '0-9-months',
+    name: '0-9 Months Video Series',
+    short: '0-9 Months',
+    ratio: '540 / 710',
+    blurb: 'Simple activities for your baby’s first nine months: newborn bonding and senses at 0-3 months, then language, toys and play at 6-9 months.',
+    videos: withDetails(zeroNineSeries, zeroNineDetails),
   },
 ]
 

@@ -20,8 +20,8 @@ export default function Series() {
           <Badge icon="play">Learn With Me</Badge>
           <h1 className="t-hero sm">Watch &amp; Learn</h1>
           <p className="t-lg muted">
-            Short videos on how a child’s brain grows, from pregnancy onwards. Pick a series, then open any video for
-            its summary, tags and full description.
+            Short videos on how a child’s brain grows, from the first days onwards. Pick a series, then open any video
+            for its summary, tags and full description.
           </p>
         </div>
       </section>
@@ -41,9 +41,9 @@ export default function Series() {
           </nav>
           <p className="t-lg muted ser-blurb">{series.blurb}</p>
 
-          <Link className="feat vfeat" to={`/series/${series.id}/${first.n}`}>
+          <Link className="feat vfeat" to={`/series/${series.id}/${first.n}`} style={{ '--ar': series.ratio }}>
             <div className="pcover">
-              <img src={first.img} alt={`Video cover: ${first.cover}`} width="540" height="960" />
+              <img src={first.img} alt={`Video cover: ${first.cover}`} width="540" height={series.ratio.endsWith('960') ? 960 : 710} />
               <span className="pplay">
                 <Icon name="play" />
               </span>

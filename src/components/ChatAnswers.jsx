@@ -68,7 +68,7 @@ const ANSWERS = {
   series: () => (
     <>
       The Series page has Chaitali’s 8-video Brain Development Series, from the intro to messy play, music and
-      brain gym, plus the 7-video Pregnancy Series. <Link to="/series">Browse the series</Link> or follow her on{' '}
+      brain gym, plus the 14-video 0-9 Months Video Series, from tummy time and eye gazing to toys and flashcards. <Link to="/series">Browse the series</Link> or follow her on{' '}
       <Book>Instagram</Book>.
     </>
   ),

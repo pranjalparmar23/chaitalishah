@@ -9,6 +9,20 @@ import bs5 from '../assets/brain/5.jpg'
 import bs6 from '../assets/brain/6.jpg'
 import bs7 from '../assets/brain/7.jpg'
 import bs8 from '../assets/brain/8.jpg'
+import zs1 from '../assets/zero9/1.jpg'
+import zs2 from '../assets/zero9/2.jpg'
+import zs3 from '../assets/zero9/3.jpg'
+import zs4 from '../assets/zero9/4.jpg'
+import zs5 from '../assets/zero9/5.jpg'
+import zs6 from '../assets/zero9/6.jpg'
+import zs7 from '../assets/zero9/7.jpg'
+import zs8 from '../assets/zero9/8.jpg'
+import zs9 from '../assets/zero9/9.jpg'
+import zs10 from '../assets/zero9/10.jpg'
+import zs11 from '../assets/zero9/11.jpg'
+import zs12 from '../assets/zero9/12.jpg'
+import zs13 from '../assets/zero9/13.jpg'
+import zs14 from '../assets/zero9/14.jpg'
 import ps1 from '../assets/series/1.jpg'
 import ps2 from '../assets/series/2.jpg'
 import ps3 from '../assets/series/3.jpg'
@@ -98,3 +112,21 @@ export const brainSeries=[
  {n:6,part:'Video 6',img:bs6,cover:'Music and brain development',t:'Can music make your child smarter?',d:'The right kind of music supports focus, relaxation and learning, and fuels brain development.',url:'https://www.instagram.com/reels/DGDx68hCACp/'},
  {n:7,part:'Video 7',img:bs7,cover:'Messy play and sensory stimulation',t:'Messy play builds brain connections',d:'Squishing, splashing and exploring textures, colours and sounds strengthens memory and builds important brain connections.',url:'https://www.instagram.com/reels/DGXWHxvCcl0/'},
  {n:8,part:'Video 8',img:bs8,cover:'3 ways to improve your child’s brain development',t:'3 simple ways to boost brain development',d:'Three powerful ideas you can start today, from challenging games to doing everyday things differently.',url:'https://www.instagram.com/reels/DGqBwziiE-E/'}];
+
+// Instagram "0-9 Months Video Series": 14 unique videos in the order Chaitali sent them (0-3 months, then 6-9 months).
+// Covers are the videos' own cover images, trimmed of the black bars Instagram adds around them.
+export const zeroNineSeries=[
+ {n:1,part:'0-3 months',img:zs1,cover:'Your baby’s brain grows faster in first 1000 days',t:'The first 1000 days',d:'The first 1000 days are a crucial window for your baby’s brain, growth and future.',url:'https://www.instagram.com/reels/DNi6bQOzP6L/'},
+ {n:2,part:'0-3 months',img:zs2,cover:'3 simplest ways to boost baby’s brain instantly',t:'Skin-to-skin magic',d:'What skin-to-skin contact does for your newborn’s heartbeat, immunity, bonding and brain.',url:'https://www.instagram.com/reels/DNljB_fT4JX/'},
+ {n:3,part:'0-3 months',img:zs3,cover:'3 sounds your baby loves to hear',t:'3 sounds your newborn loves',d:'Your heartbeat, lullabies and your voice bring peace and comfort to your baby.',url:'https://www.instagram.com/reels/DNoGTspT19Y/'},
+ {n:4,part:'0-3 months',img:zs4,cover:'Did you know your baby needs calm environment for brain development?',t:'A calm space for your baby’s brain',d:'Soft colours, soothing sounds and a steady routine help healthy neural connections.',url:'https://www.instagram.com/reels/DNqpgZ3T0U_/'},
+ {n:5,part:'0-3 months',img:zs5,cover:'Activities for visual stimulation for 0-3 months baby',t:'Visual stimulation from day 1',d:'High-contrast patterns, colours and faces stimulate your newborn’s vision and brain.',url:'https://www.instagram.com/reels/DNsg6ca5qoX/'},
+ {n:6,part:'0-3 months',img:zs6,cover:'Tummy time is more than just an exercise',t:'Tummy time is more than exercise',d:'It builds balance, coordination, early reading skills and brain wiring.',url:'https://www.instagram.com/reels/DNvuCgK5om0/'},
+ {n:7,part:'0-3 months',img:zs7,cover:'Eye gazing ritual with baby helps to boost child’s social brain',t:'The eye gazing ritual',d:'A simple moment of eye contact strengthens bonds and supports your baby’s thinking.',url:'https://www.instagram.com/reels/DNxRGvrZofh/'},
+ {n:8,part:'6-9 months',img:zs8,cover:'Boost your language skills by responding to their babbles',t:'Talk, babble, repeat',d:'Responding to your baby’s babbles builds language, communication and brain growth.',url:'https://www.instagram.com/reels/DOGvY3gk_LU/'},
+ {n:9,part:'6-9 months',img:zs9,cover:'Toy recommendations for 6-9 months for brain development',t:'Best toys for 6-9 months',d:'Safe, simple toys that build motor skills, hand-eye coordination and sensory development.',url:'https://www.instagram.com/reels/DOJT_p1E_Oh/'},
+ {n:10,part:'6-9 months',img:zs10,cover:'Did you know shadow play helps in brain development?',t:'Shadow play for the brain',d:'A simple game that builds thinking skills, creativity and problem-solving.',url:'https://www.instagram.com/reels/DOLvb8VkwxT/'},
+ {n:11,part:'6-9 months',img:zs11,cover:'Did you know cause and effect toys helps in brain development?',t:'Cause and effect toys',d:'Toys that teach babies their actions have results, and boost problem-solving.',url:'https://www.instagram.com/reels/DOOXVDMjHEJ/'},
+ {n:12,part:'6-9 months',img:zs12,cover:'Replace passive play with sensory play and see the magic',t:'Replace passive play with sensory play',d:'Ten minutes a day of interactive sensory play boosts imagination, focus and creativity.',url:'https://www.instagram.com/reels/DORbacIDNE0/'},
+ {n:13,part:'6-9 months',img:zs13,cover:'Don’t wait for your baby to start speaking, introduce right brain method early!',t:'Don’t wait for your baby to speak',d:'At 6-9 months the brain absorbs like a sponge, even without words.',url:'https://www.instagram.com/reels/DOTrjW4k6q3/'},
+ {n:14,part:'6-9 months',img:zs14,cover:'Use flashcards to start your child’s right brain development journey',t:'Flashcards for focus and memory',d:'Two minutes a day of right-brain flashcards builds focus, recognition and memory.',url:'https://www.instagram.com/reels/DOWmI38kwOw/'}]

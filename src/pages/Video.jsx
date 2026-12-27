@@ -27,6 +27,7 @@ export default function Video() {
           <div className="ep" style={{ marginTop: 22 }}>
             <a
               className="vplayer"
+              style={{ '--ar': series.ratio }}
               href={video.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -42,7 +43,7 @@ export default function Video() {
               <div className="meta">
                 <span>{series.name}</span>
                 <span>
-                  {video.part === 'Intro' ? 'Intro · ' : ''}
+                  {video.part === 'Intro' || /months/.test(video.part || '') ? `${video.part} · ` : ''}
                   {video.n} of {series.videos.length}
                 </span>
               </div>
