@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { buildSummary, interpretReply, isValidEmail, sendLead } from './email.js'
+
+afterEach(() => vi.unstubAllGlobals())
 
 describe('chat email step', () => {
   it('accepts normal addresses', () => {
@@ -24,6 +26,28 @@ describe('chat email step', () => {
     expect(interpretReply(200, JSON.stringify({ success: true }))).toEqual({ ok: true })
     expect(interpretReply(500, 'oops')).toEqual({ ok: false, reason: 'rejected' })
     expect(interpretReply(200, 'ok')).toEqual({ ok: true })
+  })
+
+  it('waits for a slow form service instead of reporting a failure', async () => {
+    const slow = () =>
+      new Promise((resolve) =>
+        setTimeout(() => resolve({ status: 200, text: async () => JSON.stringify({ success: 'true' }) }), 60),
+      )
+    vi.stubGlobal('fetch', vi.fn(slow))
+    expect(await sendLead('https://example.test/f', { email: 'mom@example.com' }, { timeoutMs: 500 })).toEqual({ ok: true })
+  })
+
+  it('reports a timeout, not a failure, when the service never answers in time', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+    expect(await sendLead('https://example.test/f', { email: 'mom@example.com' }, { timeoutMs: 30 })).toEqual({
+      ok: false,
+      reason: 'timeout',
+    })
+  })
+
+  it('reports a network error as a failure', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    expect(await sendLead('https://example.test/f', { email: 'mom@example.com' })).toEqual({ ok: false, reason: 'network' })
   })
 
   it('builds a readable summary for Chaitali', () => {

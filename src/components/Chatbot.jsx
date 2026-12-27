@@ -202,6 +202,7 @@ export default function Chatbot() {
     setError('')
     setDraft('')
     push('u', v)
+    if (LEAD_ENDPOINT) push('b', 'Sending your email to Chaitali. This can take up to half a minute…')
     setTyping(true)
     const s = session.current
     const result = await sendLead(LEAD_ENDPOINT, {
@@ -211,10 +212,18 @@ export default function Chatbot() {
     })
     if (s !== session.current) return
     setTyping(false)
-    if (result.ok) log.current = { email: v, events: [], sent: 0 }
+    // A timeout means no answer in time, not that sending failed: the message is usually delivered anyway.
+    if (result.ok || result.reason === 'timeout') log.current = { email: v, events: [], sent: 0 }
     if (!LEAD_ENDPOINT) goToChat('Thanks!')
     else if (result.ok) goToChat('Thank you, Chaitali will connect with you by email.')
-    else {
+    else if (result.reason === 'timeout') {
+      goToChat(
+        <>
+          I’ve sent your email to Chaitali, but the confirmation is taking longer than usual. If you don’t hear back, you can <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call with her</a> anytime.
+        </>,
+        'In the meantime,',
+      )
+    } else {
       goToChat(
         <>
           I couldn’t pass your email to Chaitali just now. You can still <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call with her</a> anytime.
