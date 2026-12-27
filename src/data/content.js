@@ -39,14 +39,14 @@ export const MEMBER_URL=''
 // Empty = nothing is sent or stored anywhere; the chatbot then asks without promising a follow-up.
 export const CONTACT_EMAIL='chaitalikothari200@gmail.com'
 export const LEAD_ENDPOINT=import.meta.env.VITE_LEAD_ENDPOINT||`https://formsubmit.co/ajax/${CONTACT_EMAIL}`
-export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 20-min call" button points here
+export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 30-min call" button points here
 export const site={
  name:'Chaitali Shah',
  role:'Founder of Right Brainy Tots',
  lede:'A 7-pillar framework that turns 15 minutes a day into whole-child brain development, from the comfort of your home.',
  brand:'Right Brainy Tots®',bt:'Pathway to Holistic Brain Development',
  nav:[['Home','home'],['About','about'],['Series','series'],['Reviews','reviews'],['Achievements','achievements']],
- cta1:'Book a Free 20-min Clarity Call',cta2:'Watch the Series',
+ cta1:'Book a Free 30-min Clarity Call',cta2:'Watch the Series',
  stats:[['6+','Years in brain development'],['1,000+','Kids trained'],['30+','Video series on brain development']],
  vision:'Creating a revolution by generating mindful parents and educators who give a holistic brain development approach from the comfort of their home',
  cards:[

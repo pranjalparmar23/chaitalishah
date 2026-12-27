@@ -76,7 +76,7 @@ export default function Video() {
 
               <div className="cta" style={{ marginTop: 26 }}>
                 <Btn href={video.url}>Watch on Instagram</Btn>
-                <Btn kind="g">Book a free 20-min clarity call</Btn>
+                <Btn kind="g">Book a free 30-min clarity call</Btn>
               </div>
 
               <div className="vnav">
