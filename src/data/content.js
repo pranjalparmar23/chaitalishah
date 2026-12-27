@@ -1,6 +1,28 @@
 // Site content. Everything shown on the website lives here so it can be edited in one place.
 // Facts come from Chaitali's approved brief; keep them in sync with the chatbot answers.
 
+import bs1 from '../assets/brain/1.jpg'
+import bs2 from '../assets/brain/2.jpg'
+import bs3 from '../assets/brain/3.jpg'
+import bs4 from '../assets/brain/4.jpg'
+import bs5 from '../assets/brain/5.jpg'
+import bs6 from '../assets/brain/6.jpg'
+import bs7 from '../assets/brain/7.jpg'
+import bs8 from '../assets/brain/8.jpg'
+import zs1 from '../assets/zero9/1.jpg'
+import zs2 from '../assets/zero9/2.jpg'
+import zs3 from '../assets/zero9/3.jpg'
+import zs4 from '../assets/zero9/4.jpg'
+import zs5 from '../assets/zero9/5.jpg'
+import zs6 from '../assets/zero9/6.jpg'
+import zs7 from '../assets/zero9/7.jpg'
+import zs8 from '../assets/zero9/8.jpg'
+import zs9 from '../assets/zero9/9.jpg'
+import zs10 from '../assets/zero9/10.jpg'
+import zs11 from '../assets/zero9/11.jpg'
+import zs12 from '../assets/zero9/12.jpg'
+import zs13 from '../assets/zero9/13.jpg'
+import zs14 from '../assets/zero9/14.jpg'
 import ps1 from '../assets/series/1.jpg'
 import ps2 from '../assets/series/2.jpg'
 import ps3 from '../assets/series/3.jpg'
@@ -17,14 +39,14 @@ export const MEMBER_URL=''
 // Empty = nothing is sent or stored anywhere; the chatbot then asks without promising a follow-up.
 export const CONTACT_EMAIL='chaitalikothari200@gmail.com'
 export const LEAD_ENDPOINT=import.meta.env.VITE_LEAD_ENDPOINT||`https://formsubmit.co/ajax/${CONTACT_EMAIL}`
-export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 20-min call" button points here
+export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 30-min call" button points here
 export const site={
  name:'Chaitali Shah',
  role:'Founder of Right Brainy Tots',
  lede:'A 7-pillar framework that turns 15 minutes a day into whole-child brain development, from the comfort of your home.',
  brand:'Right Brainy Tots®',bt:'Pathway to Holistic Brain Development',
  nav:[['Home','home'],['About','about'],['Series','series'],['Reviews','reviews'],['Achievements','achievements']],
- cta1:'Book a Free 20-min Clarity Call',cta2:'Watch the Series',
+ cta1:'Book a Free 30-min Clarity Call',cta2:'Watch the Series',
  stats:[['6+','Years in brain development'],['1,000+','Kids trained'],['30+','Video series on brain development']],
  vision:'Creating a revolution by generating mindful parents and educators who give a holistic brain development approach from the comfort of their home',
  cards:[
@@ -33,17 +55,6 @@ export const site={
   {i:'users',k:'Who I help',l:'Purpose',t:'Parents ready to start, at any age',d:'New moms, expecting parents, educators, experts and coaches who are ready to help a child grow with holistic brain development.'},
   {i:'spark',k:'How I do it',l:'Method',t:'7 pillars. 15 minutes. Every day.',d:'A 7-day plan that covers every pillar and resets every 7 days, so nothing gets missed and home never turns into a classroom.'}],
  pillars:['Sensory Stimulation','Memory & Thinking','Language','Movement','Feelings & Social','Creative','Math']};
-export const reels=[
- {n:3,t:'The moment it turned: my 7 pillars',tk:'My Story',d:'Years of research came together in 7 simple areas that fit into a 15-minute daily plan any parent can follow.'},
- {n:1,t:'I started as a confused mom',tk:'My Story',d:'I did not start as a trainer. I started as a confused mom with one baby and no plan.'},
- {n:2,t:'Looking for a plan',tk:'My Story',d:'Nobody gave me a plan, so I read research papers, studied live programs and tried everything at home.'},
- {n:4,t:'My biggest mistake',tk:'My Story',d:'I started when my son was about 5 months old. Here is what I would do from day one.'},
- {n:5,t:'The fear every mom has',tk:'My Story',d:'What if I miss something? How a simple 7-day system took that fear away.'},
- {n:6,t:'My first real win',tk:'My Story',d:'All Indian states at 17 months and about 100 flags at 22 months. The secret came before the technique.'},
- {n:11,t:'Question 1: When should I start?',tk:'Parent Questions',d:'The honest answer to the question I hear from moms the most.'},
- {n:16,t:'Flashcards the right way',tk:'1-Minute Fixes',d:'One small change that makes daily flashcards work better.'},
- {n:19,t:'Music, not a screen',tk:'1-Minute Fixes',d:'Different ragas and kinds of music as a daily brain habit.'},
- {n:25,t:'Inside my 15-minute ritual',tk:'Behind the Scenes',d:'A look at one real day of my 7-pillar, 15-minute plan.'}];
 export const reviews=[
  {n:'Mom of a Level 7 student',w:'Joined at age 3, in 2023',t:'Sharper memory, more imagination and more confidence in expressing his thoughts. He loved the memory games, storytelling and the lava game.'},
  {n:'Mom, with Chaitali for 1.5 years',w:'Parent of a young learner',t:'Learning was unstructured and activities felt like a big task. Now we have a proper routine, he loves the activities and wants to discover new things.'},
@@ -69,8 +80,8 @@ export const achievementGroups=[
 export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478'],['email','Email','mailto:'+CONTACT_EMAIL]];
 export const associations=[
  {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org
- {name:'World Memory Championship',logo:null}, // TODO: add the official logo
- {name:'National Memory Championship',logo:null}, // TODO: add the official logo
+ {name:'World Memory Championship',logo:'worldMemory',big:true},
+ {name:'National Memory Championship',logo:'nationalMemory',big:true}, // 2026 year cropped out of the logo
  {name:'Right Brainy Tots®',logo:'rbt'},
  {name:'Brain Carnival',logo:'brainCarnival'},
  {name:'Sanatan Sanskar',logo:'sanatanSanskar'}];
@@ -89,3 +100,33 @@ export const pregnancySeries=[
  {n:5,img:ps5,cover:'Pregnancy sleep = baby’s brain fuel',t:'Sleep fuels your baby’s brain',d:'Good rest supports your baby’s brain development.',url:'https://www.instagram.com/reels/DNakTlUTz6Y/'},
  {n:6,img:ps6,cover:'Exercise: move your body and get a smarter and calmer baby!',t:'Move for a calmer baby',d:'Regular activity supports fetal brain development and lowers stress.',url:'https://www.instagram.com/reels/DNdy7MBiGih/'},
  {n:7,img:ps7,cover:'Mom’s emotions during pregnancy play an important role in brain development',t:'Your emotions shape your baby’s brain',d:'A calm, happy mom gives her baby a nurturing start.',url:'https://www.instagram.com/reels/DNfv4iGTYf1/'}];
+
+// Instagram "Brain Development Series": 8 videos in order (the first is the intro). Titles and descriptions
+// summarise each video's own caption.
+export const brainSeries=[
+ {n:1,part:'Intro',img:bs1,cover:'2 hemispheres of the human brain',t:'The two hemispheres of the brain',d:'Balancing the logical left brain with the creative right brain unlocks a whole new level of your child’s abilities.',url:'https://www.instagram.com/reels/DE6ZMnESnnC/'},
+ {n:2,part:'Video 2',img:bs2,cover:'Science behind right brain development',t:'Babies are born geniuses',d:'A baby is born with over 100 billion neurons. Right Brain Education gives them the stimulation to keep learning and growing.',url:'https://www.instagram.com/reels/DFC1ER_CFBO/'},
+ {n:3,part:'Video 3',img:bs3,cover:'Impact of physical activity on brain development',t:'Get moving, grow smarter',d:'Physical activity boosts memory, focus and thinking skills, and builds confidence and teamwork.',url:'https://www.instagram.com/reels/DFIAMPoyCLX/'},
+ {n:4,part:'Video 4',img:bs4,cover:'Impact of a parent’s voice on brain development',t:'How talking to your baby shapes their brain',d:'Your voice, your words and your interactions lay the foundation for your baby’s thinking, social and emotional growth.',url:'https://www.instagram.com/reels/DFQME72So-g/'},
+ {n:5,part:'Video 5',img:bs5,cover:'Brain Gym for your child',t:'Brain Gym: 5 fun exercises',d:'Simple activities that improve focus, memory, hand-eye coordination and confidence, to try with your little one.',url:'https://www.instagram.com/reels/DFZFxD1Snl-/'},
+ {n:6,part:'Video 6',img:bs6,cover:'Music and brain development',t:'Can music make your child smarter?',d:'The right kind of music supports focus, relaxation and learning, and fuels brain development.',url:'https://www.instagram.com/reels/DGDx68hCACp/'},
+ {n:7,part:'Video 7',img:bs7,cover:'Messy play and sensory stimulation',t:'Messy play builds brain connections',d:'Squishing, splashing and exploring textures, colours and sounds strengthens memory and builds important brain connections.',url:'https://www.instagram.com/reels/DGXWHxvCcl0/'},
+ {n:8,part:'Video 8',img:bs8,cover:'3 ways to improve your child’s brain development',t:'3 simple ways to boost brain development',d:'Three powerful ideas you can start today, from challenging games to doing everyday things differently.',url:'https://www.instagram.com/reels/DGqBwziiE-E/'}];
+
+// Instagram "0-9 Months Video Series": 14 unique videos in the order Chaitali sent them (0-3 months, then 6-9 months).
+// Covers are the videos' own cover images, trimmed of the black bars Instagram adds around them.
+export const zeroNineSeries=[
+ {n:1,part:'0-3 months',img:zs1,cover:'Your baby’s brain grows faster in first 1000 days',t:'The first 1000 days',d:'The first 1000 days are a crucial window for your baby’s brain, growth and future.',url:'https://www.instagram.com/reels/DNi6bQOzP6L/'},
+ {n:2,part:'0-3 months',img:zs2,cover:'3 simplest ways to boost baby’s brain instantly',t:'Skin-to-skin magic',d:'What skin-to-skin contact does for your newborn’s heartbeat, immunity, bonding and brain.',url:'https://www.instagram.com/reels/DNljB_fT4JX/'},
+ {n:3,part:'0-3 months',img:zs3,cover:'3 sounds your baby loves to hear',t:'3 sounds your newborn loves',d:'Your heartbeat, lullabies and your voice bring peace and comfort to your baby.',url:'https://www.instagram.com/reels/DNoGTspT19Y/'},
+ {n:4,part:'0-3 months',img:zs4,cover:'Did you know your baby needs calm environment for brain development?',t:'A calm space for your baby’s brain',d:'Soft colours, soothing sounds and a steady routine help healthy neural connections.',url:'https://www.instagram.com/reels/DNqpgZ3T0U_/'},
+ {n:5,part:'0-3 months',img:zs5,cover:'Activities for visual stimulation for 0-3 months baby',t:'Visual stimulation from day 1',d:'High-contrast patterns, colours and faces stimulate your newborn’s vision and brain.',url:'https://www.instagram.com/reels/DNsg6ca5qoX/'},
+ {n:6,part:'0-3 months',img:zs6,cover:'Tummy time is more than just an exercise',t:'Tummy time is more than exercise',d:'It builds balance, coordination, early reading skills and brain wiring.',url:'https://www.instagram.com/reels/DNvuCgK5om0/'},
+ {n:7,part:'0-3 months',img:zs7,cover:'Eye gazing ritual with baby helps to boost child’s social brain',t:'The eye gazing ritual',d:'A simple moment of eye contact strengthens bonds and supports your baby’s thinking.',url:'https://www.instagram.com/reels/DNxRGvrZofh/'},
+ {n:8,part:'6-9 months',img:zs8,cover:'Boost your language skills by responding to their babbles',t:'Talk, babble, repeat',d:'Responding to your baby’s babbles builds language, communication and brain growth.',url:'https://www.instagram.com/reels/DOGvY3gk_LU/'},
+ {n:9,part:'6-9 months',img:zs9,cover:'Toy recommendations for 6-9 months for brain development',t:'Best toys for 6-9 months',d:'Safe, simple toys that build motor skills, hand-eye coordination and sensory development.',url:'https://www.instagram.com/reels/DOJT_p1E_Oh/'},
+ {n:10,part:'6-9 months',img:zs10,cover:'Did you know shadow play helps in brain development?',t:'Shadow play for the brain',d:'A simple game that builds thinking skills, creativity and problem-solving.',url:'https://www.instagram.com/reels/DOLvb8VkwxT/'},
+ {n:11,part:'6-9 months',img:zs11,cover:'Did you know cause and effect toys helps in brain development?',t:'Cause and effect toys',d:'Toys that teach babies their actions have results, and boost problem-solving.',url:'https://www.instagram.com/reels/DOOXVDMjHEJ/'},
+ {n:12,part:'6-9 months',img:zs12,cover:'Replace passive play with sensory play and see the magic',t:'Replace passive play with sensory play',d:'Ten minutes a day of interactive sensory play boosts imagination, focus and creativity.',url:'https://www.instagram.com/reels/DORbacIDNE0/'},
+ {n:13,part:'6-9 months',img:zs13,cover:'Don’t wait for your baby to start speaking, introduce right brain method early!',t:'Don’t wait for your baby to speak',d:'At 6-9 months the brain absorbs like a sponge, even without words.',url:'https://www.instagram.com/reels/DOTrjW4k6q3/'},
+ {n:14,part:'6-9 months',img:zs14,cover:'Use flashcards to start your child’s right brain development journey',t:'Flashcards for focus and memory',d:'Two minutes a day of right-brain flashcards builds focus, recognition and memory.',url:'https://www.instagram.com/reels/DOWmI38kwOw/'}]

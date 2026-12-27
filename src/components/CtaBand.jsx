@@ -9,7 +9,7 @@ export default function CtaBand() {
           <Sprig style={{ left: -30, bottom: -40, width: 220 }} />
           <h2 className="t-display">Not sure where to start with your child?</h2>
           <p className="t-lg">
-            Book a free 20-minute clarity call and leave with a simple plan that fits your child’s age.
+            Book a free 30-minute clarity call and leave with a simple plan that fits your child’s age.
           </p>
           <div className="cta">
             <Btn kind="w">Book a Free Clarity Call</Btn>

@@ -23,7 +23,7 @@ const EMAIL_ASK = (
 // `lead` matches what just happened, so the line after a failure never says "thank you" as if it worked.
 const WELCOME = (lead) => (
   <>
-    {lead} {lead.endsWith(',') ? 'ask' : 'Ask'} me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 20-minute clarity call.
+    {lead} {lead.endsWith(',') ? 'ask' : 'Ask'} me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 30-minute clarity call.
   </>
 )
 
