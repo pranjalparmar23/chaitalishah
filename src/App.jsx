@@ -6,7 +6,6 @@ import Chatbot from './components/Chatbot.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Series from './pages/Series.jsx'
-import Episode from './pages/Episode.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Reviews from './pages/Reviews.jsx'
 
@@ -20,7 +19,7 @@ function sectionOf(pathname) {
 export default function App() {
   const { pathname } = useLocation()
   const section = sectionOf(pathname)
-  const active = section === 'episode' ? 'series' : section
+  const active = section
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -56,7 +55,6 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/series" element={<Series />} />
-          <Route path="/episode/:n" element={<Episode />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="*" element={<Navigate to="/" replace />} />

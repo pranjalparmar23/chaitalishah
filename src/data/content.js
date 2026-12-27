@@ -1,6 +1,14 @@
 // Site content. Everything shown on the website lives here so it can be edited in one place.
 // Facts come from Chaitali's approved brief; keep them in sync with the chatbot answers.
 
+import bs1 from '../assets/brain/1.jpg'
+import bs2 from '../assets/brain/2.jpg'
+import bs3 from '../assets/brain/3.jpg'
+import bs4 from '../assets/brain/4.jpg'
+import bs5 from '../assets/brain/5.jpg'
+import bs6 from '../assets/brain/6.jpg'
+import bs7 from '../assets/brain/7.jpg'
+import bs8 from '../assets/brain/8.jpg'
 import ps1 from '../assets/series/1.jpg'
 import ps2 from '../assets/series/2.jpg'
 import ps3 from '../assets/series/3.jpg'
@@ -33,17 +41,6 @@ export const site={
   {i:'users',k:'Who I help',l:'Purpose',t:'Parents ready to start, at any age',d:'New moms, expecting parents, educators, experts and coaches who are ready to help a child grow with holistic brain development.'},
   {i:'spark',k:'How I do it',l:'Method',t:'7 pillars. 15 minutes. Every day.',d:'A 7-day plan that covers every pillar and resets every 7 days, so nothing gets missed and home never turns into a classroom.'}],
  pillars:['Sensory Stimulation','Memory & Thinking','Language','Movement','Feelings & Social','Creative','Math']};
-export const reels=[
- {n:3,t:'The moment it turned: my 7 pillars',tk:'My Story',d:'Years of research came together in 7 simple areas that fit into a 15-minute daily plan any parent can follow.'},
- {n:1,t:'I started as a confused mom',tk:'My Story',d:'I did not start as a trainer. I started as a confused mom with one baby and no plan.'},
- {n:2,t:'Looking for a plan',tk:'My Story',d:'Nobody gave me a plan, so I read research papers, studied live programs and tried everything at home.'},
- {n:4,t:'My biggest mistake',tk:'My Story',d:'I started when my son was about 5 months old. Here is what I would do from day one.'},
- {n:5,t:'The fear every mom has',tk:'My Story',d:'What if I miss something? How a simple 7-day system took that fear away.'},
- {n:6,t:'My first real win',tk:'My Story',d:'All Indian states at 17 months and about 100 flags at 22 months. The secret came before the technique.'},
- {n:11,t:'Question 1: When should I start?',tk:'Parent Questions',d:'The honest answer to the question I hear from moms the most.'},
- {n:16,t:'Flashcards the right way',tk:'1-Minute Fixes',d:'One small change that makes daily flashcards work better.'},
- {n:19,t:'Music, not a screen',tk:'1-Minute Fixes',d:'Different ragas and kinds of music as a daily brain habit.'},
- {n:25,t:'Inside my 15-minute ritual',tk:'Behind the Scenes',d:'A look at one real day of my 7-pillar, 15-minute plan.'}];
 export const reviews=[
  {n:'Mom of a Level 7 student',w:'Joined at age 3, in 2023',t:'Sharper memory, more imagination and more confidence in expressing his thoughts. He loved the memory games, storytelling and the lava game.'},
  {n:'Mom, with Chaitali for 1.5 years',w:'Parent of a young learner',t:'Learning was unstructured and activities felt like a big task. Now we have a proper routine, he loves the activities and wants to discover new things.'},
@@ -89,3 +86,15 @@ export const pregnancySeries=[
  {n:5,img:ps5,cover:'Pregnancy sleep = baby’s brain fuel',t:'Sleep fuels your baby’s brain',d:'Good rest supports your baby’s brain development.',url:'https://www.instagram.com/reels/DNakTlUTz6Y/'},
  {n:6,img:ps6,cover:'Exercise: move your body and get a smarter and calmer baby!',t:'Move for a calmer baby',d:'Regular activity supports fetal brain development and lowers stress.',url:'https://www.instagram.com/reels/DNdy7MBiGih/'},
  {n:7,img:ps7,cover:'Mom’s emotions during pregnancy play an important role in brain development',t:'Your emotions shape your baby’s brain',d:'A calm, happy mom gives her baby a nurturing start.',url:'https://www.instagram.com/reels/DNfv4iGTYf1/'}];
+
+// Instagram "Brain Development Series": 8 videos in order (the first is the intro). Titles and descriptions
+// summarise each video's own caption.
+export const brainSeries=[
+ {n:1,part:'Intro',img:bs1,cover:'2 hemispheres of the human brain',t:'The two hemispheres of the brain',d:'Balancing the logical left brain with the creative right brain unlocks a whole new level of your child’s abilities.',url:'https://www.instagram.com/reels/DE6ZMnESnnC/'},
+ {n:2,part:'Video 2',img:bs2,cover:'Science behind right brain development',t:'Babies are born geniuses',d:'A baby is born with over 100 billion neurons. Right Brain Education gives them the stimulation to keep learning and growing.',url:'https://www.instagram.com/reels/DFC1ER_CFBO/'},
+ {n:3,part:'Video 3',img:bs3,cover:'Impact of physical activity on brain development',t:'Get moving, grow smarter',d:'Physical activity boosts memory, focus and thinking skills, and builds confidence and teamwork.',url:'https://www.instagram.com/reels/DFIAMPoyCLX/'},
+ {n:4,part:'Video 4',img:bs4,cover:'Impact of a parent’s voice on brain development',t:'How talking to your baby shapes their brain',d:'Your voice, your words and your interactions lay the foundation for your baby’s thinking, social and emotional growth.',url:'https://www.instagram.com/reels/DFQME72So-g/'},
+ {n:5,part:'Video 5',img:bs5,cover:'Brain Gym for your child',t:'Brain Gym: 5 fun exercises',d:'Simple activities that improve focus, memory, hand-eye coordination and confidence, to try with your little one.',url:'https://www.instagram.com/reels/DFZFxD1Snl-/'},
+ {n:6,part:'Video 6',img:bs6,cover:'Music and brain development',t:'Can music make your child smarter?',d:'The right kind of music supports focus, relaxation and learning, and fuels brain development.',url:'https://www.instagram.com/reels/DGDx68hCACp/'},
+ {n:7,part:'Video 7',img:bs7,cover:'Messy play and sensory stimulation',t:'Messy play builds brain connections',d:'Squishing, splashing and exploring textures, colours and sounds strengthens memory and builds important brain connections.',url:'https://www.instagram.com/reels/DGXWHxvCcl0/'},
+ {n:8,part:'Video 8',img:bs8,cover:'3 ways to improve your child’s brain development',t:'3 simple ways to boost brain development',d:'Three powerful ideas you can start today, from challenging games to doing everyday things differently.',url:'https://www.instagram.com/reels/DGqBwziiE-E/'}];

@@ -1,28 +1,10 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
-import Icon from '../components/Icon.jsx'
-import SeriesCard from '../components/SeriesCard.jsx'
 import PregnancyCard from '../components/PregnancyCard.jsx'
-import SectionHead from '../components/SectionHead.jsx'
-import { reels, pregnancySeries } from '../data/content.js'
-import { coverStyle } from '../lib/helpers.js'
-
-const TABS = ['All', 'My Story', 'Parent Questions', '1-Minute Fixes', 'Behind the Scenes']
-const FEATURED = reels[0]
+import { brainSeries, INSTAGRAM_REELS_URL } from '../data/content.js'
 
 export default function Series() {
-  const [filter, setFilter] = useState('All')
-  const list = reels.filter((s) => filter === 'All' || s.tk === filter)
-
-  const pick = (f) => {
-    setFilter(f)
-    const bar = document.querySelector('.filters')
-    if (bar) window.scrollTo(0, bar.offsetTop - 90)
-  }
-
   return (
     <>
       <section className="phead">
@@ -31,73 +13,22 @@ export default function Series() {
           <Badge icon="play">Learn With Me</Badge>
           <h1 className="t-hero sm">Watch &amp; Learn</h1>
           <p className="t-lg muted">
-            30 short reels in three takes: my story, your questions answered, and real results. Start anywhere, or
-            watch in order.
+            The Brain Development Series: 8 short videos on how everyday play, movement, music and talk build your
+            child’s brain. Start with the intro, then watch in order.
           </p>
-          <span className="count">30 reels · 3 takes</span>
-        </div>
-      </section>
-      <section className="sec" style={{ paddingBottom: 0 }}>
-        <div className="wrap">
-          <SectionHead
-            badge="Pregnancy Series"
-            icon="heart"
-            title="The Pregnancy Series"
-            sub="7 videos on how a mother’s habits shape her baby’s brain"
-          />
-          <div className="sgrid">
-            {pregnancySeries.map((r) => (
-              <PregnancyCard key={r.n} reel={r} />
-            ))}
-          </div>
+          <span className="count">8 videos</span>
         </div>
       </section>
       <section className="sec">
         <div className="wrap">
-          <SectionHead title="More from the series" />
-          <div className="filters" role="group" aria-label="Filter reels">
-            {TABS.map((f) => (
-              <button
-                key={f}
-                className={`fchip${f === filter ? ' on' : ''}`}
-                aria-pressed={f === filter}
-                onClick={() => pick(f)}
-              >
-                {f}
-              </button>
+          <div className="sgrid">
+            {brainSeries.map((r) => (
+              <PregnancyCard key={r.n} reel={r} series="Brain Development Series" />
             ))}
           </div>
-
-          {filter === 'All' && (
-            <Link className="feat" to={`/episode/${FEATURED.n}`}>
-              <div className="cwrap">
-                <div className="cover" style={coverStyle(0)}>
-                  <span className="play" style={{ width: 72, height: 72 }}>
-                    <Icon name="play" />
-                  </span>
-                </div>
-              </div>
-              <div className="fb">
-                <span className="count">Reel {FEATURED.n} · My Story</span>
-                <h2 className="t-display">{FEATURED.t}</h2>
-                <p className="t-lg muted">{FEATURED.d}</p>
-                <span className="btn btn-p">
-                  Watch this reel<span className="arr">→</span>
-                </span>
-              </div>
-            </Link>
-          )}
-
-          <div className="sgrid">
-            {list
-              .filter((s) => filter !== 'All' || s.n !== FEATURED.n)
-              .map((s) => (
-                <SeriesCard key={s.n} reel={s} index={reels.indexOf(s)} />
-              ))}
-          </div>
           <div style={{ textAlign: 'center', marginTop: 34 }}>
-            <Btn kind="g" href="https://www.instagram.com/chaittali_shahh">
-              See all 30 reels on Instagram
+            <Btn kind="g" href={INSTAGRAM_REELS_URL}>
+              Watch all videos on Instagram
             </Btn>
           </div>
         </div>
