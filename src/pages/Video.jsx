@@ -22,7 +22,9 @@ export default function Video() {
         <div className="wrap">
           <div className="crumb">
             <Link to="/series">Series</Link>/<Link to={`/series/${series.id}`}>{series.name}</Link>/
-            <span>{video.part || `Part ${video.n}`}</span>
+            <span>
+              Video {video.n} of {series.videos.length}
+            </span>
           </div>
           <div className="ep" style={{ marginTop: 22 }}>
             <a
@@ -43,9 +45,9 @@ export default function Video() {
               <div className="meta">
                 <span>{series.name}</span>
                 <span>
-                  {video.part === 'Intro' || /months/.test(video.part || '') ? `${video.part} · ` : ''}
-                  {video.n} of {series.videos.length}
+                  Video {video.n} of {series.videos.length}
                 </span>
+                {/months/.test(video.part || '') && <span>{video.part}</span>}
               </div>
               <h1 className="t-hero sm">{video.t}</h1>
               <p className="t-lg muted">{video.summary}</p>
@@ -63,30 +65,31 @@ export default function Video() {
                   {p}
                 </p>
               ))}
+            </div>
+          </div>
+          <div className="vfull">
+            <h3 className="h3s">{video.pointsTitle}</h3>
+            <div className="take vpoints">
+              {video.points.map((p, k) => (
+                <div key={p}>
+                  <b>{k + 1}</b>
+                  <span>{p}</span>
+                </div>
+              ))}
+            </div>
 
-              <h3 className="h3s">{video.pointsTitle}</h3>
-              <div className="take vpoints">
-                {video.points.map((p, k) => (
-                  <div key={p}>
-                    <b>{k + 1}</b>
-                    <span>{p}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="cta" style={{ marginTop: 26 }}>
+              <Btn href={video.url}>Watch on Instagram</Btn>
+              <Btn kind="g">Book a free 30-min clarity call</Btn>
+            </div>
 
-              <div className="cta" style={{ marginTop: 26 }}>
-                <Btn href={video.url}>Watch on Instagram</Btn>
-                <Btn kind="g">Book a free 30-min clarity call</Btn>
-              </div>
-
-              <div className="vnav">
-                {prev ? (
-                  <Link to={`/series/${series.id}/${prev.n}`}>← {prev.t}</Link>
-                ) : (
-                  <span />
-                )}
-                {next ? <Link to={`/series/${series.id}/${next.n}`}>{next.t} →</Link> : <span />}
-              </div>
+            <div className="vnav">
+              {prev ? (
+                <Link to={`/series/${series.id}/${prev.n}`}>← {prev.t}</Link>
+              ) : (
+                <span />
+              )}
+              {next ? <Link to={`/series/${series.id}/${next.n}`}>{next.t} →</Link> : <span />}
             </div>
           </div>
         </div>

@@ -70,7 +70,7 @@ function Stop({ c, side }) {
 
 export default function About() {
   return (
-    <>
+    <div className="about-page">
       <section className="sec about-hero">
         <Sprig style={{ right: -20, top: -10, width: 230, transform: 'rotate(200deg)' }} />
         <div className="wrap">
@@ -251,6 +251,6 @@ export default function About() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }
