@@ -2,6 +2,7 @@ import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Icon from '../components/Icon.jsx'
 import CtaBand from '../components/CtaBand.jsx'
+import MbaArt from '../components/MbaArt.jsx'
 import { achievementGroups, achievementFeatures } from '../data/content.js'
 
 export default function Achievements() {
@@ -24,8 +25,12 @@ export default function Achievements() {
             {achievementFeatures.map((f, i) => (
               <article className={`achf${f.wide ? ' wide' : ''}${i % 2 ? ' flip' : ''}`} key={f.id}>
                 <figure className="achf-photo" style={{ '--ar': f.ratio }}>
-                  <img src={f.img} alt={f.cap} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-                  <figcaption>{f.cap}</figcaption>
+                  {f.art === 'mba' ? (
+                    <MbaArt />
+                  ) : (
+                    <img src={f.img} alt={f.cap} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                  )}
+                  {f.art !== 'mba' && <figcaption>{f.cap}</figcaption>}
                 </figure>
                 <div className="achf-body">
                   <span className="kick">{f.kick}</span>
