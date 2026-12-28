@@ -184,7 +184,7 @@ export const journey = [
       },
       {
         n: 'Smart Skills Accelerator',
-        age: '6 to 12 years',
+        age: '6 to 9 years',
         d: 'A programme designed to equip children with essential skills for life and learning, including public speaking, vocabulary development, mathematics, speed reading, memory techniques, logical reasoning, critical thinking and confidence.',
       },
     ],
@@ -256,9 +256,9 @@ export const future = {
     },
     {
       art: 'skills',
-      age: '6 to 12 years',
+      age: '6 to 9 years',
       title: 'Smart Skills Accelerator',
-      d: 'Public speaking, vocabulary, maths, speed reading and confidence, through to age 9 and beyond.',
+      d: 'Public speaking, vocabulary, maths, speed reading and confidence, up to age 9.',
       status: 'live',
     },
   ],
