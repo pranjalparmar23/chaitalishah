@@ -2,7 +2,7 @@ import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Icon from '../components/Icon.jsx'
 import CtaBand from '../components/CtaBand.jsx'
-import { achievementGroups } from '../data/content.js'
+import { achievementGroups, achievementFeatures } from '../data/content.js'
 
 export default function Achievements() {
   return (
@@ -20,18 +20,28 @@ export default function Achievements() {
       </section>
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="spot">
-            <div className="vic">
-              <Icon name="award" />
-            </div>
-            <div>
-              <span className="kick">National recognition</span>
-              <h2>Executive Member, Memory Sports Federation of India</h2>
-              <p>Listed among the Executive Members of the national memory sports body.</p>
-              <a className="lnk" href="https://www.msf-india.org/team-3" target="_blank" rel="noopener noreferrer">
-                See my profile on msf-india.org →
-              </a>
-            </div>
+          <div className="achf-list">
+            {achievementFeatures.map((f, i) => (
+              <article className={`achf${f.wide ? ' wide' : ''}${i % 2 ? ' flip' : ''}`} key={f.id}>
+                <figure className="achf-photo" style={{ '--ar': f.ratio }}>
+                  <img src={f.img} alt={f.cap} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                  <figcaption>{f.cap}</figcaption>
+                </figure>
+                <div className="achf-body">
+                  <span className="kick">{f.kick}</span>
+                  <h2>{f.t}</h2>
+                  <p>{f.d}</p>
+                  <div className="achf-foot">
+                    <span className="achf-y">{f.y}</span>
+                    {f.link && (
+                      <a className="lnk" href={f.link[1]} target="_blank" rel="noopener noreferrer">
+                        {f.link[0]} →
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
           {achievementGroups.map((g) => (
             <div className="agroup" key={g.g}>
