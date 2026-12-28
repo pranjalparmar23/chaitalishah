@@ -217,7 +217,7 @@ export const emailAsk = (collects) => [
 export const welcome = (lead = '') => [
   {
     p: [
-      `${lead ? `${lead} a` : 'A'}sk me about the `,
+      `${lead ? `${lead} ${lead.endsWith(',') ? 'ask' : 'Ask'}` : 'Ask'} me about the `,
       b('15-minute daily ritual'),
       ', the 7 pillars, or the free 30-minute clarity call.',
     ],
