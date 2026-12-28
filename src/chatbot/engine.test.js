@@ -26,6 +26,8 @@ describe('single messages that need more than a keyword', () => {
     ['expecting', 'recommend', /Prepare together/],
     ['newborn', 'recommend', /Early Brain Development/],
     ['I have a 15 year old', 'recommend', /outside the ages/],
+    ['my son is 11', 'recommend', /outside the ages I know about \(pregnancy to 9 years\)/],
+    ['my daughter is 9', 'recommend', /Smart Skills Accelerator/],
   ])('%s', (message, id, wording) => {
     const r = chat([message])[0]
     expect(r.id).toBe(id)

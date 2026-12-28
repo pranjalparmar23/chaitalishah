@@ -12,7 +12,7 @@ describe('programme finder', () => {
   it('reads months, single ages and ranges', () => {
     expect(pick('18 months')).toEqual([2])
     expect(pick('my son is 4 years old')).toEqual([3])
-    expect(pick('8 to 12 years')).toEqual([4])
+    expect(pick('8 to 9 years')).toEqual([4])
     expect(pick('6 to 7 years')).toEqual([3, 4])
     expect(pick('2 to 3 years')).toEqual([2, 3])
     expect(pick('Under 2 years')).toEqual([2])
