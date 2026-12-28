@@ -9,7 +9,7 @@ import FeaturedIn from '../components/FeaturedIn.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import ViewAll from '../components/ViewAll.jsx'
 import heroImg from '../assets/hero.jpg'
-import { site, pregnancySeries, reviews, nodeColors, INSTAGRAM_REELS_URL } from '../data/content.js'
+import { site, pregnancySeries, parentReviews, nodeColors, INSTAGRAM_REELS_URL } from '../data/content.js'
 
 const angle = (i) => ((-90 + (i * 360) / 7) * Math.PI) / 180
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
@@ -127,12 +127,12 @@ export default function Home() {
       <section className="sec" style={{ background: 'var(--s100)' }}>
         <div className="wrap">
           <SectionHead badge="Loved by Parents" icon="star" title="What parents say" />
-          <div className="rwrap">
-            {reviews.slice(0, 3).map((r) => (
-              <ReviewCard key={r.n} review={r} />
+          <div className="rgrid">
+            {parentReviews.map((r) => (
+              <ReviewCard key={r.t} review={r} />
             ))}
           </div>
-          <ViewAll to="/reviews">Read all reviews</ViewAll>
+          <ViewAll to="/reviews">Read more parent reviews</ViewAll>
         </div>
       </section>
 
