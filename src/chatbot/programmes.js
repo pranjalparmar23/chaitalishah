@@ -36,3 +36,25 @@ export function recommend(parsed) {
     .filter(([, [from, to]]) => parsed.lo <= to && parsed.hi >= from)
     .map(([i]) => Number(i))
 }
+
+// Reads a child's age out of a free-text question, but only when it is plainly about a child:
+//  - "my daughter is 4", "she is 18 months old", "a 3 year old"
+//  - or the whole message is just an age ("4 years", "18 months", "6 to 7 years", "under 2 years", "expecting").
+// Anything else (such as "15 minute ritual" or "7 pillars") returns null, so numbers in other questions
+// never turn into an age.
+const CHILD = /\b(?:son|daughter|baby|child|kid|toddler|boy|girl|little one|twins?|newborn|infant|preschooler)\b/
+const AGE_UNIT = /\b\d+(?:\.\d+)?\s*(?:years?|yrs?|months?|mos?)\b/
+const AGE_ONLY =
+  /^(?:(?:she|he|they|it|baby|child|my \w+|the baby|the child) (?:is|s)\s+)?(?:aged?\s+)?(?:under\s+)?\d+(?:\.\d+)?(?:\s*(?:to|-|and)\s*\d+(?:\.\d+)?)?\s*(?:years?|yrs?|months?|mos?)?(?:\s+old)?$/
+
+export function detectAge(text) {
+  const t = String(text).toLowerCase().replace(/[’']/g, '').replace(/\s+/g, ' ').trim()
+  if (/\b(?:expecting|pregnan\w*|due date)\b/.test(t) && !/\b(?:what|how|why|when)\b/.test(t)) return parseAge(t)
+  if (/^(?:newborn|new born|just born)$/.test(t)) return parseAge(t)
+  if (AGE_ONLY.test(t) && /\d/.test(t)) return parseAge(t)
+  if (/\b\d+(?:\.\d+)?\s*(?:years?|yrs?|months?|mos?)\s*old\b/.test(t)) return parseAge(t)
+  const aged = /\b(?:is|was|turned|turning|aged?)\s+\d/.test(t) || /\b\d+(?:\.\d+)?\s*(?:years?|yrs?|months?|mos?)\s*old\b/.test(t) || /\bold\b/.test(t)
+  if (CHILD.test(t) && (AGE_UNIT.test(t) || aged) && /\d/.test(t)) return parseAge(t)
+  if (CHILD.test(t) && /\b(?:newborn|just born)\b/.test(t)) return parseAge(t)
+  return null
+}
