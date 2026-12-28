@@ -5,6 +5,7 @@ import bs1 from '../assets/brain/1.jpg'
 import wmcImg from '../assets/achievements/world-memory-championship.jpg'
 import msfiImg from '../assets/achievements/msfi-award.jpg'
 import garbhImg from '../assets/achievements/garbh-sanskar.jpg'
+import phonicsImg from '../assets/achievements/phonics-certificate.jpg'
 import carnivalImg from '../assets/achievements/brain-carnival.jpg'
 import rbtOffImg from '../assets/achievements/right-brainy-tots-offline.jpg'
 import rbtOnImg from '../assets/achievements/right-brainy-tots-online.jpg'
@@ -94,6 +95,7 @@ export const achievementFeatures=[
  {id:'wmc',img:wmcImg,ratio:'3 / 4',kick:'On the world stage',t:'Official Arbiter, World Memory Championship (2023–2025)',d:'Served as an official arbiter at the world-level championship. Pictured on stage at the 2025 edition, 7 to 9 November 2025.',y:'2023–25',cap:'World Memory Championship 2025'},
  {id:'msfi',img:msfiImg,ratio:'9 / 10',kick:'National recognition',t:'Executive Member, Memory Sports Federation of India',d:'Listed among the Executive Members of the national memory sports body. Pictured with a Certificate of Recognition and an Excellence Award from the World Memory Championship 2025.',y:'Executive Member',cap:'Certificate and Excellence Award',link:['See my profile on msf-india.org','https://www.msf-india.org/team-3']},
  {id:'garbh',img:garbhImg,ratio:'1600 / 1131',kick:'Certified',t:'Certified Garbha Sanskar Trainer',d:'Educational programs for parents of 0 to 3 year olds, doable from home. Completed a 10-day Garbhsanskar Trainer Workshop organised by Vedicvibe LLP.',y:'0–3 yrs',cap:'Certificate of Completion'},
+ {id:'phonics',img:phonicsImg,ratio:'860 / 613',kick:'Certified',t:'Phonics Training Program, ClassMonitor',d:'Successfully completed ClassMonitor’s Phonics Training Program, a Certificate of Completion awarded in February 2024.',y:'Feb 2024',cap:'Certificate of Completion'},
  {id:'carnival',img:carnivalImg,ratio:'3 / 2',wide:true,kick:'My biggest offline event',t:'Brain Carnival',d:'A community event for Nagher Samaj, presented by Team Nagher with Right Brainy Tots, where children learn by playing and experimenting.',y:'Community',cap:'Brain Carnival · Nagher Utsav'},
  {id:'rbt-off',img:rbtOffImg,ratio:'5 / 4',kick:'Right Brainy Tots®',t:'Offline classes',d:'Hands-on brain development classes held in person. Between 350 and 400 children have been trained offline.',y:'350–400',cap:'Right Brainy Tots®, offline'},
  {id:'rbt-on',img:rbtOnImg,ratio:'905 / 425',kick:'Right Brainy Tots®',t:'Online classes',d:'Live online sessions that reach families wherever they are. More than 1,000 children have been trained online.',y:'1,000+',cap:'Right Brainy Tots®, online'}];
