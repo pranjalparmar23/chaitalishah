@@ -74,8 +74,8 @@ const ANSWERS = {
   ),
   reviews: () => (
     <>
-      Parents share their experience of Right Brainy Tots in short video reviews. Watch them on the{' '}
-      <Link to="/reviews">Reviews page</Link>.
+      Parents talk about more curiosity, better concentration and children who look forward to their classes. Read
+      their words on the <Link to="/reviews">Reviews page</Link>.
     </>
   ),
   pricing: () => (

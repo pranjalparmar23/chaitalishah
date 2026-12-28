@@ -1,10 +1,8 @@
 import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
-import Icon from '../components/Icon.jsx'
+import ReviewCard from '../components/ReviewCard.jsx'
 import CtaBand from '../components/CtaBand.jsx'
-import { reviewReels, socials } from '../data/content.js'
-
-const INSTAGRAM_URL = socials.find((s) => s[0] === 'instagram')?.[2]
+import { moreReviews } from '../data/content.js'
 
 export default function Reviews() {
   return (
@@ -14,47 +12,16 @@ export default function Reviews() {
         <div className="wrap">
           <Badge icon="star">Loved by Parents</Badge>
           <h1 className="t-hero sm">Trusted by parents and children</h1>
-          <p className="t-lg muted">
-            Hear it from the parents themselves. Each video is a Right Brainy Tots parent sharing their own experience.
-          </p>
+          <p className="t-lg muted">In their own words: what Right Brainy Tots parents have shared about their children.</p>
         </div>
       </section>
       <section className="sec" style={{ paddingTop: 38 }}>
         <div className="wrap">
-          <div className="vrgrid">
-            {reviewReels.map((r) => (
-              <a
-                className="vrcard"
-                key={r.n}
-                href={r.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${r.t}: watch on Instagram`}
-              >
-                <div className="vrtop">
-                  <span className="vrno">{String(r.n).padStart(2, '0')}</span>
-                  <span className="vrplay" aria-hidden="true">
-                    <Icon name="play" />
-                  </span>
-                  <span className="vrtag">Video review</span>
-                </div>
-                <div className="vrbody">
-                  <h2>{r.t}</h2>
-                  <p>{r.d}</p>
-                  <span className="vrgo">
-                    Watch on Instagram <span className="arr">→</span>
-                  </span>
-                </div>
-              </a>
+          <div className="rwrap">
+            {moreReviews.map((r) => (
+              <ReviewCard key={r.t + r.w + r.n} review={r} />
             ))}
           </div>
-          <p className="vrnote">
-            Videos are shared on the Right Brainy Tots Instagram page. You can also{' '}
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              follow Chaitali on Instagram
-            </a>
-            .
-          </p>
         </div>
       </section>
       <CtaBand />
