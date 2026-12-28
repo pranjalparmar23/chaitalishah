@@ -6,6 +6,7 @@ import wmcImg from '../assets/achievements/world-memory-championship.jpg'
 import msfiImg from '../assets/achievements/msfi-award.jpg'
 import garbhImg from '../assets/achievements/garbh-sanskar.jpg'
 import phonicsImg from '../assets/achievements/phonics-certificate.jpg'
+import nmcImg from '../assets/achievements/national-memory-championship.jpg'
 import carnivalImg from '../assets/achievements/brain-carnival.jpg'
 import rbtOffImg from '../assets/achievements/right-brainy-tots-offline.jpg'
 import rbtOnImg from '../assets/achievements/right-brainy-tots-online.jpg'
@@ -80,12 +81,12 @@ export const values=[
  {i:'repeat',t:'Consistency over intensity',d:'Small daily habits, like one set of flashcards and one new activity, beat big occasional efforts.'},
  {i:'leaf',t:'Structure without pressure',d:'A clear plan for parents, never a classroom at home and never a pile of facts for a child.'},
  {i:'heart',t:'Giving back',d:'I grew up in Nagher Samaj. The Brain Carnival is my small way of returning the love and values I received.'}];
-export const achievementGroups=[
- {g:'On the world stage',items:[
-  {i:'trophy',t:'Official Arbiter, National Memory Championship (2024–2026)',d:'Served as an official arbiter at the national championship.',y:'2024–26'}]}];
+// Every achievement now has its own photo card (achievementFeatures), so there is no separate text list.
+export const achievementGroups=[]
 // Achievements with photos (src/assets/achievements), in the order she asked for. `wide` makes a full-width feature.
 export const achievementFeatures=[
  {id:'wmc',img:wmcImg,ratio:'3 / 4',kick:'On the world stage',t:'Official Arbiter, World Memory Championship (2023–2025)',d:'Served as an official arbiter at the world-level championship. Pictured on stage at the 2025 edition, 7 to 9 November 2025.',y:'2023–25',cap:'World Memory Championship 2025'},
+ {id:'nmc',img:nmcImg,ratio:'9 / 14',kick:'On the national stage',t:'Official Arbiter, National Memory Championship (2024–2026)',d:'Served as an official arbiter at the national championship. Pictured at the Indian National Memory Championship 2026, 28 and 29 November 2026.',y:'2024–26',cap:'Indian National Memory Championship 2026'},
  {id:'msfi',img:msfiImg,ratio:'9 / 10',kick:'National recognition',t:'Executive Member, Memory Sports Federation of India',d:'Listed among the Executive Members of the national memory sports body. Pictured with a Certificate of Recognition and an Excellence Award from the World Memory Championship 2025.',y:'Executive Member',cap:'Certificate and Excellence Award',link:['See my profile on msf-india.org','https://www.msf-india.org/team-3']},
  {id:'garbh',img:garbhImg,ratio:'1600 / 1131',kick:'Certified',t:'Certified Garbha Sanskar Trainer',d:'Educational programs for parents of 0 to 3 year olds, doable from home. Completed a 10-day Garbhsanskar Trainer Workshop organised by Vedicvibe LLP.',y:'0–3 yrs',cap:'Certificate of Completion'},
  {id:'phonics',img:phonicsImg,ratio:'860 / 613',kick:'Certified',t:'Phonics Training Program, ClassMonitor',d:'Successfully completed ClassMonitor’s Phonics Training Program, a Certificate of Completion awarded in February 2024.',y:'Feb 2024',cap:'Certificate of Completion'},
