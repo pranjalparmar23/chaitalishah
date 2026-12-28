@@ -48,6 +48,7 @@ export async function sendLead(endpoint, fields, { keepalive = false, timeoutMs 
 
 const TOPIC_LABELS = {
   greeting: 'Said hello',
+  help: 'Asked what the assistant can do',
   call: 'Free clarity call',
   programme: 'Finding the right programme',
   programmes: 'All programmes',
@@ -58,27 +59,42 @@ const TOPIC_LABELS = {
   achievements: 'Achievements',
   series: 'Video series',
   reviews: 'Reviews',
-  pricing: 'Fees (no answer given, pointed to the call)',
+  pricing: 'Fees and joining (no price given, pointed to the call)',
+  contact: 'How to contact Chaitali',
+  formats: 'Online or offline classes',
+  pregnancy: 'Expecting a baby',
   carnival: 'Brain Carnival',
   thanks: 'Said thanks',
-  fallback: 'Question the bot could not answer',
+  bye: 'Said goodbye',
+  fallback: 'Something the assistant could not answer',
 }
 
-// Plain-text summary of what a visitor did in the chat. `events` are
-// { kind: 'q', text, topic } for each thing they asked or tapped and
-// { kind: 'rec', age, titles } for each programme recommendation.
-export function buildSummary(email, events) {
+// What goes to Chaitali: a short summary she can read at a glance, then the whole conversation.
+// `chat` is [{ who: 'u' | 'b', text }] in order (the visitor's messages and the assistant's replies);
+// `events` are { kind: 'q', text, topic } for each thing they asked or tapped and
+// { kind: 'rec', age, titles } for each programme suggestion.
+// Returns `fields` (one labelled row each in the email, so it reads well even if line breaks are lost),
+// and `summary` / `conversation` as plain text.
+export function buildReport(email, events, chat) {
   const asked = events.filter((e) => e.kind === 'q')
   const topics = [...new Set(asked.map((e) => TOPIC_LABELS[e.topic] || e.topic))]
-  const lines = [`Visitor: ${email}`, '']
-  if (topics.length) lines.push(`Topics: ${topics.join(', ')}`, '')
-  if (asked.length) {
-    lines.push('What they asked or tapped:')
-    asked.forEach((e, i) => lines.push(`${i + 1}. ${e.text.slice(0, 200)}`))
-    lines.push('')
+  const fields = { 'Questions asked': String(asked.length) }
+  if (topics.length) fields.Topics = topics.join(', ')
+  if (asked.length) fields['What they asked'] = asked.map((e, i) => `${i + 1}. ${e.text.slice(0, 160)}`).join('\n')
+  const recs = events.filter((e) => e.kind === 'rec')
+  if (recs.length) {
+    fields['Programme suggested'] = recs
+      .map((e) => `For "${e.age.slice(0, 80)}": ${e.titles.length ? e.titles.join(', ') : 'nothing (outside the ages covered)'}`)
+      .join('\n')
   }
-  events
-    .filter((e) => e.kind === 'rec')
-    .forEach((e) => lines.push(`Recommended for "${e.age.slice(0, 80)}": ${e.titles.length ? e.titles.join(', ') : 'none, outside the ages covered'}`))
-  return lines.join('\n').trim()
+  const unanswered = asked.filter((e) => e.topic === 'fallback')
+  if (unanswered.length) fields['Could not answer'] = unanswered.map((e) => `"${e.text.slice(0, 120)}"`).join('; ')
+  const notes = []
+  if (asked.some((e) => e.topic === 'pricing')) notes.push('Asked about fees or joining.')
+  if (asked.some((e) => ['call', 'pricing', 'contact'].includes(e.topic))) notes.push('Was shown the booking link.')
+  if (notes.length) fields.Notes = notes.join(' ')
+  const conversation = chat.map((m) => `${m.who === 'u' ? 'Visitor' : 'Assistant'}: ${m.text}`).join('\n\n')
+  fields['Full conversation'] = conversation
+  const summary = [`Visitor: ${email}`, ...Object.entries(fields).filter(([k]) => k !== 'Full conversation').map(([k, v]) => `${k}: ${v}`)].join('\n')
+  return { fields, summary, conversation }
 }

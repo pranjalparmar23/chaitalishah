@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { buildSummary, interpretReply, isValidEmail, sendLead } from './email.js'
+import { buildReport, interpretReply, isValidEmail, sendLead } from './email.js'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -50,16 +50,31 @@ describe('chat email step', () => {
     expect(await sendLead('https://example.test/f', { email: 'mom@example.com' })).toEqual({ ok: false, reason: 'network' })
   })
 
-  it('builds a readable summary for Chaitali', () => {
-    const text = buildSummary('mom@example.com', [
+  it('builds a summary and the full conversation for Chaitali', () => {
+    const events = [
       { kind: 'q', text: 'Find the right programme', topic: 'programme' },
       { kind: 'q', text: 'my daughter is 4', topic: 'programme' },
       { kind: 'rec', age: 'my daughter is 4', titles: ['Right Brainy Tots®'] },
       { kind: 'q', text: 'what are the fees', topic: 'pricing' },
-    ])
-    expect(text).toContain('Visitor: mom@example.com')
-    expect(text).toContain('Topics: Finding the right programme, Fees')
-    expect(text).toContain('2. my daughter is 4')
-    expect(text).toContain('Recommended for "my daughter is 4": Right Brainy Tots®')
+      { kind: 'q', text: 'is the food vegetarian', topic: 'fallback' },
+    ]
+    const chat = [
+      { who: 'b', text: 'Hi, I’m the Brainy Tots assistant' },
+      { who: 'u', text: 'Find the right programme' },
+      { who: 'b', text: 'How old is your child?' },
+    ]
+    const { summary, conversation, fields } = buildReport('mom@example.com', events, chat)
+    expect(Object.keys(fields)).toEqual(['Questions asked', 'Topics', 'What they asked', 'Programme suggested', 'Could not answer', 'Notes', 'Full conversation'])
+    expect(fields['Full conversation']).toBe(conversation)
+    expect(summary).toContain('Visitor: mom@example.com')
+    expect(summary).toContain('Questions asked: 4')
+    expect(summary).toContain('Topics: Finding the right programme, Fees and joining')
+    expect(summary).toContain('2. my daughter is 4')
+    expect(summary).toContain('For "my daughter is 4": Right Brainy Tots®')
+    expect(summary).toContain('Could not answer: "is the food vegetarian"')
+    expect(summary).toContain('Asked about fees or joining. Was shown the booking link.')
+    expect(conversation).toBe(
+      'Assistant: Hi, I’m the Brainy Tots assistant\n\nVisitor: Find the right programme\n\nAssistant: How old is your child?',
+    )
   })
 })

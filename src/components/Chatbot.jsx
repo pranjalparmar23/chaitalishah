@@ -1,48 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
-import Answer from './ChatAnswers.jsx'
-import { CHIPS, findIntent, followUps } from '../chatbot/intents.js'
-import { AGE_CHIPS, parseAge, recommend } from '../chatbot/programmes.js'
-import { buildSummary, isValidEmail, sendLead } from '../chatbot/email.js'
-import { BOOK_URL, LEAD_ENDPOINT } from '../data/content.js'
+import { Blocks } from './ChatAnswers.jsx'
+import { LEAD_ENDPOINT, BOOK_URL } from '../data/content.js'
+import { CHIPS, followUps } from '../chatbot/intents.js'
+import { AGE_CHIPS } from '../chatbot/programmes.js'
+import { respond } from '../chatbot/engine.js'
+import { emailAsk, getAnswer, toText, welcome } from '../chatbot/answers.js'
+import { buildReport, isValidEmail, sendLead } from '../chatbot/email.js'
 import { future } from '../data/about.js'
 import heroImg from '../assets/hero.jpg'
 
-const EMAIL_ASK = (
-  <>
-    Hi, I’m the Brainy Tots assistant 🌿
-    <br />
-    {LEAD_ENDPOINT
-      ? 'May I have your email id? Chaitali can then connect with you by email.'
-      : 'May I have your email id? Then you can ask me anything below.'}
-    {LEAD_ENDPOINT && (
-      <small className="cb-priv">Your email and what you ask here are shared with Chaitali.</small>
-    )}
-  </>
-)
+const bookLink = (label) => ({ label, href: BOOK_URL })
 
-// `lead` matches what just happened, so the line after a failure never says "thank you" as if it worked.
-const WELCOME = (lead) => (
-  <>
-    {lead} {lead.endsWith(',') ? 'ask' : 'Ask'} me about the <b>15-minute daily ritual</b>, the 7 pillars, or the free 30-minute clarity call.
-  </>
-)
+// How long the visitor can be quiet before the conversation so far is sent to Chaitali.
+const IDLE_MS = 45000
 
-// Sends the not-yet-sent part of the visitor's chat to Chaitali. Only when an endpoint is configured
-// and the visitor gave an email.
-function flushLog(log, keepalive = false) {
-  if (!LEAD_ENDPOINT || !log.email) return
-  const fresh = log.events.slice(log.sent)
-  if (!fresh.length) return
-  log.sent = log.events.length
+// Sends Chaitali a summary and the whole conversation so far. Only when an endpoint is set, the visitor gave an
+// email and asked at least one question, and only when there is something new since the last send.
+function flushChat(log, chat, keepalive = false) {
+  if (!LEAD_ENDPOINT || !log.email || !log.events.length || chat.length === log.sent) return
+  const before = log.sent
+  log.sent = chat.length
+  const { fields } = buildReport(log.email, log.events, chat)
   sendLead(
     LEAD_ENDPOINT,
-    { _subject: 'Chatbot conversation summary', email: log.email, message: buildSummary(log.email, fresh) },
+    { _subject: `Chatbot conversation: ${log.email}`, email: log.email, ...fields },
     { keepalive },
-  )
+  ).then((r) => {
+    // A real failure is retried at the next send; a timeout usually means it arrived anyway.
+    if (!r.ok && r.reason !== 'timeout') log.sent = Math.min(log.sent, before)
+  })
 }
-
-// An age with a unit, such as "4 years" or "18 months".
-const AGE_IN_TEXT = /\b\d+(?:\.\d+)?\s*(?:years?|yrs?|months?|mos?)\b/i
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
@@ -53,8 +40,10 @@ export default function Chatbot() {
   const [stage, setStage] = useState('email') // 'email' first, then 'chat'
   const [error, setError] = useState('')
   const [suggest, setSuggest] = useState([]) // quick replies under the conversation
-  const log = useRef({ email: '', events: [], sent: 0 }) // what this visitor did, for Chaitali's summary
+  const log = useRef({ email: '', events: [], sent: 0 }) // what this visitor asked, for Chaitali's summary
+  const chat = useRef([]) // the whole conversation as plain text, [{who, text}]
   const mode = useRef('normal') // 'age' while waiting for the child's age
+  const busy = useRef(false) // true from a question until its answer is shown: one question, one answer
   const session = useRef(0) // bumped on New chat so late timers and sends are ignored
   const started = useRef(false)
   const nextId = useRef(0)
@@ -62,11 +51,23 @@ export default function Chatbot() {
   const inputRef = useRef(null)
   const fabRef = useRef(null)
   const timers = useRef([])
+  const idle = useRef(0)
 
   const later = (fn, ms) => {
     const s = session.current
     const t = setTimeout(() => s === session.current && fn(), ms)
     timers.current.push(t)
+  }
+
+  const flush = (keepalive = false) => {
+    clearTimeout(idle.current)
+    flushChat(log.current, chat.current, keepalive)
+  }
+
+  // Once the visitor has been quiet for a while, send what has been said since the last send.
+  const armIdle = () => {
+    clearTimeout(idle.current)
+    idle.current = setTimeout(() => flush(), IDLE_MS)
   }
 
   // gentle nudge: appears after 5s, disappears after 16s, never once the chat was opened
@@ -81,11 +82,16 @@ export default function Chatbot() {
     }
   }, [])
 
-  // send the summary if the visitor leaves the page mid-chat
+  // send the summary if the visitor leaves the page or switches away mid-chat
   useEffect(() => {
-    const onHide = () => flushLog(log.current, true)
-    window.addEventListener('pagehide', onHide)
-    return () => window.removeEventListener('pagehide', onHide)
+    const send = () => flushChat(log.current, chat.current, true)
+    const onVisibility = () => document.visibilityState === 'hidden' && send()
+    window.addEventListener('pagehide', send)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', send)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [])
 
   useEffect(() => {
@@ -93,15 +99,20 @@ export default function Chatbot() {
     if (el) el.scrollTop = el.scrollHeight
   }, [messages, typing])
 
-  const push = (who, body) => setMessages((m) => [...m, { id: nextId.current++, who, body }])
+  // a visitor line is plain text; an assistant line is blocks (see answers.js)
+  const say = (who, content) => {
+    const blocks = typeof content === 'string' ? null : content
+    chat.current.push({ who, text: blocks ? toText(blocks) : content })
+    setMessages((m) => [...m, { id: nextId.current++, who, blocks, text: blocks ? '' : content }])
+  }
 
   const toggle = (next) => {
-    if (!next) flushLog(log.current)
+    if (!next) flush()
     setOpen(next)
     setNudge(false)
     if (next && !started.current) {
       started.current = true
-      push('b', EMAIL_ASK)
+      say('b', emailAsk(Boolean(LEAD_ENDPOINT)))
     }
     if (next) later(() => inputRef.current?.focus(), 300)
   }
@@ -110,7 +121,7 @@ export default function Chatbot() {
     if (!open) return undefined
     const onKey = (e) => {
       if (e.key === 'Escape') {
-        flushLog(log.current)
+        flush()
         setOpen(false)
         fabRef.current?.focus()
       }
@@ -120,89 +131,71 @@ export default function Chatbot() {
   }, [open])
 
   const newChat = () => {
-    flushLog(log.current)
+    flush()
     log.current = { email: '', events: [], sent: 0 }
+    chat.current = []
     session.current += 1
     timers.current.forEach(clearTimeout)
     timers.current.length = 0
     mode.current = 'normal'
+    busy.current = false
     setTyping(false)
     setStage('email')
     setSuggest([])
     setError('')
     setDraft('')
-    setMessages([{ id: nextId.current++, who: 'b', body: EMAIL_ASK }])
+    setMessages([])
+    say('b', emailAsk(Boolean(LEAD_ENDPOINT)))
     later(() => inputRef.current?.focus(), 100)
   }
 
   const ask = (q) => {
     const text = q.trim()
-    if (typing || !text) return
-    push('u', text)
+    if (busy.current || !text) return
+    busy.current = true
+    say('u', text)
     setTyping(true)
-    let id
-    let data
-    const wasAgeStep = mode.current === 'age'
-    if (mode.current === 'age') {
-      const a = parseAge(text)
-      const other = findIntent(text)
-      if (a) {
-        mode.current = 'normal'
-        id = 'recommend'
-        data = { a, stages: recommend(a) }
-      } else if (other !== 'fallback' && other !== 'programme') {
-        mode.current = 'normal'
-        id = other
-      } else {
-        id = 'ageRetry'
-      }
-    } else {
-      id = findIntent(text)
-      const a = parseAge(text)
-      // "my baby is 4 years old": answer with the programme that fits, without asking again.
-      if (a && AGE_IN_TEXT.test(text) && ['start', 'programme', 'programmes', 'fallback'].includes(id)) {
-        id = 'recommend'
-        data = { a, stages: recommend(a) }
-      } else if (id === 'programme') mode.current = 'age'
-    }
-    log.current.events.push({ kind: 'q', text, topic: wasAgeStep && id === 'recommend' ? 'programme' : id })
-    if (data) {
-      log.current.events.push({
-        kind: 'rec',
-        age: text,
-        titles: data.stages.map((i) => future.stages[i].title),
-      })
+    const r = respond({ mode: mode.current }, text)
+    mode.current = r.mode
+    log.current.events.push({ kind: 'q', text, topic: r.topic })
+    if (r.data) {
+      log.current.events.push({ kind: 'rec', age: r.age || text, titles: r.data.stages.map((i) => future.stages[i].title) })
     }
     later(() => {
       setTyping(false)
-      push('b', <Answer id={id} data={data} />)
-      setSuggest(id === 'programme' || id === 'ageRetry' ? AGE_CHIPS : followUps(id))
+      say('b', getAnswer(r.id, r.data))
+      setSuggest(r.id === 'programme' || r.id === 'ageRetry' ? AGE_CHIPS : followUps(r.id, r.also))
+      busy.current = false
+      armIdle()
     }, 650)
   }
 
-  const goToChat = (note, lead = 'Lovely, thank you!') => {
+  // One message: what just happened with the email, then what the visitor can ask.
+  const goToChat = (note, lead = '') => {
+    busy.current = true
     setTyping(true)
     later(() => {
       setTyping(false)
-      push('b', note)
-      push('b', WELCOME(lead))
+      say('b', [...note, ...welcome(lead)])
       setStage('chat')
       setSuggest(CHIPS)
+      busy.current = false
       later(() => inputRef.current?.focus(), 100)
     }, 600)
   }
 
   const submitEmail = async () => {
     const v = draft.trim()
-    if (typing) return
+    if (busy.current) return
     if (!isValidEmail(v)) {
       setError('Please enter a valid email id, like name@example.com')
       return
     }
+    busy.current = true
     setError('')
     setDraft('')
-    push('u', v)
-    if (LEAD_ENDPOINT) push('b', 'Sending your email to Chaitali. This can take up to half a minute…')
+    say('u', v)
+    if (LEAD_ENDPOINT) say('b', [{ p: ['Sending your email to Chaitali. This can take up to half a minute…'] }])
     setTyping(true)
     const s = session.current
     const result = await sendLead(LEAD_ENDPOINT, {
@@ -212,33 +205,30 @@ export default function Chatbot() {
     })
     if (s !== session.current) return
     setTyping(false)
+    busy.current = false
     // A timeout means no answer in time, not that sending failed: the message is usually delivered anyway.
     if (result.ok || result.reason === 'timeout') log.current = { email: v, events: [], sent: 0 }
-    if (!LEAD_ENDPOINT) goToChat('Thanks!')
-    else if (result.ok) goToChat('Thank you, Chaitali will connect with you by email.')
+    if (!LEAD_ENDPOINT) goToChat([{ p: ['Thanks!'] }])
+    else if (result.ok) goToChat([{ p: ['Thank you, Chaitali will connect with you by email.'] }])
     else if (result.reason === 'timeout') {
       goToChat(
-        <>
-          I’ve sent your email to Chaitali, but the confirmation is taking longer than usual. If you don’t hear back, you can <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call with her</a> anytime.
-        </>,
+        [{ p: ['I’ve sent your email to Chaitali, but the confirmation is taking longer than usual. If you don’t hear back, you can ', bookLink('book a call with her'), ' anytime.'] }],
         'In the meantime,',
       )
     } else {
       goToChat(
-        <>
-          I couldn’t pass your email to Chaitali just now. You can still <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call with her</a> anytime.
-        </>,
+        [{ p: ['I couldn’t pass your email to Chaitali just now. You can still ', bookLink('book a call with her'), ' anytime.'] }],
         'In the meantime,',
       )
     }
   }
 
   const skipEmail = () => {
-    if (typing) return
+    if (busy.current) return
     setError('')
     setDraft('')
-    push('u', 'Skip for now')
-    goToChat(LEAD_ENDPOINT ? 'No problem, nothing is shared.' : 'No problem.', 'Happy to help!')
+    say('u', 'Skip for now')
+    goToChat([{ p: [LEAD_ENDPOINT ? 'No problem, nothing is shared.' : 'No problem.'] }], 'Happy to help!')
   }
 
   const submit = (e) => {
@@ -299,7 +289,7 @@ export default function Chatbot() {
         <div className="cb-body" ref={bodyRef} aria-live="polite">
           {messages.map((m) => (
             <div key={m.id} className={`cb-m ${m.who}`}>
-              {m.body}
+              {m.blocks ? <Blocks blocks={m.blocks} /> : m.text}
             </div>
           ))}
           {typing && (
