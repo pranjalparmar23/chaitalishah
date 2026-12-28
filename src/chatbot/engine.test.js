@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { respond } from './engine.js'
-import { getAnswer, toText } from './answers.js'
+import { getAnswer, toText, welcome } from './answers.js'
 import { AGE_CHIPS } from './programmes.js'
 
 // Plays a whole chat: each line is typed in turn, and the topic of each answer is returned.
@@ -107,6 +107,14 @@ describe('conversations over several messages', () => {
     expect(r.id).toBe('pricing')
     expect(text(r)).not.toMatch(/[₹$]|\brs\.?\s?\d|\d+\s?(rupees|inr)/i)
     expect(text(r)).toMatch(/free 30-minute call/)
+  })
+})
+
+describe('the line after the email step', () => {
+  it('reads as proper sentences', () => {
+    expect(toText(welcome())).toMatch(/^Ask me about the 15-minute daily ritual/)
+    expect(toText(welcome('Happy to help!'))).toMatch(/^Happy to help! Ask me about/)
+    expect(toText(welcome('In the meantime,'))).toMatch(/^In the meantime, ask me about/)
   })
 })
 
