@@ -82,9 +82,7 @@ export const values=[
  {i:'heart',t:'Giving back',d:'I grew up in Nagher Samaj. The Brain Carnival is my small way of returning the love and values I received.'}];
 export const achievementGroups=[
  {g:'On the world stage',items:[
-  {i:'trophy',t:'Official Arbiter, National Memory Championship (2024–2026)',d:'Served as an official arbiter at the national championship.',y:'2024–26'}]},
- {g:'Education',items:[
-  {i:'book',t:'MBA in Human Resources',d:'Chose passion over a conventional corporate career to nurture the next generation.',y:'MBA'}]}];
+  {i:'trophy',t:'Official Arbiter, National Memory Championship (2024–2026)',d:'Served as an official arbiter at the national championship.',y:'2024–26'}]}];
 // Achievements with photos (src/assets/achievements), in the order she asked for. `wide` makes a full-width feature.
 export const achievementFeatures=[
  {id:'wmc',img:wmcImg,ratio:'3 / 4',kick:'On the world stage',t:'Official Arbiter, World Memory Championship (2023–2025)',d:'Served as an official arbiter at the world-level championship. Pictured on stage at the 2025 edition, 7 to 9 November 2025.',y:'2023–25',cap:'World Memory Championship 2025'},
@@ -93,7 +91,8 @@ export const achievementFeatures=[
  {id:'phonics',img:phonicsImg,ratio:'860 / 613',kick:'Certified',t:'Phonics Training Program, ClassMonitor',d:'Successfully completed ClassMonitor’s Phonics Training Program, a Certificate of Completion awarded in February 2024.',y:'Feb 2024',cap:'Certificate of Completion'},
  {id:'carnival',img:carnivalImg,ratio:'3 / 2',wide:true,kick:'My biggest offline event',t:'Brain Carnival',d:'A community event for Nagher Samaj, presented by Team Nagher with Right Brainy Tots, where children learn by playing and experimenting.',y:'Community',cap:'Brain Carnival · Nagher Utsav'},
  {id:'rbt-off',img:rbtOffImg,ratio:'5 / 4',kick:'Right Brainy Tots®',t:'Offline classes',d:'Hands-on brain development classes held in person. Between 350 and 400 children have been trained offline.',y:'350–400',cap:'Right Brainy Tots®, offline'},
- {id:'rbt-on',img:rbtOnImg,ratio:'905 / 425',kick:'Right Brainy Tots®',t:'Online classes',d:'Live online sessions that reach families wherever they are. More than 1,000 children have been trained online.',y:'1,000+',cap:'Right Brainy Tots®, online'}];
+ {id:'rbt-on',img:rbtOnImg,ratio:'905 / 425',kick:'Right Brainy Tots®',t:'Online classes',d:'Live online sessions that reach families wherever they are. More than 1,000 children have been trained online.',y:'1,000+',cap:'Right Brainy Tots®, online'},
+ {id:'mba',art:'mba',ratio:'4 / 3',kick:'Education',t:'MBA in Human Resources',d:'Chose passion over a conventional corporate career to nurture the next generation.',y:'MBA',cap:'MBA in Human Resources'}];
 export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478'],['email','Email','mailto:'+CONTACT_EMAIL]];
 export const associations=[
  {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org
