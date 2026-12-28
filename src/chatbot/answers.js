@@ -170,7 +170,7 @@ export const ANSWERS = {
     },
   ],
   programmes: () => [
-    { p: ['Chaitali’s roadmap runs from pregnancy to 9 years and beyond:'] },
+    { p: ['Chaitali’s roadmap runs from pregnancy to 9 years:'] },
     { ul: future.stages.map((s) => [b(s.title), ` (${s.age})`, s.status === 'building' ? ', in development' : '']) },
     { p: ['Say “find the right programme” and I’ll match one to your child’s age. See it all on the ', page('About page', '/about'), '.'] },
   ],
@@ -180,7 +180,7 @@ export const ANSWERS = {
       return [
         {
           p: [
-            'That’s outside the ages I know about (pregnancy to 12 years). A free 30-minute call is the best way to talk it through with Chaitali. ',
+            'That’s outside the ages I know about (pregnancy to 9 years). A free 30-minute call is the best way to talk it through with Chaitali. ',
             book('Book it here →'),
           ],
         },

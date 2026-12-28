@@ -2,9 +2,9 @@
 // Ranges mirror the roadmap on the About page (src/data/about.js, future.stages).
 
 // index into future.stages -> [from, to] in years
-const RANGES = { 2: [0, 3], 3: [2, 7], 4: [6, 12] }
+const RANGES = { 2: [0, 3], 3: [2, 7], 4: [6, 9] }
 
-export const AGE_CHIPS = ['Expecting a baby', 'Under 2 years', '2 to 3 years', '4 to 5 years', '6 to 7 years', '8 to 12 years']
+export const AGE_CHIPS = ['Expecting a baby', 'Under 2 years', '2 to 3 years', '4 to 5 years', '6 to 7 years', '8 to 9 years']
 
 // Turns what a parent typed into { kind: 'expecting' } or { kind: 'age', lo, hi } (years), or null.
 export function parseAge(text) {
