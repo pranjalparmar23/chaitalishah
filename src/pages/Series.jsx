@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
+import Icon from '../components/Icon.jsx'
 import VideoCard from '../components/VideoCard.jsx'
 import { seriesList, findSeries } from '../data/series.js'
 import { INSTAGRAM_REELS_URL } from '../data/content.js'
@@ -9,6 +10,7 @@ import { INSTAGRAM_REELS_URL } from '../data/content.js'
 export default function Series() {
   const { sid } = useParams()
   const series = findSeries(sid)
+  const [first, ...rest] = series.videos
 
   return (
     <>
@@ -39,8 +41,32 @@ export default function Series() {
           </nav>
           <p className="t-lg muted ser-blurb">{series.blurb}</p>
 
+          <Link className="feat vfeat" to={`/series/${series.id}/${first.n}`} style={{ '--ar': series.ratio }}>
+            <div className="pcover">
+              <img src={first.img} alt={`Video cover: ${first.cover}`} width="540" height={series.ratio.endsWith('960') ? 960 : 710} />
+              <span className="pplay">
+                <Icon name="play" />
+              </span>
+            </div>
+            <div className="fb">
+              <span className="count">
+                {series.name} · Video {first.n} of {series.videos.length}
+              </span>
+              <h2 className="t-display">{first.t}</h2>
+              <p className="t-lg muted">{first.summary}</p>
+              <div className="meta">
+                {first.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+              <span className="btn btn-p">
+                Summary &amp; details<span className="arr">→</span>
+              </span>
+            </div>
+          </Link>
+
           <div className="sgrid">
-            {series.videos.map((v) => (
+            {rest.map((v) => (
               <VideoCard key={v.n} series={series} video={v} />
             ))}
           </div>
