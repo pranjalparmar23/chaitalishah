@@ -564,7 +564,26 @@ button{font:inherit;color:inherit}
 /* Reviews */
 .rcard .rt{white-space:pre-line}
 .rq{font:700 3.2rem/0.6 var(--fd);color:var(--s400);height:26px}
-.rhome{column-count:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.rhome .rcard{margin-bottom:0}
-@media (max-width:980px){.rhome{grid-template-columns:repeat(2,minmax(0,1fr))}.rhome .rcard:first-child{grid-column:1 / -1}}
-@media (max-width:620px){.rhome{grid-template-columns:1fr}}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rgrid .rcard{margin-bottom:0;height:100%}
+.rcard{gap:10px}
+.rcard .rt-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;white-space:normal;font-size:1.02rem;line-height:1.6}
+.rcard footer{margin-top:auto;padding-top:8px}
+.rmore-btn{align-self:flex-start;background:none;border:0;padding:0 0 2px;font:800 .9rem var(--fb);color:var(--o700);border-bottom:2px solid var(--s400);cursor:pointer;display:inline-flex;gap:6px}
+.rmore-btn:hover .arr{transform:translateX(4px)}
+.rmore-btn .arr{transition:transform .25s}
+.rmodal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(36,42,31,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.rmodal-box{position:relative;width:min(640px,100%);max-height:min(86vh,760px);overflow:auto;padding:34px clamp(22px,4vw,40px) 30px;border-radius:24px;background:var(--paper);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px}
+.rmodal-box .rt-full{white-space:pre-line;font:400 1.1rem/1.7 var(--fd);color:var(--ink)}
+.rmodal-box footer{display:flex;flex-direction:column;font-size:.9rem}
+.rmodal-x{position:absolute;right:14px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--s100);color:var(--o800);font-size:1.5rem;line-height:1;cursor:pointer}
+.rmodal-x:hover{background:var(--s200)}
+@media (max-width:980px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.rgrid{grid-template-columns:1fr}}
+/* Series: every card the same size */
+.sgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.pcard .pcover{aspect-ratio:4/5}
+.pcard .pcover img{object-position:center 28%}
+.pcard .sbody h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:2.5em}
+.pcard .sbody p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.pcard .pwatch{font-size:.9rem;color:var(--o700)}

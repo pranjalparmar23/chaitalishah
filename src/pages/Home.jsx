@@ -127,7 +127,7 @@ export default function Home() {
       <section className="sec" style={{ background: 'var(--s100)' }}>
         <div className="wrap">
           <SectionHead badge="Loved by Parents" icon="star" title="What parents say" />
-          <div className="rwrap rhome">
+          <div className="rgrid">
             {parentReviews.map((r) => (
               <ReviewCard key={r.t} review={r} />
             ))}

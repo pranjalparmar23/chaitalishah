@@ -17,7 +17,7 @@ export default function Reviews() {
       </section>
       <section className="sec" style={{ paddingTop: 38 }}>
         <div className="wrap">
-          <div className="rwrap">
+          <div className="rgrid">
             {moreReviews.map((r) => (
               <ReviewCard key={r.t + r.w + r.n} review={r} />
             ))}

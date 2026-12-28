@@ -18,7 +18,7 @@ export default function VideoCard({ series, video }) {
         <h3>{video.t}</h3>
         <p>{video.d}</p>
         <span className="pwatch">
-          Summary &amp; details <span className="arr">→</span>
+          View video <span className="arr">→</span>
         </span>
       </div>
     </Link>
