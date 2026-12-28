@@ -74,8 +74,8 @@ const ANSWERS = {
   ),
   reviews: () => (
     <>
-      Parents mention sharper memory, more imagination and more confidence in their children. Read their words on
-      the <Link to="/reviews">Reviews page</Link>.
+      Parents share their experience of Right Brainy Tots in short video reviews. Watch them on the{' '}
+      <Link to="/reviews">Reviews page</Link>.
     </>
   ),
   pricing: () => (

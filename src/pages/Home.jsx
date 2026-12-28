@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
@@ -9,7 +10,7 @@ import FeaturedIn from '../components/FeaturedIn.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import ViewAll from '../components/ViewAll.jsx'
 import heroImg from '../assets/hero.jpg'
-import { site, pregnancySeries, reviews, nodeColors, INSTAGRAM_REELS_URL } from '../data/content.js'
+import { site, pregnancySeries, parentReviews, reviewReels, nodeColors, INSTAGRAM_REELS_URL } from '../data/content.js'
 
 const angle = (i) => ((-90 + (i * 360) / 7) * Math.PI) / 180
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
@@ -127,12 +128,21 @@ export default function Home() {
       <section className="sec" style={{ background: 'var(--s100)' }}>
         <div className="wrap">
           <SectionHead badge="Loved by Parents" icon="star" title="What parents say" />
-          <div className="rwrap">
-            {reviews.slice(0, 3).map((r) => (
-              <ReviewCard key={r.n} review={r} />
+          <div className="rwrap rhome">
+            {parentReviews.map((r) => (
+              <ReviewCard key={r.t} review={r} />
             ))}
+            <article className="rcard rmore">
+              <span className="rplay" aria-hidden="true">
+                ▶
+              </span>
+              <p className="rt">Hear parents in their own words</p>
+              <p className="rsub">{reviewReels.length} video reviews from Right Brainy Tots parents.</p>
+              <Link className="more" to="/reviews">
+                Watch the video reviews <span className="arr">→</span>
+              </Link>
+            </article>
           </div>
-          <ViewAll to="/reviews">Read all reviews</ViewAll>
         </div>
       </section>
 

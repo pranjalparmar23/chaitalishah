@@ -61,11 +61,22 @@ export const site={
   {i:'users',k:'Who I help',l:'Purpose',t:'Parents ready to start, at any age',d:'New moms, expecting parents, educators, experts and coaches who are ready to help a child grow with holistic brain development.'},
   {i:'spark',k:'How I do it',l:'Method',t:'7 pillars. 15 minutes. Every day.',d:'A 7-day plan that covers every pillar and resets every 7 days, so nothing gets missed and home never turns into a classroom.'}],
  pillars:['Sensory Stimulation','Memory & Thinking','Language','Movement','Feelings & Social','Creative','Math']};
-export const reviews=[
- {n:'Mom of a Level 7 student',w:'Joined at age 3, in 2023',t:'Sharper memory, more imagination and more confidence in expressing his thoughts. He loved the memory games, storytelling and the lava game.'},
- {n:'Mom, with Chaitali for 1.5 years',w:'Parent of a young learner',t:'Learning was unstructured and activities felt like a big task. Now we have a proper routine, he loves the activities and wants to discover new things.'},
- {n:'Level 1 mom',w:'Royal School group',t:'My child’s confidence and learning habits improved. I enjoyed the sessions and learned new concepts and tricks myself. Thank you to all the mentors.'},
- {n:'A student from Bonus Batch 1',w:'Shy speaker, now confident',t:'I was very shy to speak in class, even when I was prepared. I tried it here and improved myself.'}];
+// Written reviews (text only) shown on the Home page. Only words that Chaitali supplied or that are quoted in her own posts.
+export const parentReviews=[
+ {n:'A Right Brainy Tots parent',w:'Written review',t:'Our experience with Right Brainy Tots has been truly wonderful. It has been lovely to see Bhrisha enjoy her classes and learn through fun and engaging activities. The teaching approach is creative, interactive and thoughtfully designed to make learning enjoyable for children.\n\nA special thanks to Chaitali Shah for her patience, dedication and wonderful way of teaching. We truly appreciate the effort she puts into every session.\n\nWe would definitely recommend Right Brainy Tots to other parents because it provides children with a fun and meaningful learning experience. Wishing Chaitali ma\u2019am and the entire team continued success! \u2764'},
+ {n:'A Right Brainy Tots parent',w:'Beginner Level · from a video review',t:'We are delighted to enroll our child in your sessions! We look forward to Chapter 2 of Beginner Level.'}];
+
+// Video reviews on the Reviews page. Parents speak in the reels themselves, so each card only says what the post's own
+// caption says and opens the reel on Instagram (@rightbrainytots).
+export const reviewReels=[
+ {n:1,t:'Hear from parents, see the possibilities',d:'Parents share their experiences and the results they have seen from the Right Brain Classes: creativity, focus and confidence.',url:'https://www.instagram.com/reels/C-QDSfZy-_J/'},
+ {n:2,t:'Feedback from our supportive parents',d:'Parents give their feedback on the classes, in a community where learning is fun and engaging.',url:'https://www.instagram.com/reels/C6lsHhiJBW7/'},
+ {n:3,t:'A parent shares their experience',d:'A parent tells us about their experience with the Right Brainy Tots classes.',url:'https://www.instagram.com/reels/C1oORnmJHg-/'},
+ {n:4,t:'A parent review',d:'A review straight from a Right Brainy Tots parent.',url:'https://www.instagram.com/reels/C3ARPTxpGBU/'},
+ {n:5,t:'After one year of Right Brainy Tots',d:'Parents who have completed one year of the programme talk about the changes they see in their little ones.',url:'https://www.instagram.com/reels/DEUQnspSHAP/'},
+ {n:6,t:'What parents say about Right Brainy Tots',d:'Confidence, focus and curiosity: parents describe better attention spans and happier learning moments.',url:'https://www.instagram.com/reels/DTZsZe9gmn7/'},
+ {n:7,t:'From doubt to complete trust',d:'The journey of parents who saw the change in their child’s confidence, focus and learning for themselves.',url:'https://www.instagram.com/reels/DXY7K3GCFsN/'},
+ {n:8,t:'Memory, focus, confidence and a love for learning',d:'Parents share the changes they have noticed in their child’s memory, focus, confidence and love for learning.',url:'https://www.instagram.com/reels/Dbpma9Pifnl/'}];
 export const values=[
  {i:'repeat',t:'Consistency over intensity',d:'Small daily habits, like one set of flashcards and one new activity, beat big occasional efforts.'},
  {i:'leaf',t:'Structure without pressure',d:'A clear plan for parents, never a classroom at home and never a pile of facts for a child.'},
