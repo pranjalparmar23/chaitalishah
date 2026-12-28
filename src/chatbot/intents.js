@@ -12,7 +12,7 @@ export const INTENTS = [
   { id: 'about', test: /(who|chaitali|founder|about|story|mom|background|mba)/ },
   { id: 'achievements', test: /(achiev|award|arbiter|federation|memory|champion|certif|trainer)/ },
   { id: 'series', test: /(series|reel|video|watch|instagram|youtube|follow)/ },
-  { id: 'reviews', test: /(review|testimonial|parent say|feedback|result)/ },
+  { id: 'reviews', test: /(review|testimonial|parents? (say|said|think|feel)|what do parents|feedback|result)/ },
   { id: 'carnival', test: /(carnival|nagher|samaj)/ },
   { id: 'thanks', test: /(thank|thanks|great|nice|awesome)/ },
 ]
