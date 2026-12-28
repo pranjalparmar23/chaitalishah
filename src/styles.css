@@ -591,3 +591,9 @@ button{font:inherit;color:inherit}
 .mba-art{display:block;width:100%;height:100%}
 .achf:hover .mba-art{transform:scale(1.02)}
 .mba-art{transition:transform .8s}
+
+/* chat messages are made of paragraphs and lists */
+.cb-m p{margin:0}
+.cb-m p+p,.cb-m p+ul,.cb-m p+ol,.cb-m ul+p,.cb-m ol+p{margin-top:8px}
+.cb-m ol{margin:6px 0 0;padding-left:22px}
+.cb-m li+li{margin-top:2px}

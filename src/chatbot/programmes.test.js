@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AGE_CHIPS, parseAge, recommend } from './programmes.js'
+import { AGE_CHIPS, detectAge, parseAge, recommend } from './programmes.js'
 
 const pick = (text) => recommend(parseAge(text))
 
@@ -25,5 +25,15 @@ describe('programme finder', () => {
 
   it('understands every age chip', () => {
     AGE_CHIPS.forEach((c) => expect(parseAge(c), c).not.toBeNull())
+  })
+
+  it('reads an age only when the message is plainly about a child', () => {
+    expect(detectAge('my son is 5')).toEqual({ kind: 'age', lo: 5, hi: 5 })
+    expect(detectAge('a 3 year old')).toEqual({ kind: 'age', lo: 3, hi: 3 })
+    expect(detectAge('18 months')).toEqual({ kind: 'age', lo: 1.5, hi: 1.5 })
+    expect(detectAge('I am pregnant')).toEqual({ kind: 'expecting' })
+    for (const other of ['15 minute ritual', 'the 7 pillars', 'I have 2 kids', 'what is the price', 'hello', '0-9 months series']) {
+      expect(detectAge(other), other).toBeNull()
+    }
   })
 })
