@@ -74,8 +74,8 @@ const ANSWERS = {
   ),
   reviews: () => (
     <>
-      Parents mention sharper memory, more imagination and more confidence in their children. Read their words on
-      the <Link to="/reviews">Reviews page</Link>.
+      Parents talk about more curiosity, better concentration and children who look forward to their classes. Read
+      their words on the <Link to="/reviews">Reviews page</Link>.
     </>
   ),
   pricing: () => (

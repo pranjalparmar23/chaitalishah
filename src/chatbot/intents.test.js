@@ -18,6 +18,11 @@ describe('chatbot intents', () => {
     expect(findIntent('How much does it cost?')).toBe('pricing')
   })
 
+  it('answers "what do parents say" with the reviews', () => {
+    expect(findIntent('what do parents say?')).toBe('reviews')
+    expect(findIntent('What did other parents think')).toBe('reviews')
+  })
+
   it('falls back politely on unknown questions', () => {
     expect(findIntent('zzz qqq')).toBe('fallback')
     expect(findIntent('')).toBe('fallback')
