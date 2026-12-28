@@ -238,7 +238,7 @@ export const future = {
       age: 'First 1,000 days',
       title: 'The first 1,000 days begin',
       d: 'Simple, gentle brain-building moments for the very first months, with both parents involved.',
-      status: 'building',
+      status: 'live',
     },
     {
       art: 'toddler',
