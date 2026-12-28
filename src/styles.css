@@ -530,3 +530,33 @@ button{font:inherit;color:inherit}
   .vfeat .pcover{aspect-ratio:4/5;height:auto}
   .vplayer{max-width:300px}
 }
+
+/* Achievements: photo features */
+.achf-list{display:grid;gap:clamp(30px,5vw,64px);margin:clamp(20px,4vw,44px) 0 0}
+.achf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.achf.flip .achf-photo{order:2}
+.achf-photo{position:relative;margin:0;border-radius:26px;overflow:hidden;background:var(--s100);box-shadow:0 40px 70px -42px rgba(50,58,43,.8);aspect-ratio:var(--ar,4/3);max-height:620px;justify-self:center;width:100%}
+.achf-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.achf:hover .achf-photo img{transform:scale(1.035)}
+.achf-photo::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.5);border-radius:18px;pointer-events:none}
+.achf-photo figcaption{position:absolute;left:18px;bottom:18px;z-index:1;padding:7px 14px;border-radius:999px;background:rgba(50,58,43,.78);color:#fff;font:700 .78rem var(--fb);letter-spacing:.04em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.achf-body .kick{font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--o600)}
+.achf-body h2{font:600 clamp(1.5rem,3vw,2.3rem)/1.15 var(--fd);margin:8px 0 12px;color:var(--o900)}
+.achf-body p{color:var(--ink-2);max-width:520px}
+.achf-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:18px}
+.achf-y{display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,var(--o600),var(--o800));color:#fff;font:600 1.1rem var(--fd);letter-spacing:-.01em}
+.achf-body a.lnk{display:inline-flex;gap:6px;font-weight:800;color:var(--o700);border-bottom:2px solid var(--s400);padding-bottom:2px}
+.achf.wide{grid-template-columns:1fr;gap:26px}
+.achf.wide .achf-photo{order:0}
+.achf.wide .achf-photo{max-height:none;aspect-ratio:3/2;max-height:640px}
+.achf.wide .achf-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px clamp(22px,4vw,56px);align-items:end}
+.achf.wide .achf-body .kick,.achf.wide .achf-body h2{grid-column:1}
+.achf.wide .achf-body p{grid-column:2;grid-row:1 / span 2;max-width:none;align-self:center}
+.achf.wide .achf-foot{grid-column:1}
+@media (max-width:860px){
+  .achf,.achf.flip{grid-template-columns:1fr}
+  .achf.flip .achf-photo{order:0}
+  .achf-photo{max-height:520px}
+  .achf.wide .achf-body{grid-template-columns:1fr}
+  .achf.wide .achf-body .kick,.achf.wide .achf-body h2,.achf.wide .achf-body p,.achf.wide .achf-foot{grid-column:1;grid-row:auto}
+}
