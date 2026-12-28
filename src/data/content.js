@@ -83,13 +83,8 @@ export const values=[
 export const achievementGroups=[
  {g:'On the world stage',items:[
   {i:'trophy',t:'Official Arbiter, National Memory Championship (2024–2026)',d:'Served as an official arbiter at the national championship.',y:'2024–26'}]},
- {g:'What I have built',items:[
-  {i:'sprout',t:'Founder, Right Brainy Tots®',d:'Started four years ago as a brand for holistic brain development: Pathway to Holistic Brain Development.',y:'4 yrs'},
-  {i:'users',t:'1,000+ children trained',d:'Through offline and online learning, in a structured and playful way.',y:'1,000+'},
-  {i:'clock',t:'6+ years in brain development',d:'A long road from a confused new mom to a confident brain coach.',y:'6+ yrs'}]},
- {g:'Training and giving back',items:[
-  {i:'book',t:'MBA in Human Resources',d:'Chose passion over a conventional corporate career to nurture the next generation.',y:'MBA'},
-  {i:'spark',t:'Certified Phonics Trainer and Memory Trainer',d:'Memory, phonics and early learning, taught with a structured system.',y:'Certified'}]}];
+ {g:'Education',items:[
+  {i:'book',t:'MBA in Human Resources',d:'Chose passion over a conventional corporate career to nurture the next generation.',y:'MBA'}]}];
 // Achievements with photos (src/assets/achievements), in the order she asked for. `wide` makes a full-width feature.
 export const achievementFeatures=[
  {id:'wmc',img:wmcImg,ratio:'3 / 4',kick:'On the world stage',t:'Official Arbiter, World Memory Championship (2023–2025)',d:'Served as an official arbiter at the world-level championship. Pictured on stage at the 2025 edition, 7 to 9 November 2025.',y:'2023–25',cap:'World Memory Championship 2025'},
