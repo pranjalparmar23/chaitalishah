@@ -7,7 +7,7 @@
 //   { ol: [[...], ...] } a numbered list      { small: [...] }  a small print line
 // and every [...] is a list of parts: a string, { b: 'bold' }, { label, to: '/path' } (page on this site)
 // or { label, href: 'https://…' } (outside link).
-import { BOOK_URL, CONTACT_EMAIL, HUB_PRICE, HUB_URL, WHATSAPP_NUMBER, WHATSAPP_URL, site, socials } from '../data/content.js'
+import { BOOK_URL, CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL, site, socials } from '../data/content.js'
 import { future } from '../data/about.js'
 
 const b = (text) => ({ b: text })
@@ -20,7 +20,6 @@ const stageLine = (s) => [
   b(s.title),
   ` (${s.age}): ${s.d}`,
   s.status === 'building' ? ' This one is still in development.' : '',
-  ...(s.link ? [` ${s.terms}. `, out(`Join ${s.linkLabel} for ${s.price} →`, s.link)] : []),
 ]
 
 export const ANSWERS = {
@@ -121,15 +120,7 @@ export const ANSWERS = {
   pricing: () => [
     {
       p: [
-        'The clarity call with Chaittali is free (30 minutes). For expecting parents, Conscious Creation Hub is ',
-        b(HUB_PRICE),
-        `, a one-time payment that gives 9 months of access from the date of payment. `,
-        out('Join here →', HUB_URL),
-      ],
-    },
-    {
-      p: [
-        'I don’t have fees, batch dates or sign-up details for her other programmes here, and I don’t want to guess. The best way is a free 30-minute call where Chaittali can suggest what fits your child. ',
+        'The clarity call with Chaittali is free (30 minutes). I don’t have fees, batch dates or sign-up details for her other programmes here, and I don’t want to guess. The best way is a free 30-minute call where Chaittali can suggest what fits your child. ',
         book('Book it here →'),
       ],
     },
@@ -186,7 +177,7 @@ export const ANSWERS = {
   ],
   programmes: () => [
     { p: ['Chaittali’s roadmap runs from pregnancy to 9 years:'] },
-    { ul: future.stages.map((s) => [b(s.title), ` (${s.age})`, s.status === 'building' ? ', in development' : '', s.price ? `, ${s.price} one-time` : '']) },
+    { ul: future.stages.map((s) => [b(s.title), ` (${s.age})`, s.status === 'building' ? ', in development' : '']) },
     { p: ['Say “find the right programme” and I’ll match one to your child’s age. See it all on the ', page('About page', '/about'), '.'] },
   ],
   recommend: ({ data }) => {

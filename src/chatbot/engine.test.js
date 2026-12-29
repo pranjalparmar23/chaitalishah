@@ -104,22 +104,21 @@ describe('conversations over several messages', () => {
     ])
   })
 
-  it('the fees answer only quotes the one price she gave (Conscious Creation Hub)', () => {
+  it('the fees answer quotes no price and points to the free call', () => {
     const r = chat(['how much is the course'])[0]
     expect(r.id).toBe('pricing')
     const t = text(r)
-    expect(t).toMatch(/Conscious Creation Hub is ₹999/)
-    expect(t).toMatch(/one-time payment that gives 9 months of access from the date of payment/)
-    expect(t.replace(/₹999/g, '')).not.toMatch(/[₹$]|\brs\.?\s?\d|\d+\s?(rupees|inr)/i)
+    expect(t).not.toMatch(/[₹$]|\brs\.?\s?\d|\d+\s?(rupees|inr)/i)
     expect(t).toMatch(/free 30-minute call/)
   })
 
-  it('a pregnant visitor, or someone asking about the hub, is pointed to it with the price', () => {
-    for (const q of ['I am pregnant', 'what is conscious creation hub', 'tell me about tagmango']) {
+  it('a pregnant visitor is told the pregnancy programme is in development, with no price or checkout link', () => {
+    for (const q of ['I am pregnant', 'what is conscious creation hub']) {
       const r = chat([q])[0]
       expect(['recommend', 'pregnancy']).toContain(r.id)
-      expect(text(r)).toMatch(/₹999/)
-      expect(text(r)).toMatch(/9 months of access/i)
+      const t = text(r)
+      expect(t).toMatch(/in development/i)
+      expect(t).not.toMatch(/₹|tagmango|9 months of access/i)
     }
   })
 
