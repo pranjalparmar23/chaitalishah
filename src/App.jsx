@@ -9,8 +9,7 @@ import Series from './pages/Series.jsx'
 import Video from './pages/Video.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Reviews from './pages/Reviews.jsx'
-
-const PAGE_TITLE = 'Chaittali Shahh - Baby Brain Coach'
+import { applyMeta, metaForPath } from './lib/meta.js'
 
 function sectionOf(pathname) {
   const seg = pathname.split('/')[1] || 'home'
@@ -24,7 +23,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = PAGE_TITLE
+    applyMeta(metaForPath(pathname))
   }, [pathname])
 
   return (
