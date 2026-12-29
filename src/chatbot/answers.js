@@ -7,7 +7,7 @@
 //   { ol: [[...], ...] } a numbered list      { small: [...] }  a small print line
 // and every [...] is a list of parts: a string, { b: 'bold' }, { label, to: '/path' } (page on this site)
 // or { label, href: 'https://…' } (outside link).
-import { BOOK_URL, CONTACT_EMAIL, HUB_PRICE, HUB_URL, site, socials } from '../data/content.js'
+import { BOOK_URL, CONTACT_EMAIL, HUB_PRICE, HUB_URL, WHATSAPP_NUMBER, WHATSAPP_URL, site, socials } from '../data/content.js'
 import { future } from '../data/about.js'
 
 const b = (text) => ({ b: text })
@@ -140,6 +140,8 @@ export const ANSWERS = {
         'You can email Chaittali at ',
         out(CONTACT_EMAIL, `mailto:${CONTACT_EMAIL}`),
         ', message her on ',
+        out(`WhatsApp (${WHATSAPP_NUMBER})`, WHATSAPP_URL),
+        ' or ',
         out('Instagram', INSTAGRAM),
         ', or ',
         book('book a free 30-minute call'),
@@ -210,6 +212,9 @@ export const ANSWERS = {
       p: [
         'I’m not sure about that one. For anything personal to your child, a free 30-minute call with Chaittali is the best way. ',
         book('Book it here →'),
+        ' You can also message her on ',
+        out('WhatsApp', WHATSAPP_URL),
+        '.',
       ],
     },
     { p: ['Or try one of the topics below.'] },

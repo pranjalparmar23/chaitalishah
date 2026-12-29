@@ -48,6 +48,8 @@ export const HUB_TERMS='One-time payment, 9 months of access from the date of pa
 // CONTACT_EMAIL a confirmation link. Can be overridden at build time with VITE_LEAD_ENDPOINT.
 // Empty = nothing is sent or stored anywhere; the chatbot then asks without promising a follow-up.
 export const CONTACT_EMAIL='chaitalikothari200@gmail.com'
+export const WHATSAPP_URL='https://wa.me/917977943995'
+export const WHATSAPP_NUMBER='+91 79779 43995'
 export const LEAD_ENDPOINT=import.meta.env.VITE_LEAD_ENDPOINT||`https://formsubmit.co/ajax/${CONTACT_EMAIL}`
 export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 30-min call" button points here
 export const site={
@@ -98,7 +100,7 @@ export const achievementFeatures=[
  {id:'rbt-off',img:rbtOffImg,ratio:'5 / 4',kick:'Right Brainy Tots®',t:'Offline classes',d:'Hands-on brain development classes held in person. Between 350 and 400 children have been trained offline.',y:'350–400',cap:'Right Brainy Tots®, offline'},
  {id:'rbt-on',img:rbtOnImg,ratio:'905 / 425',kick:'Right Brainy Tots®',t:'Online classes',d:'Live online sessions that reach families wherever they are. More than 1,000 children have been trained online.',y:'1,000+',cap:'Right Brainy Tots®, online'},
  {id:'mba',art:'mba',ratio:'4 / 3',kick:'Education',t:'MBA in Human Resources',d:'Completed in 2015. Chose passion over a conventional corporate career to nurture the next generation.',y:'2015',cap:'MBA in Human Resources'}];
-export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478'],['email','Email','mailto:'+CONTACT_EMAIL]];
+export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478'],['whatsapp','WhatsApp',WHATSAPP_URL],['email','Email','mailto:'+CONTACT_EMAIL]];
 export const associations=[
  {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org
  {name:'World Memory Championship',logo:'worldMemory',big:true},

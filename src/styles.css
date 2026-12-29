@@ -301,6 +301,11 @@ button{font:inherit;color:inherit}
 /* ---------- CHATBOT ---------- */
 .cb-fab{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:70;width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;color:#fff;background:radial-gradient(circle at 30% 25%,var(--s500),var(--o800));box-shadow:0 18px 34px -10px rgba(50,58,43,.85),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 4px rgba(246,247,242,.9);display:grid;place-items:center;transition:transform .25s}
 .cb-fab:hover{transform:scale(1.08)}
+.wa-fab{position:fixed;left:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:70;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#25d366;box-shadow:0 14px 28px -10px rgba(20,90,50,.7),0 0 0 4px rgba(246,247,242,.9);transition:transform .25s}
+.wa-fab:hover{transform:scale(1.08)}
+.foot .fb2{padding-bottom:72px}
+.wa-fab svg{width:28px;height:28px}
+.ctaband .cta-note a.wa-link{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .cb-fab svg{width:28px;height:28px;transition:.3s}
 .cb-fab::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--s400);animation:ping 2.8s ease-out infinite;pointer-events:none}
 .cb-fab.open::before{display:none}
