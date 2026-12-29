@@ -123,6 +123,14 @@ describe('conversations over several messages', () => {
     }
   })
 
+  it('contact and fallback answers offer her WhatsApp number', () => {
+    for (const q of ['what is her phone number', 'asdfgh qwerty']) {
+      const t = text(chat([q])[0])
+      expect(t).toMatch(/WhatsApp/)
+    }
+    expect(text(chat(['how can I contact her'])[0])).toMatch(/\+91 79779 43995/)
+  })
+
   it('knows her by the new spelling as well as the old one', () => {
     for (const q of ['who is chaittali shahh', 'who is chaitali shah', 'tell me about chaittali']) {
       expect(chat([q])[0].id).toBe('about')

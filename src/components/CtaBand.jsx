@@ -1,5 +1,6 @@
 import Sprig from './Sprig.jsx'
 import Btn from './Btn.jsx'
+import { WHATSAPP_URL, WHATSAPP_NUMBER } from '../data/content.js'
 
 export default function CtaBand() {
   return (
@@ -15,6 +16,9 @@ export default function CtaBand() {
             <Btn kind="w">Book a Free Clarity Call</Btn>
             <Btn kind="gw" href="https://www.instagram.com/chaittali_shahh">
               Follow on Instagram
+            </Btn>
+            <Btn kind="gw" href={WHATSAPP_URL}>
+              WhatsApp {WHATSAPP_NUMBER}
             </Btn>
           </div>
         </div>
