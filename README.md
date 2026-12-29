@@ -80,7 +80,7 @@ One-time GitHub settings:
 Once deployed, the site is at `https://<github-user>.github.io/chaitalishah/`.
 
 ### Moving the site to its own domain
-The site can be served from a custom domain (for example `consciouscreationhub.in`) instead of the github.io address:
+The site can be served from a custom domain (for example `chaittalishahh.com`) instead of the github.io address:
 1. In the domain's DNS, point the apex at GitHub Pages (four `A` records) and `www` at `<github-user>.github.io` (a `CNAME`).
 2. Set the repository variable `SITE_BASE` to `/` so the build uses root-relative paths (the default is `/<repo-name>/`).
 3. Set the custom domain in Settings > Pages (or the Pages API), re-run the "Deploy to production" workflow and turn on "Enforce HTTPS" once the certificate is ready.
