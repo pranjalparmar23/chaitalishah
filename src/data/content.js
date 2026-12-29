@@ -42,6 +42,7 @@ import ps7 from '../assets/series/7.jpg'
 // Conscious Creation Hub (pregnancy and the first 1,000 days): paid programme, checkout on TagMango.
 export const HUB_URL='https://tagmango.com/web/checkout/69e380752d052ab848e9e930'
 export const HUB_PRICE='₹999'
+export const HUB_TERMS='One-time payment, 9 months of access from the date of payment'
 // Where the chatbot sends a visitor's email and a short summary of their chat (a form-service URL that
 // forwards to Chaittali's inbox). FormSubmit needs a one-time activation: the first message makes it email
 // CONTACT_EMAIL a confirmation link. Can be overridden at build time with VITE_LEAD_ENDPOINT.

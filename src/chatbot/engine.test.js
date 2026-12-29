@@ -109,6 +109,7 @@ describe('conversations over several messages', () => {
     expect(r.id).toBe('pricing')
     const t = text(r)
     expect(t).toMatch(/Conscious Creation Hub is ₹999/)
+    expect(t).toMatch(/one-time payment that gives 9 months of access from the date of payment/)
     expect(t.replace(/₹999/g, '')).not.toMatch(/[₹$]|\brs\.?\s?\d|\d+\s?(rupees|inr)/i)
     expect(t).toMatch(/free 30-minute call/)
   })
@@ -118,6 +119,7 @@ describe('conversations over several messages', () => {
       const r = chat([q])[0]
       expect(['recommend', 'pregnancy']).toContain(r.id)
       expect(text(r)).toMatch(/₹999/)
+      expect(text(r)).toMatch(/9 months of access/i)
     }
   })
 
