@@ -1,8 +1,8 @@
-# Chaitali Shah · Portfolio
+# Chaittali Shahh · Portfolio
 
-The personal brand website of **Chaitali Shah**, founder of **Right Brainy Tots®** and creator of a 7-pillar framework that turns 15 minutes a day into whole-child brain development for children, parents and educators.
+The personal brand website of **Chaittali Shahh**, founder of **Right Brainy Tots®** and creator of a 7-pillar framework that turns 15 minutes a day into whole-child brain development for children, parents and educators.
 
-Chaitali holds an MBA in HR and has worked in brain development for 6+ years. She has trained 1,000+ children, is an Executive Member of the Memory Sports Federation of India, and has served as an Official Arbiter at the World Memory Championship (2023 to 2025) and the National Memory Championship (2024 to 2026). The site tells her story, shows her work, and invites parents to book a free 30-minute clarity call.
+Chaittali holds an MBA in HR and has worked in brain development for 6+ years. She has trained 1,000+ children, is an Executive Member of the Memory Sports Federation of India, and has served as an Official Arbiter at the World Memory Championship (2023 to 2025) and the National Memory Championship (2024 to 2026). The site tells her story, shows her work, and invites parents to book a free 30-minute clarity call.
 
 The design is calm and sage green: soft ivory pages, olive cards, serif headings (Fraunces) and clean body text (Manrope).
 
@@ -10,7 +10,7 @@ The design is calm and sage green: soft ivory pages, olive cards, serif headings
 
 | Page | What it shows |
 | --- | --- |
-| **Home** | Hero with the seven pillar nodes around Chaitali's photo, headline stats (6+ years, 1,000+ kids, 30+ videos), the 15-minute daily ritual, her vision, a preview of the series, reviews and a call to action |
+| **Home** | Hero with the seven pillar nodes around Chaittali's photo, headline stats (6+ years, 1,000+ kids, 30+ videos), the 15-minute daily ritual, her vision, a preview of the series, reviews and a call to action |
 | **About** | Her story from "confused new mom" to brain coach, the guiding values, and the Brain Carnival for Nagher Samaj |
 | **Series** | A selector for the Brain Development and 0-9 Months series; each shows its first video as a large card and the rest as small cards, and every video has a page with its summary, tags, description and takeaways |
 | **Reviews** | What parents and students say |
@@ -55,7 +55,7 @@ npm run preview    # serve the production build locally
 | Chatbot questions and answers | `src/chatbot/intents.js` and `src/components/ChatAnswers.jsx` |
 | Photos | `src/assets/` |
 
-To change wording, a link or a stat, edit `src/data/content.js`. Every "free 30-min call" button uses `BOOK_URL`, which points to Chaitali's Calendly page.
+To change wording, a link or a stat, edit `src/data/content.js`. Every "free 30-min call" button uses `BOOK_URL`, which points to Chaittali's Calendly page.
 
 ## Branches and release flow
 

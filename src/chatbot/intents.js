@@ -8,7 +8,7 @@ const VOCAB = [
   'pillars', 'pillar', 'ritual', 'routine', 'programme', 'programmes', 'program', 'programs', 'course', 'courses',
   'classes', 'clarity', 'appointment', 'consultation', 'achievements', 'achievement', 'certificate', 'certified',
   'reviews', 'testimonials', 'testimonial', 'carnival', 'pregnancy', 'pregnant', 'expecting', 'newborn', 'toddler',
-  'pricing', 'schedule', 'instagram', 'youtube', 'series', 'videos', 'founder', 'chaitali', 'garbha', 'sanskar',
+  'pricing', 'schedule', 'instagram', 'youtube', 'series', 'videos', 'founder', 'chaitali', 'chaittali', 'garbha', 'sanskar',
   'arbiter', 'memory', 'phonics', 'contact', 'whatsapp', 'online', 'offline', 'location', 'recommend', 'suitable',
   'admission', 'registration', 'feedback', 'framework', 'method', 'daily', 'minutes', 'minute', 'booking', 'calendly',
 ]
@@ -47,7 +47,7 @@ export function normalise(input) {
     .join(' ')
 }
 
-const GREETING_WORDS = /^(?:(?:hi+|hello+|hey+|hii+|helo|namaste|namaskar|hola|good (?:morning|afternoon|evening|day)|greetings)\b\s*(?:there|team|everyone|chaitali|ma am|mam|madam|ji)?\s*)+/
+const GREETING_WORDS = /^(?:(?:hi+|hello+|hey+|hii+|helo|namaste|namaskar|hola|good (?:morning|afternoon|evening|day)|greetings)\b\s*(?:there|team|everyone|chaitt?ali|ma am|mam|madam|ji)?\s*)+/
 
 // Weights: 4 = a clear phrase, 3 = a clear word, 1 = a hint. A topic needs 3 or more to win.
 const RULES = {
@@ -63,9 +63,9 @@ const RULES = {
     [/\bhow old (?:should|can|must|does)\b/, 4], [/\bage to start\b/, 4], [/\bnever too\b/, 3], [/\btoo (?:young|small|little|old)\b/, 4], [/\bstart early\b/, 3],
   ],
   about: [
-    [/\bwho (?:is|are|r) (?:chaitali|she|her|you|the founder)\b/, 5], [/\bwho is this\b/, 3], [/\babout (?:her|chaitali|you|yourself|the founder)\b/, 3],
+    [/\bwho (?:is|are|r) (?:chaitt?ali|she|her|you|the founder)\b/, 5], [/\bwho is this\b/, 3], [/\babout (?:her|chaitt?ali|you|yourself|the founder)\b/, 3],
     [/\bfounder\b/, 3], [/\bher story\b/, 4], [/\bstory\b/, 3], [/\bbackground\b/, 3], [/\bqualification\w*\b/, 3], [/\bmba\b/, 3],
-    [/\bjourney\b/, 3], [/\bbiography\b|\bbio\b/, 3], [/\bchaitali\b/, 1], [/\bhow many (?:kids|children|students|families)\b/, 4], [/\bhow many years\b/, 4], [/\bexperience\b/, 3], [/\bexperience of (?:chaitali|her)\b/, 3],
+    [/\bjourney\b/, 3], [/\bbiography\b|\bbio\b/, 3], [/\bchaitt?ali\b/, 1], [/\bhow many (?:kids|children|students|families)\b/, 4], [/\bhow many years\b/, 4], [/\bexperience\b/, 3], [/\bexperience of (?:chaitt?ali|her)\b/, 3],
   ],
   achievements: [
     [/\bachievements?\b/, 4], [/\bawards?\b/, 4], [/\barbiter\b/, 4], [/\bfederation\b/, 3], [/\bchampionship\b/, 4],
@@ -74,7 +74,7 @@ const RULES = {
   ],
   series: [
     [/\bseries\b/, 4], [/\breels?\b/, 4], [/\bvideos?\b/, 4], [/\bwatch\b/, 3], [/\binstagram\b/, 3], [/\byoutube\b/, 3],
-    [/\bepisodes?\b/, 4], [/\bfollow (?:her|chaitali)\b/, 3], [/\bcontent\b/, 2], [/\b0 9 months\b/, 4], [/\bbrain development series\b/, 4],
+    [/\bepisodes?\b/, 4], [/\bfollow (?:her|chaitt?ali)\b/, 3], [/\bcontent\b/, 2], [/\b0 9 months\b/, 4], [/\bbrain development series\b/, 4],
   ],
   reviews: [
     [/\breviews?\b/, 4], [/\btestimonials?\b/, 4], [/\bfeedback\b/, 4], [/\bparents? (?:say|said|think|feel|feels|says)\b/, 5],
@@ -100,7 +100,7 @@ const RULES = {
     [/\b(?:location|address|venue|centre|center|city|timings?|timing)\b/, 3], [/\bwhere (?:are|is|do|can)\b/, 3], [/\bwhich city\b/, 4],
   ],
   pregnancy: [
-    [/\bpregnan\w+\b/, 4], [/\bexpecting\b/, 4], [/\bgarbh\w*\b/, 4], [/\bgarbha sanskar\b/, 5], [/\bdue date\b/, 4], [/\bbaby bump\b/, 4],
+    [/\bpregnan\w+\b/, 4], [/\bconscious (?:creation )?hub\b|\btagmango\b/, 5], [/\bexpecting\b/, 4], [/\bgarbh\w*\b/, 4], [/\bgarbha sanskar\b/, 5], [/\bdue date\b/, 4], [/\bbaby bump\b/, 4],
     [/\bplanning (?:a|for a) baby\b|\bplanning to conceive\b|\btrying to conceive\b/, 4], [/\bbefore birth\b|\bwomb\b/, 4],
   ],
   programme: [
@@ -110,7 +110,7 @@ const RULES = {
   ],
   programmes: [
     [/\bprogram\w*\b/, 3], [/\bcourses?\b/, 3], [/\bclasses\b|\bclass\b/, 3], [/\broadmap\b/, 4], [/\boffer\w*\b/, 3], [/\bright brainy tots\b/, 4],
-    [/\bwhat (?:do|does) (?:you|she|chaitali) (?:teach|offer|do)\b/, 4], [/\bwhat (?:is|are) (?:offered|taught)\b/, 4], [/\bage groups?\b/, 4],
+    [/\bwhat (?:do|does) (?:you|she|chaitt?ali) (?:teach|offer|do)\b/, 4], [/\bwhat (?:is|are) (?:offered|taught)\b/, 4], [/\bage groups?\b/, 4],
     [/\bsmart skills\b|\bearly brain development\b/, 4],
   ],
 }
@@ -172,7 +172,7 @@ export const CHIPS = [
   'What is the 15-minute ritual?',
   'The 7 pillars',
   'Free clarity call',
-  'Who is Chaitali?',
+  'Who is Chaittali?',
   'When should I start?',
   'Find the right programme',
 ]
@@ -182,7 +182,7 @@ export const LABEL = {
   method: 'What is the 15-minute ritual?',
   pillars: 'The 7 pillars',
   call: 'Free clarity call',
-  about: 'Who is Chaitali?',
+  about: 'Who is Chaittali?',
   start: 'When should I start?',
   programme: 'Find the right programme',
   programmes: 'All programmes',
@@ -191,14 +191,14 @@ export const LABEL = {
   carnival: 'Brain Carnival',
   series: 'See the series',
   pricing: 'Fees and joining',
-  contact: 'How can I contact Chaitali?',
+  contact: 'How can I contact Chaittali?',
   formats: 'Online or offline classes?',
   pregnancy: 'I am expecting a baby',
 }
 
 // Quick replies offered after each answer.
 const MORE = {
-  call: ['Find the right programme', 'What is the 15-minute ritual?', 'Who is Chaitali?'],
+  call: ['Find the right programme', 'What is the 15-minute ritual?', 'Who is Chaittali?'],
   pillars: ['What is the 15-minute ritual?', 'Find the right programme', 'Free clarity call'],
   method: ['The 7 pillars', 'Find the right programme', 'Free clarity call'],
   start: ['Find the right programme', 'What is the 15-minute ritual?', 'Free clarity call'],
@@ -209,14 +209,14 @@ const MORE = {
   pricing: ['Free clarity call', 'All programmes', 'Find the right programme'],
   programmes: ['Find the right programme', 'Free clarity call', 'The 7 pillars'],
   recommend: ['Free clarity call', 'All programmes', 'The 7 pillars'],
-  carnival: ['Who is Chaitali?', 'See the series', 'Free clarity call'],
-  contact: ['Free clarity call', 'Find the right programme', 'Who is Chaitali?'],
+  carnival: ['Who is Chaittali?', 'See the series', 'Free clarity call'],
+  contact: ['Free clarity call', 'Find the right programme', 'Who is Chaittali?'],
   formats: ['Free clarity call', 'All programmes', 'Find the right programme'],
   thanks: CHIPS,
   greeting: CHIPS,
   help: CHIPS,
   bye: [],
-  fallback: ['Free clarity call', 'Find the right programme', 'What is the 15-minute ritual?', 'Who is Chaitali?'],
+  fallback: ['Free clarity call', 'Find the right programme', 'What is the 15-minute ritual?', 'Who is Chaittali?'],
 }
 
 export function followUps(id, alsoAbout) {

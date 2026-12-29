@@ -11,10 +11,10 @@ import heroImg from '../assets/hero.jpg'
 
 const bookLink = (label) => ({ label, href: BOOK_URL })
 
-// How long the visitor can be quiet before the conversation so far is sent to Chaitali.
+// How long the visitor can be quiet before the conversation so far is sent to Chaittali.
 const IDLE_MS = 45000
 
-// Sends Chaitali a summary and the whole conversation so far. Only when an endpoint is set, the visitor gave an
+// Sends Chaittali a summary and the whole conversation so far. Only when an endpoint is set, the visitor gave an
 // email and asked at least one question, and only when there is something new since the last send.
 function flushChat(log, chat, keepalive = false) {
   if (!LEAD_ENDPOINT || !log.email || !log.events.length || chat.length === log.sent) return
@@ -40,7 +40,7 @@ export default function Chatbot() {
   const [stage, setStage] = useState('email') // 'email' first, then 'chat'
   const [error, setError] = useState('')
   const [suggest, setSuggest] = useState([]) // quick replies under the conversation
-  const log = useRef({ email: '', events: [], sent: 0 }) // what this visitor asked, for Chaitali's summary
+  const log = useRef({ email: '', events: [], sent: 0 }) // what this visitor asked, for Chaittali's summary
   const chat = useRef([]) // the whole conversation as plain text, [{who, text}]
   const mode = useRef('normal') // 'age' while waiting for the child's age
   const busy = useRef(false) // true from a question until its answer is shown: one question, one answer
@@ -195,7 +195,7 @@ export default function Chatbot() {
     setError('')
     setDraft('')
     say('u', v)
-    if (LEAD_ENDPOINT) say('b', [{ p: ['Sending your email to Chaitali. This can take up to half a minute…'] }])
+    if (LEAD_ENDPOINT) say('b', [{ p: ['Sending your email to Chaittali. This can take up to half a minute…'] }])
     setTyping(true)
     const s = session.current
     const result = await sendLead(LEAD_ENDPOINT, {
@@ -209,15 +209,15 @@ export default function Chatbot() {
     // A timeout means no answer in time, not that sending failed: the message is usually delivered anyway.
     if (result.ok || result.reason === 'timeout') log.current = { email: v, events: [], sent: 0 }
     if (!LEAD_ENDPOINT) goToChat([{ p: ['Thanks!'] }])
-    else if (result.ok) goToChat([{ p: ['Thank you, Chaitali will connect with you by email.'] }])
+    else if (result.ok) goToChat([{ p: ['Thank you, Chaittali will connect with you by email.'] }])
     else if (result.reason === 'timeout') {
       goToChat(
-        [{ p: ['I’ve sent your email to Chaitali, but the confirmation is taking longer than usual. If you don’t hear back, you can ', bookLink('book a call with her'), ' anytime.'] }],
+        [{ p: ['I’ve sent your email to Chaittali, but the confirmation is taking longer than usual. If you don’t hear back, you can ', bookLink('book a call with her'), ' anytime.'] }],
         'In the meantime,',
       )
     } else {
       goToChat(
-        [{ p: ['I couldn’t pass your email to Chaitali just now. You can still ', bookLink('book a call with her'), ' anytime.'] }],
+        [{ p: ['I couldn’t pass your email to Chaittali just now. You can still ', bookLink('book a call with her'), ' anytime.'] }],
         'In the meantime,',
       )
     }
@@ -340,7 +340,7 @@ export default function Chatbot() {
             </svg>
           </button>
         </form>
-        <div className="cb-note">Automated assistant. For advice about your child, book a call with Chaitali.</div>
+        <div className="cb-note">Automated assistant. For advice about your child, book a call with Chaittali.</div>
       </section>
 
       <button

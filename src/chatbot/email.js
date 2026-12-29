@@ -55,12 +55,12 @@ const TOPIC_LABELS = {
   pillars: 'The 7 pillars',
   method: '15-minute daily ritual',
   start: 'When to start',
-  about: 'About Chaitali',
+  about: 'About Chaittali',
   achievements: 'Achievements',
   series: 'Video series',
   reviews: 'Reviews',
   pricing: 'Fees and joining (no price given, pointed to the call)',
-  contact: 'How to contact Chaitali',
+  contact: 'How to contact Chaittali',
   formats: 'Online or offline classes',
   pregnancy: 'Expecting a baby',
   carnival: 'Brain Carnival',
@@ -69,7 +69,7 @@ const TOPIC_LABELS = {
   fallback: 'Something the assistant could not answer',
 }
 
-// What goes to Chaitali: a short summary she can read at a glance, then the whole conversation.
+// What goes to Chaittali: a short summary she can read at a glance, then the whole conversation.
 // `chat` is [{ who: 'u' | 'b', text }] in order (the visitor's messages and the assistant's replies);
 // `events` are { kind: 'q', text, topic } for each thing they asked or tapped and
 // { kind: 'rec', age, titles } for each programme suggestion.

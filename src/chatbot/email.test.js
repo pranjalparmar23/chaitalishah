@@ -50,7 +50,7 @@ describe('chat email step', () => {
     expect(await sendLead('https://example.test/f', { email: 'mom@example.com' })).toEqual({ ok: false, reason: 'network' })
   })
 
-  it('builds a summary and the full conversation for Chaitali', () => {
+  it('builds a summary and the full conversation for Chaittali', () => {
     const events = [
       { kind: 'q', text: 'Find the right programme', topic: 'programme' },
       { kind: 'q', text: 'my daughter is 4', topic: 'programme' },

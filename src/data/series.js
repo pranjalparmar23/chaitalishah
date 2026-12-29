@@ -7,7 +7,7 @@ const brainDetails = {
     tags: ['Right brain', 'Left brain', 'Whole-brain'],
     summary: 'What happens when a child’s logical left brain and creative right brain work together.',
     about: [
-      'Chaitali opens the series with one idea: when you balance the left brain (logic and analysis) with the right brain (creativity and intuition), you unlock a whole new level of cognitive abilities.',
+      'Chaittali opens the series with one idea: when you balance the left brain (logic and analysis) with the right brain (creativity and intuition), you unlock a whole new level of cognitive abilities.',
       'She calls it a superpower for your child’s potential and walks through what integrating both sides can bring.',
     ],
     pointsTitle: 'Benefits of using both sides of the brain',
@@ -23,13 +23,13 @@ const brainDetails = {
     summary: 'Why the early years matter: babies arrive with over 100 billion neurons.',
     about: [
       'Babies are born with an incredible capacity for learning and growth, with over 100 billion neurons.',
-      'Chaitali explains that by age 3, up to 90% of these neurons can be lost if they are not stimulated. That is where Right Brain Education comes in: a nurturing environment that stimulates creativity, imagination and critical thinking helps children reach their full potential.',
+      'Chaittali explains that by age 3, up to 90% of these neurons can be lost if they are not stimulated. That is where Right Brain Education comes in: a nurturing environment that stimulates creativity, imagination and critical thinking helps children reach their full potential.',
       'The video ends with a question for parents: do you believe right brain education can help unlock your child’s hidden potential?',
     ],
     pointsTitle: 'Key ideas',
     points: [
       'Babies are born with over 100 billion neurons.',
-      'Chaitali says up to 90% can be lost by age 3 if they are not stimulated.',
+      'Chaittali says up to 90% can be lost by age 3 if they are not stimulated.',
       'Creativity, imagination and critical thinking activities help children grow.',
     ],
   },
@@ -37,7 +37,7 @@ const brainDetails = {
     tags: ['Movement', 'Physical activity', 'Focus'],
     summary: 'How regular physical activity boosts memory, focus and thinking skills.',
     about: [
-      'Physical activity is essential for brain development. Chaitali explains that regular exercise boosts cognitive skills, memory and focus, helps children do better in learning, builds self-confidence and self-esteem, and develops social skills and teamwork.',
+      'Physical activity is essential for brain development. Chaittali explains that regular exercise boosts cognitive skills, memory and focus, helps children do better in learning, builds self-confidence and self-esteem, and develops social skills and teamwork.',
       'She then suggests simple ways to keep little ones active every day.',
     ],
     pointsTitle: 'Ways to keep children active',
@@ -48,7 +48,7 @@ const brainDetails = {
     summary: 'Why talking to your baby is one of the most powerful ways to build their brain.',
     about: [
       'Your voice, your words and your interactions with your little one lay the foundation for their thinking, social and emotional growth.',
-      'Chaitali lists the benefits of talking to your baby: it boosts brain development, enhances language skills and vocabulary, prepares them for reading and learning, strengthens your bond, and encourages social skills.',
+      'Chaittali lists the benefits of talking to your baby: it boosts brain development, enhances language skills and vocabulary, prepares them for reading and learning, strengthens your bond, and encourages social skills.',
     ],
     pointsTitle: 'Tips to make conversation a priority',
     points: [
@@ -64,7 +64,7 @@ const brainDetails = {
     summary: 'Five fun, quick Brain Gym exercises to try with your child.',
     about: [
       'Brain Gym activities improve focus, concentration and cognitive skills, enhance hand-eye coordination and fine motor skills, boost memory, attention and processing speed, and build self-confidence and emotional well-being.',
-      'In this video Chaitali shows five simple exercises you can do together at home.',
+      'In this video Chaittali shows five simple exercises you can do together at home.',
     ],
     pointsTitle: 'The 5 exercises',
     points: [
@@ -79,7 +79,7 @@ const brainDetails = {
     tags: ['Music', 'Concentration', 'Learning'],
     summary: 'The right kind of music can support focus, calm and learning.',
     about: [
-      'Some tunes help you focus while others help you relax, because music has a direct impact on the brain. Chaitali explains that for children the right kind of music can be a game-changer.',
+      'Some tunes help you focus while others help you relax, because music has a direct impact on the brain. Chaittali explains that for children the right kind of music can be a game-changer.',
       'Music is not just entertainment: she calls it brain food.',
     ],
     pointsTitle: 'What she suggests',
@@ -108,7 +108,7 @@ const brainDetails = {
     tags: ['Brain activities', 'Storytelling', 'Mindfulness'],
     summary: 'Three simple but powerful ways to improve your child’s brain development.',
     about: [
-      'In under a minute Chaitali shares three simple activities that can have a big impact when you try them with your child.',
+      'In under a minute Chaittali shares three simple activities that can have a big impact when you try them with your child.',
     ],
     pointsTitle: 'The 3 ways',
     points: [
@@ -133,7 +133,7 @@ const zeroNineDetails = {
   2: {
     tags: ['0-3 months', 'Skin-to-skin', 'Bonding'],
     summary: 'Skin-to-skin contact with your newborn can work wonders for both of you.',
-    about: ['Chaitali explains how skin-to-skin contact with your newborn helps, and encourages you to get cozy with your little one.'],
+    about: ['Chaittali explains how skin-to-skin contact with your newborn helps, and encourages you to get cozy with your little one.'],
     pointsTitle: 'Skin-to-skin helps to',
     points: [
       'Regulate baby’s heartbeat and breathing',
@@ -146,7 +146,7 @@ const zeroNineDetails = {
   3: {
     tags: ['0-3 months', 'Newborn sounds', 'Lullabies'],
     summary: 'Three special sounds that bring peace, comfort and joy to your newborn.',
-    about: ['Your newborn loves these 3 special sounds. Chaitali also invites parents to share their favourite lullabies or mom moments.'],
+    about: ['Your newborn loves these 3 special sounds. Chaittali also invites parents to share their favourite lullabies or mom moments.'],
     pointsTitle: 'The 3 sounds',
     points: ['Your heartbeat: familiar and comforting', 'Lullabies: calming and soothing', 'Mom’s voice: the most loved and recognizable'],
   },
@@ -154,7 +154,7 @@ const zeroNineDetails = {
     tags: ['0-3 months', 'Calm environment', 'Routine'],
     summary: 'A calm, peaceful space can boost your baby’s brain development.',
     about: [
-      'A calm environment supports healthy neural connections and cognitive growth. Chaitali suggests creating a happy and peaceful space for your little one to thrive.',
+      'A calm environment supports healthy neural connections and cognitive growth. Chaittali suggests creating a happy and peaceful space for your little one to thrive.',
       'Loud environments can overload a baby’s sensitive brain, so a serene atmosphere is the better choice.',
     ],
     pointsTitle: 'How to create a peaceful space',
@@ -163,14 +163,14 @@ const zeroNineDetails = {
   5: {
     tags: ['0-3 months', 'Visual stimulation', 'High contrast'],
     summary: 'High-contrast colours can stimulate your newborn’s vision and brain development.',
-    about: ['Brainpower can start from day 1. For 0-3 months, Chaitali shares visual stimulation activities to engage your little one’s senses.'],
+    about: ['Brainpower can start from day 1. For 0-3 months, Chaittali shares visual stimulation activities to engage your little one’s senses.'],
     pointsTitle: 'Visual stimulation activities',
     points: ['Black and white patterns', 'High-contrast colors', 'Simple shapes and faces'],
   },
   6: {
     tags: ['0-3 months', 'Tummy time', 'Brain wiring'],
     summary: 'Tummy time is crucial for your baby’s brain development, not just their muscles.',
-    about: ['Tummy time is not only about strengthening neck and back muscles. Chaitali explains what else it helps your baby develop.'],
+    about: ['Tummy time is not only about strengthening neck and back muscles. Chaittali explains what else it helps your baby develop.'],
     pointsTitle: 'Tummy time helps develop',
     points: ['Balance and coordination', 'Early reading skills', 'Brain wiring and neural connections'],
   },
@@ -185,7 +185,7 @@ const zeroNineDetails = {
     tags: ['6-9 months', 'Babbling', 'Language'],
     summary: 'When your baby babbles, respond: it builds language and brain growth.',
     about: [
-      'This video starts Chaitali’s reel series of activities for 6-9 month olds.',
+      'This video starts Chaittali’s reel series of activities for 6-9 month olds.',
       'By responding to your baby’s babbles, you are building a strong foundation for language development and cognitive growth.',
     ],
     pointsTitle: 'Why respond to babbles',
@@ -213,7 +213,7 @@ const zeroNineDetails = {
   10: {
     tags: ['6-9 months', 'Shadow play', 'Creativity'],
     summary: 'Shadow play is more than fun: it can boost your child’s brain development.',
-    about: ['Chaitali shares what shadow play enhances, and invites parents to book a one-on-one consultation to start their child’s brain development journey.'],
+    about: ['Chaittali shares what shadow play enhances, and invites parents to book a one-on-one consultation to start their child’s brain development journey.'],
     pointsTitle: 'Shadow play enhances',
     points: ['Cognitive skills', 'Creativity', 'Problem-solving'],
   },
@@ -227,7 +227,7 @@ const zeroNineDetails = {
   12: {
     tags: ['6-9 months', 'Sensory play', 'Focus'],
     summary: 'Ten minutes a day of interactive sensory play can replace passive play.',
-    about: ['Stressed about keeping your 6-9 month old engaged? Chaitali suggests switching to interactive sensory play for just 10 minutes a day.'],
+    about: ['Stressed about keeping your 6-9 month old engaged? Chaittali suggests switching to interactive sensory play for just 10 minutes a day.'],
     pointsTitle: 'Sensory play',
     points: ['Boosts imagination', 'Improves focus', 'Enhances creativity', 'Replaces passive play'],
   },
@@ -235,7 +235,7 @@ const zeroNineDetails = {
     tags: ['6-9 months', 'Right brain method', 'Early learning'],
     summary: 'Don’t wait for your baby to speak: by 6-9 months their brain is absorbing like a sponge.',
     about: [
-      'Most parents wait until their child starts talking to begin real learning. Chaitali explains that by 6-9 months a baby’s brain is absorbing everything like a sponge, even without words, and waiting too long misses this golden window.',
+      'Most parents wait until their child starts talking to begin real learning. Chaittali explains that by 6-9 months a baby’s brain is absorbing everything like a sponge, even without words, and waiting too long misses this golden window.',
       'Babies learn through images, rhythm and repetition, and teaching this way helps their brain build memory and recognition much faster.',
       'Her example: show your baby quick picture cards of animals while saying the names in a sing-song voice. They can’t say the words yet, but their brain is storing the images and sounds, creating early memory links.',
     ],
@@ -249,7 +249,7 @@ const zeroNineDetails = {
   14: {
     tags: ['6-9 months', 'Flashcards', 'Focus and memory'],
     summary: 'Right brain flashcards can boost your baby’s focus in just 2 minutes a day.',
-    about: ['If your 6-9 month old gets bored with toys quickly, Chaitali’s answer is right brain flashcards, the best tool for right brain development in her view.'],
+    about: ['If your 6-9 month old gets bored with toys quickly, Chaittali’s answer is right brain flashcards, the best tool for right brain development in her view.'],
     pointsTitle: 'How to use them',
     points: ['Use colorful, real-life pictures', 'Show them quickly, 1-2 seconds per card', 'Use a cheerful voice and keep your baby engaged', 'Result: more focus, faster recognition and stronger memory pathways'],
   },

@@ -1,5 +1,5 @@
 // Everything the assistant can say, as plain data. The chat window draws it (ChatAnswers.jsx) and the
-// summary email to Chaitali reads it as text (toText), so the two can never drift apart.
+// summary email to Chaittali reads it as text (toText), so the two can never drift apart.
 // Only facts that are already on the website are used here.
 //
 // A message is a list of blocks:
@@ -7,7 +7,7 @@
 //   { ol: [[...], ...] } a numbered list      { small: [...] }  a small print line
 // and every [...] is a list of parts: a string, { b: 'bold' }, { label, to: '/path' } (page on this site)
 // or { label, href: 'https://…' } (outside link).
-import { BOOK_URL, CONTACT_EMAIL, site, socials } from '../data/content.js'
+import { BOOK_URL, CONTACT_EMAIL, HUB_PRICE, HUB_URL, site, socials } from '../data/content.js'
 import { future } from '../data/about.js'
 
 const b = (text) => ({ b: text })
@@ -16,7 +16,12 @@ const out = (label, href) => ({ label, href })
 const book = (label) => out(label, BOOK_URL)
 const INSTAGRAM = socials.find(([id]) => id === 'instagram')[2]
 
-const stageLine = (s) => [b(s.title), ` (${s.age}): ${s.d}`, s.status === 'building' ? ' This one is still in development.' : '']
+const stageLine = (s) => [
+  b(s.title),
+  ` (${s.age}): ${s.d}`,
+  s.status === 'building' ? ' This one is still in development.' : '',
+  ...(s.link ? [' ', out(`Join ${s.linkLabel} for ${s.price} →`, s.link)] : []),
+]
 
 export const ANSWERS = {
   greeting: () => [
@@ -24,7 +29,7 @@ export const ANSWERS = {
       p: [
         'Hi, lovely to meet you! I can tell you about the ',
         b('15-minute daily ritual'),
-        ', the 7 pillars, the free clarity call, or Chaitali’s story. What would you like to know?',
+        ', the 7 pillars, the free clarity call, or Chaittali’s story. What would you like to know?',
       ],
     },
   ],
@@ -36,7 +41,7 @@ export const ANSWERS = {
       ul: [
         ['the 15-minute daily ritual and the 7 pillars'],
         ['finding the right programme for your child’s age'],
-        ['Chaitali’s story, achievements and parent reviews'],
+        ['Chaittali’s story, achievements and parent reviews'],
         ['the video series, and booking a free 30-minute clarity call'],
       ],
     },
@@ -47,7 +52,7 @@ export const ANSWERS = {
       p: [
         'The free clarity call is ',
         b('30 minutes'),
-        '. Chaitali learns about your child and your day, shows you where the gaps are across the 7 pillars, and gives you one activity to start with. If it feels right she will share how she can help, and if not, no problem at all.',
+        '. Chaittali learns about your child and your day, shows you where the gaps are across the 7 pillars, and gives you one activity to start with. If it feels right she will share how she can help, and if not, no problem at all.',
       ],
     },
     { p: [book('Book your free call →')] },
@@ -69,7 +74,7 @@ export const ANSWERS = {
   start: () => [
     {
       p: [
-        'You don’t need to wait and you don’t need to look back. Chaitali’s advice to every parent is to start where your child is today. She also runs programs for parents of 0 to 3 year olds, and is a Certified Garbha Sanskar Trainer. A ',
+        'You don’t need to wait and you don’t need to look back. Chaittali’s advice to every parent is to start where your child is today. She also runs programs for parents of 0 to 3 year olds, and is a Certified Garbha Sanskar Trainer. A ',
         book('clarity call'),
         ' will match the plan to your child’s age.',
       ],
@@ -78,7 +83,7 @@ export const ANSWERS = {
   about: () => [
     {
       p: [
-        'Chaitali Shah is the founder of Right Brainy Tots®, a pathway to holistic brain development. She holds an MBA in HR (completed in 2015), has worked in brain development for 6+ years, and has trained 1,000+ children. Her journey began as a confused new mom with no plan. Read it all on the ',
+        'Chaittali Shahh is the founder of Right Brainy Tots®, a pathway to holistic brain development. She holds an MBA in HR (completed in 2015), has worked in brain development for 6+ years, and has trained 1,000+ children. Her journey began as a confused new mom with no plan. Read it all on the ',
         page('About page', '/about'),
         '.',
       ],
@@ -87,7 +92,7 @@ export const ANSWERS = {
   achievements: () => [
     {
       p: [
-        'Chaitali is an Executive Member of the Memory Sports Federation of India. She has served as an Official Arbiter at the World Memory Championship (2023 to 2025) and the National Memory Championship (2024 to 2026), and is a Certified Garbha Sanskar Trainer. She also completed ClassMonitor’s Phonics Training Program (February 2024). See it all on the ',
+        'Chaittali is an Executive Member of the Memory Sports Federation of India. She has served as an Official Arbiter at the World Memory Championship (2023 to 2025) and the National Memory Championship (2024 to 2026), and is a Certified Garbha Sanskar Trainer. She also completed ClassMonitor’s Phonics Training Program (February 2024). See it all on the ',
         page('Achievements page', '/achievements'),
         '.',
       ],
@@ -96,7 +101,7 @@ export const ANSWERS = {
   series: () => [
     {
       p: [
-        'The Series page has Chaitali’s 8-video Brain Development Series, from the intro to messy play, music and brain gym, plus the 14-video 0-9 Months Video Series, from tummy time and eye gazing to toys and flashcards. ',
+        'The Series page has Chaittali’s 8-video Brain Development Series, from the intro to messy play, music and brain gym, plus the 14-video 0-9 Months Video Series, from tummy time and eye gazing to toys and flashcards. ',
         page('Browse the series', '/series'),
         ' or follow her on ',
         out('Instagram', INSTAGRAM),
@@ -116,7 +121,15 @@ export const ANSWERS = {
   pricing: () => [
     {
       p: [
-        'I don’t have fees, batch dates or sign-up details here, and I don’t want to guess. The best way is a free 30-minute call where Chaitali can suggest what fits your child. ',
+        'The clarity call with Chaittali is free (30 minutes). For expecting parents, Conscious Creation Hub is ',
+        b(HUB_PRICE),
+        '. ',
+        out('Join here →', HUB_URL),
+      ],
+    },
+    {
+      p: [
+        'I don’t have fees, batch dates or sign-up details for her other programmes here, and I don’t want to guess. The best way is a free 30-minute call where Chaittali can suggest what fits your child. ',
         book('Book it here →'),
       ],
     },
@@ -124,7 +137,7 @@ export const ANSWERS = {
   contact: () => [
     {
       p: [
-        'You can email Chaitali at ',
+        'You can email Chaittali at ',
         out(CONTACT_EMAIL, `mailto:${CONTACT_EMAIL}`),
         ', message her on ',
         out('Instagram', INSTAGRAM),
@@ -137,7 +150,7 @@ export const ANSWERS = {
   formats: () => [
     {
       p: [
-        'Chaitali has trained 350 to 400 children in offline classes and more than 1,000 children online. Her Early Brain Development programme (birth to 3 years) is a digital school for parents, so you can follow it from home. I don’t have class locations or timings here, so the free call is the best place to ask. ',
+        'Chaittali has trained 350 to 400 children in offline classes and more than 1,000 children online. Her Early Brain Development programme (birth to 3 years) is a digital school for parents, so you can follow it from home. I don’t have class locations or timings here, so the free call is the best place to ask. ',
         book('Book it here →'),
       ],
     },
@@ -145,7 +158,7 @@ export const ANSWERS = {
   carnival: () => [
     {
       p: [
-        'The Brain Carnival is Chaitali’s way of giving back to Nagher Samaj, where she grew up. It’s a community event where children learn by playing and experimenting. It is her biggest offline event.',
+        'The Brain Carnival is Chaittali’s way of giving back to Nagher Samaj, where she grew up. It’s a community event where children learn by playing and experimenting. It is her biggest offline event.',
       ],
     },
   ],
@@ -165,13 +178,13 @@ export const ANSWERS = {
       p: [
         'I didn’t catch that age. Pick one below, or type it like “4 years” or “18 months”. You can also ',
         book('book a free call'),
-        ' and Chaitali will help you choose.',
+        ' and Chaittali will help you choose.',
       ],
     },
   ],
   programmes: () => [
-    { p: ['Chaitali’s roadmap runs from pregnancy to 9 years:'] },
-    { ul: future.stages.map((s) => [b(s.title), ` (${s.age})`, s.status === 'building' ? ', in development' : '']) },
+    { p: ['Chaittali’s roadmap runs from pregnancy to 9 years:'] },
+    { ul: future.stages.map((s) => [b(s.title), ` (${s.age})`, s.status === 'building' ? ', in development' : '', s.price ? `, ${s.price}` : '']) },
     { p: ['Say “find the right programme” and I’ll match one to your child’s age. See it all on the ', page('About page', '/about'), '.'] },
   ],
   recommend: ({ data }) => {
@@ -180,7 +193,7 @@ export const ANSWERS = {
       return [
         {
           p: [
-            'That’s outside the ages I know about (pregnancy to 9 years). A free 30-minute call is the best way to talk it through with Chaitali. ',
+            'That’s outside the ages I know about (pregnancy to 9 years). A free 30-minute call is the best way to talk it through with Chaittali. ',
             book('Book it here →'),
           ],
         },
@@ -195,7 +208,7 @@ export const ANSWERS = {
   fallback: () => [
     {
       p: [
-        'I’m not sure about that one. For anything personal to your child, a free 30-minute call with Chaitali is the best way. ',
+        'I’m not sure about that one. For anything personal to your child, a free 30-minute call with Chaittali is the best way. ',
         book('Book it here →'),
       ],
     },
@@ -208,10 +221,10 @@ export const emailAsk = (collects) => [
   {
     p: [
       'Hi, I’m the Brainy Tots assistant 🌿',
-      collects ? ' May I have your email id? Chaitali can then connect with you by email.' : ' May I have your email id? Then you can ask me anything below.',
+      collects ? ' May I have your email id? Chaittali can then connect with you by email.' : ' May I have your email id? Then you can ask me anything below.',
     ],
   },
-  ...(collects ? [{ small: ['Your email and what you ask here are shared with Chaitali.'] }] : []),
+  ...(collects ? [{ small: ['Your email and what you ask here are shared with Chaittali.'] }] : []),
 ]
 
 export const welcome = (lead = '') => [
@@ -232,7 +245,7 @@ const partText = (part) => {
 }
 const line = (parts) => parts.map(partText).join('').replace(/\s+/g, ' ').trim()
 
-// The same message as plain text, for the email to Chaitali.
+// The same message as plain text, for the email to Chaittali.
 export function toText(blocks) {
   return blocks
     .map((blk) => {
