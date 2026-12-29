@@ -24,7 +24,7 @@ export default function Reviews() {
           </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand variant="reviews" />
     </>
   )
 }

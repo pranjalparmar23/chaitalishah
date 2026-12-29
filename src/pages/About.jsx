@@ -10,7 +10,7 @@ import infantPic from '../assets/roadmap/toddler.jpg'
 import classPic from '../assets/roadmap/learner.jpg'
 import skillsPic from '../assets/roadmap/skills.jpg'
 import portrait from '../assets/portrait-about.jpg'
-import { site, values, WHATSAPP_URL, WHATSAPP_NUMBER } from '../data/content.js'
+import { site, values, HUB_URL, HUB_PRICE, HUB_TERMS, WHATSAPP_URL, WHATSAPP_NUMBER } from '../data/content.js'
 import { aboutIntro, story, journey, finale, purpose, future } from '../data/about.js'
 
 // One stop on the My Journey timeline. The first paragraphs show; the rest opens with "Read more".
@@ -239,15 +239,17 @@ export default function About() {
             <Sprig style={{ right: -30, bottom: -40, width: 220, transform: 'rotate(-10deg)' }} />
             <h2 className="t-display">Are You Pregnant?</h2>
             <p className="t-lg">
-              A programme for parents through pregnancy and the first 1,000 days of their child’s life is in development. Message
-              Chaittali to hear when it opens.
+              Conscious Creation Hub supports parents through pregnancy and the first 1,000 days of their child’s life.
             </p>
             <div className="cta">
-              <Btn kind="w" href={WHATSAPP_URL}>
+              <Btn kind="w" href={HUB_URL}>
+                Join Conscious Creation Hub · {HUB_PRICE}
+              </Btn>
+              <Btn kind="gw" href={WHATSAPP_URL}>
                 WhatsApp {WHATSAPP_NUMBER}
               </Btn>
-              <Btn kind="gw">Book a Free Clarity Call</Btn>
             </div>
+            <p className="cta-note">{HUB_TERMS}</p>
           </div>
         </div>
       </section>
