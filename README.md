@@ -19,7 +19,7 @@ The design is calm and sage green: soft ivory pages, olive cards, serif headings
 
 ## Tech stack
 
-- [React 19](https://react.dev) with [React Router](https://reactrouter.com) (hash routing, so it works on static hosting)
+- [React 19](https://react.dev) with [React Router](https://reactrouter.com) (clean addresses such as `/about`; the build writes a real HTML file for every page, so it works on static hosting)
 - [Vite](https://vite.dev) for dev server and build
 - Plain CSS with design tokens, no UI framework
 - [Vitest](https://vitest.dev) for unit tests, [ESLint](https://eslint.org) for linting
@@ -84,7 +84,9 @@ The site can be served from a custom domain (for example `chaittalishahh.com`) i
 1. In the domain's DNS, point the apex at GitHub Pages (four `A` records) and `www` at `<github-user>.github.io` (a `CNAME`).
 2. Set the repository variable `SITE_BASE` to `/` so the build uses root-relative paths (the default is `/<repo-name>/`).
 3. Set the custom domain in Settings > Pages (or the Pages API), re-run the "Deploy to production" workflow and turn on "Enforce HTTPS" once the certificate is ready.
-The site uses hash routing (`#/about`), so no server rewrite rules are needed.
+The site uses clean addresses (`/about`, `/series/brain/3`). `npm run build` runs `scripts/prerender.mjs` after Vite: it writes a real HTML file for every address, each with its own title, description, canonical address, social preview tags and structured data, plus `sitemap.xml` and `404.html`. That is why GitHub Pages needs no rewrite rules and search engines see the right tags. Old links in the form `#/about` are turned into `/about` when the page opens.
+
+Search text for each page lives in `src/data/seo.js` (pages) and `src/lib/meta.js` (series and video pages, structured data). Static files (`robots.txt`, the social preview `og-image.jpg`, favicon) are in `public/`.
 
 ## License
 
