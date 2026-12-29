@@ -73,7 +73,7 @@ export default function Achievements() {
           ))}
         </div>
       </section>
-      <CtaBand />
+      <CtaBand variant="achievements" />
     </>
   )
 }
