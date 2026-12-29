@@ -10,7 +10,7 @@ export const story = {
   title: 'The girl who believed she was “average” now helps every child find their strengths',
   paras: [
     'I grew up believing I was an average student, until the right environment showed me what I could really do. That lesson became the heart of everything I teach.',
-    'After my MBA in HR, family circumstances kept me from a corporate career, so I started teaching from home. I discovered right-brain education, became a mother, and began with just three students, including my own son.',
+    'After my MBA in HR, family circumstances kept me away from a corporate career, so I started teaching from home. I discovered right-brain education, became a mother, and began with just three students, including my own son.',
     'That small start grew into Right Brainy Tots®, an educational initiative that has trained more than 1,000 children, and now into programmes that help parents support their child’s brain from the very beginning.',
   ],
   facts: [
