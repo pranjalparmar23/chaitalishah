@@ -6,7 +6,7 @@ import { site } from '../data/content.js'
 
 function Logo() {
   return (
-    <Link className="logo" to="/" aria-label="Chaitali Shah, home">
+    <Link className="logo" to="/" aria-label="Chaittali Shahh, home">
       <span className="mark">
         <Icon name="leaf" />
       </span>

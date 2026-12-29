@@ -7,7 +7,7 @@ import { detectAge, parseAge, recommend } from './programmes.js'
 // returns { id, data, mode, topic, also, age }
 //   id     which answer to show (see answers.js)
 //   data   the recommendation, for the 'recommend' answer
-//   topic  what to call it in the summary for Chaitali
+//   topic  what to call it in the summary for Chaittali
 //   also   another topic the question touched, offered as a quick reply
 //   age    the age text that led to a recommendation, if any
 export function respond(state, text) {

@@ -99,16 +99,32 @@ describe('conversations over several messages', () => {
   })
 
   it('a chat that starts with a chip and continues by typing', () => {
-    expect(ids(['Who is Chaitali?', 'Her achievements', 'any online classes?', 'is the call free'])).toEqual([
+    expect(ids(['Who is Chaittali?', 'Her achievements', 'any online classes?', 'is the call free'])).toEqual([
       'about', 'achievements', 'formats', 'call',
     ])
   })
 
-  it('the fees answer does not invent a price', () => {
+  it('the fees answer only quotes the one price she gave (Conscious Creation Hub)', () => {
     const r = chat(['how much is the course'])[0]
     expect(r.id).toBe('pricing')
-    expect(text(r)).not.toMatch(/[₹$]|\brs\.?\s?\d|\d+\s?(rupees|inr)/i)
-    expect(text(r)).toMatch(/free 30-minute call/)
+    const t = text(r)
+    expect(t).toMatch(/Conscious Creation Hub is ₹999/)
+    expect(t.replace(/₹999/g, '')).not.toMatch(/[₹$]|\brs\.?\s?\d|\d+\s?(rupees|inr)/i)
+    expect(t).toMatch(/free 30-minute call/)
+  })
+
+  it('a pregnant visitor, or someone asking about the hub, is pointed to it with the price', () => {
+    for (const q of ['I am pregnant', 'what is conscious creation hub', 'tell me about tagmango']) {
+      const r = chat([q])[0]
+      expect(['recommend', 'pregnancy']).toContain(r.id)
+      expect(text(r)).toMatch(/₹999/)
+    }
+  })
+
+  it('knows her by the new spelling as well as the old one', () => {
+    for (const q of ['who is chaittali shahh', 'who is chaitali shah', 'tell me about chaittali']) {
+      expect(chat([q])[0].id).toBe('about')
+    }
   })
 })
 
@@ -120,7 +136,7 @@ describe('the line after the email step', () => {
   })
 })
 
-describe('answers read as plain text for the email to Chaitali', () => {
+describe('answers read as plain text for the email to Chaittali', () => {
   it('has a readable text version for every answer', () => {
     for (const id of ['greeting', 'help', 'call', 'pillars', 'method', 'start', 'about', 'achievements', 'series', 'reviews', 'pricing', 'contact', 'formats', 'carnival', 'thanks', 'bye', 'programme', 'ageRetry', 'programmes', 'fallback']) {
       const t = toText(getAnswer(id))
