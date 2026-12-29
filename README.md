@@ -94,4 +94,4 @@ See [LICENSE](LICENSE).
 
 ## Photo credits
 
-The five roadmap photos on the About page (`src/assets/roadmap/`) are free-to-use stock photos from [Pexels](https://www.pexels.com/license/): pregnancy (belly with hands), newborn feet in hands, a child with wooden toys, children drawing at a table, and children reading.
+The five roadmap pictures on the About page (`src/assets/roadmap/`) come from Chaittali's own Conscious Creation Hub site (consciouscreationhub.lovable.app), resized for the web: an expecting mother, a sleeping newborn, a baby with their mother, a smiling child and a parent reading with a child.
