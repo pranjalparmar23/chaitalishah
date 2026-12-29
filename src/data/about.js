@@ -1,4 +1,6 @@
-// About page content. The journey text is Chaitali's own wording; keep it in sync with what she approved.
+import { HUB_URL, HUB_PRICE } from './content.js'
+
+// About page content. The journey text is Chaittali's own wording; keep it in sync with what she approved.
 
 export const aboutIntro = {
   tag: 'Baby Brain Development Coach',
@@ -224,14 +226,17 @@ export const purpose = {
 export const future = {
   badge: 'The Next Chapter',
   title: 'The Future: a roadmap from pregnancy to 9 years',
-  sub: 'Chaitali’s next chapter is support that walks beside a couple, from the first weeks of pregnancy until their child turns 9.',
+  sub: 'Chaittali’s next chapter is support that walks beside a couple, from the first weeks of pregnancy until their child turns 9.',
   stages: [
     {
       art: 'pregnancy',
       age: 'Pregnancy',
       title: 'Prepare together',
       d: 'Couples learn how emotions, sleep, movement and daily habits shape a baby’s brain before birth.',
-      status: 'building',
+      status: 'live',
+      price: HUB_PRICE,
+      link: HUB_URL,
+      linkLabel: 'Conscious Creation Hub',
     },
     {
       art: 'newborn',

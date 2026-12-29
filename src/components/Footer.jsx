@@ -33,7 +33,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${CONTACT_EMAIL}`}>Email Chaitali</a>
+                <a href={`mailto:${CONTACT_EMAIL}`}>Email Chaittali</a>
               </li>
               <li>
                 <Link to="/">The 7 pillars</Link>

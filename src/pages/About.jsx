@@ -4,10 +4,13 @@ import Badge from '../components/Badge.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import SectionHead from '../components/SectionHead.jsx'
-import Socials from '../components/Socials.jsx'
-import RoadmapArt from '../components/RoadmapArt.jsx'
+import pregnancyPic from '../assets/series/1.jpg'
+import newbornPic from '../assets/zero9/1.jpg'
+import infantPic from '../assets/zero9/2.jpg'
+import classPic from '../assets/achievements/right-brainy-tots-offline.jpg'
+import skillsPic from '../assets/portrait-about.jpg'
 import portrait from '../assets/portrait-about.jpg'
-import { site, values, MEMBER_URL } from '../data/content.js'
+import { site, values, HUB_URL, HUB_PRICE } from '../data/content.js'
 import { aboutIntro, story, journey, finale, purpose, future } from '../data/about.js'
 
 // One stop on the My Journey timeline. The first paragraphs show; the rest opens with "Read more".
@@ -68,6 +71,9 @@ function Stop({ c, side }) {
   )
 }
 
+// Real photos for each stage of the roadmap (her own series covers and class photos).
+const ROADMAP_PHOTOS = { pregnancy: pregnancyPic, newborn: newbornPic, toddler: infantPic, learner: classPic, skills: skillsPic }
+
 export default function About() {
   return (
     <div className="about-page">
@@ -76,7 +82,7 @@ export default function About() {
         <div className="wrap">
           <div className="ah">
             <div className="aht hero-in">
-              <Badge icon="leaf">Meet Chaitali</Badge>
+              <Badge icon="leaf">Meet Chaittali</Badge>
               <h1 className="t-hero sm">{site.name}</h1>
               <p className="role script" style={{ fontSize: 'clamp(1.3rem,2.6vw,1.9rem)', color: 'var(--o800)' }}>
                 {aboutIntro.tag}
@@ -95,7 +101,7 @@ export default function About() {
               </div>
             </div>
             <div className="arch">
-              <img src={portrait} alt="Portrait of Chaitali Shah" width="825" height="960" />
+              <img src={portrait} alt="Portrait of Chaittali Shahh" width="825" height="960" />
             </div>
           </div>
         </div>
@@ -180,12 +186,17 @@ export default function About() {
             {future.stages.map((s) => (
               <li className="rm-stage" key={s.title}>
                 <div className="rm-pic">
-                  <RoadmapArt name={s.art} />
+                  <img className="rm-photo" src={ROADMAP_PHOTOS[s.art]} alt={s.title} loading="lazy" decoding="async" />
                 </div>
                 <div className="rm-body">
                   <span className="rm-age">{s.age}</span>
                   <h3>{s.title}</h3>
                   <p>{s.d}</p>
+                  {s.link && (
+                    <a className="rm-link" href={s.link} target="_blank" rel="noopener noreferrer">
+                      Join {s.linkLabel} · {s.price} →
+                    </a>
+                  )}
                   <span className={`rm-status ${s.status}`}>{s.status === 'live' ? 'Live today' : 'In development'}</span>
                 </div>
               </li>
@@ -231,23 +242,15 @@ export default function About() {
         <div className="wrap">
           <div className="ctaband">
             <Sprig style={{ right: -30, bottom: -40, width: 220, transform: 'rotate(-10deg)' }} />
-            <h2 className="t-display">Let’s connect</h2>
+            <h2 className="t-display">Are You Pregnant?</h2>
             <p className="t-lg">
-              Follow along for simple, age-wise brain activities, then choose where you are right now.
+              Conscious Creation Hub supports parents through pregnancy and the first 1,000 days of their child’s life.
             </p>
             <div className="cta">
-              <Btn kind="w">I’m new here</Btn>
-              {MEMBER_URL ? (
-                <Btn kind="gw" href={MEMBER_URL}>
-                  I’m a member
-                </Btn>
-              ) : (
-                <span className="btn btn-gw is-pending" role="link" aria-disabled="true" title="Link coming soon">
-                  I’m a member
-                </span>
-              )}
+              <Btn kind="w" href={HUB_URL}>
+                Join Conscious Creation Hub · {HUB_PRICE}
+              </Btn>
             </div>
-            <Socials style={{ justifyContent: 'center', marginTop: 24 }} />
           </div>
         </div>
       </section>

@@ -10,7 +10,7 @@ import Video from './pages/Video.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Reviews from './pages/Reviews.jsx'
 
-const PAGE_TITLE = 'Chaitali Shah - Baby Brain Coach'
+const PAGE_TITLE = 'Chaittali Shahh - Baby Brain Coach'
 
 function sectionOf(pathname) {
   const seg = pathname.split('/')[1] || 'home'

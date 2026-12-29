@@ -57,7 +57,7 @@ export default function Home() {
                 </span>
               ))}
               <div className="ph">
-                <img src={heroImg} alt="Chaitali Shah, founder of Right Brainy Tots" width="760" height="760" />
+                <img src={heroImg} alt="Chaittali Shahh, founder of Right Brainy Tots" width="760" height="760" />
               </div>
             </div>
           </div>

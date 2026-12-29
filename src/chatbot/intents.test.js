@@ -35,8 +35,8 @@ export const TABLE = [
   // all programmes
   ['All programmes', 'programmes'], ['what programs do you offer', 'programmes'], ['tell me about the courses', 'programmes'], ['what is right brainy tots', 'programmes'],
   ['what do you teach', 'programmes'], ['show me the roadmap', 'programmes'], ['which age groups do you cover', 'programmes'], ['smart skills accelerator', 'programmes'],
-  // about Chaitali
-  ['Who is Chaitali?', 'about'], ['tell me about chaitali', 'about'], ['who is the founder', 'about'], ['what is her story', 'about'], ['what is her background', 'about'],
+  // about Chaittali
+  ['Who is Chaittali?', 'about'], ['tell me about chaitali', 'about'], ['who is the founder', 'about'], ['what is her story', 'about'], ['what is her background', 'about'],
   ['what are her qualifications', 'about'], ['does she have an mba', 'about'], ['tell me about her journey', 'about'],
   // achievements
   ['Her achievements', 'achievements'], ['what awards has she won', 'achievements'], ['is she an arbiter', 'achievements'], ['tell me about the world memory championship', 'achievements'],
@@ -50,7 +50,7 @@ export const TABLE = [
   // Brain Carnival
   ['Brain Carnival', 'carnival'], ['what is the brain carnival', 'carnival'], ['tell me about nagher samaj', 'carnival'],
   // contact
-  ['How can I contact Chaitali?', 'contact'], ['what is her email', 'contact'], ['do you have a phone number', 'contact'], ['whatsapp number please', 'contact'],
+  ['How can I contact Chaittali?', 'contact'], ['what is her email', 'contact'], ['do you have a phone number', 'contact'], ['whatsapp number please', 'contact'],
   ['how do I get in touch', 'contact'], ['contact details', 'contact'],
   // online / offline
   ['Online or offline classes?', 'formats'], ['are the classes online', 'formats'], ['do you teach in person', 'formats'], ['what is your location', 'formats'],

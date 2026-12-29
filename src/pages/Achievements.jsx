@@ -22,8 +22,11 @@ export default function Achievements() {
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="achf-list">
-            {achievementFeatures.map((f, i) => (
-              <article className={`achf${f.wide ? ' wide' : ''}${i % 2 ? ' flip' : ''}`} key={f.id}>
+            {achievementFeatures.map((f, i) => {
+              // full-width cards don't count when the rest alternate left and right
+              const side = achievementFeatures.slice(0, i).filter((x) => !x.wide).length
+              return (
+              <article className={`achf${f.wide ? ' wide' : ''}${!f.wide && side % 2 ? ' flip' : ''}`} key={f.id}>
                 <figure className="achf-photo" style={{ '--ar': f.ratio }}>
                   {f.art === 'mba' ? (
                     <MbaArt />
@@ -46,7 +49,8 @@ export default function Achievements() {
                   </div>
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
           {achievementGroups.map((g) => (
             <div className="agroup" key={g.g}>
