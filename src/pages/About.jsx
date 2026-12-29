@@ -10,7 +10,7 @@ import infantPic from '../assets/zero9/2.jpg'
 import classPic from '../assets/achievements/right-brainy-tots-offline.jpg'
 import skillsPic from '../assets/portrait-about.jpg'
 import portrait from '../assets/portrait-about.jpg'
-import { site, values, HUB_URL, HUB_PRICE } from '../data/content.js'
+import { site, values, HUB_URL, HUB_PRICE, HUB_TERMS } from '../data/content.js'
 import { aboutIntro, story, journey, finale, purpose, future } from '../data/about.js'
 
 // One stop on the My Journey timeline. The first paragraphs show; the rest opens with "Read more".
@@ -197,6 +197,7 @@ export default function About() {
                       Join {s.linkLabel} · {s.price} →
                     </a>
                   )}
+                  {s.terms && <span className="rm-terms">{s.terms}</span>}
                   <span className={`rm-status ${s.status}`}>{s.status === 'live' ? 'Live today' : 'In development'}</span>
                 </div>
               </li>
@@ -251,6 +252,7 @@ export default function About() {
                 Join Conscious Creation Hub · {HUB_PRICE}
               </Btn>
             </div>
+            <p className="cta-note">{HUB_TERMS}</p>
           </div>
         </div>
       </section>

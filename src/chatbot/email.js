@@ -59,7 +59,7 @@ const TOPIC_LABELS = {
   achievements: 'Achievements',
   series: 'Video series',
   reviews: 'Reviews',
-  pricing: 'Fees and joining (no price given, pointed to the call)',
+  pricing: 'Fees and joining (only the Conscious Creation Hub price is quoted; otherwise pointed to the call)',
   contact: 'How to contact Chaittali',
   formats: 'Online or offline classes',
   pregnancy: 'Expecting a baby',
