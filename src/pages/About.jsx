@@ -71,7 +71,14 @@ function Stop({ c, side }) {
   )
 }
 
-// Generic, free-to-use stock photos (Pexels licence) for each stage of the roadmap.
+// Soft, warm pictures from Chaittali's own Conscious Creation Hub site, one for each stage of the roadmap.
+const ROADMAP_ALT = {
+  pregnancy: 'An expecting mother resting her hands on her belly beside a sunlit window',
+  newborn: 'A newborn baby sleeping peacefully on soft cream bedding',
+  toddler: 'A smiling baby in a cream knit sweater with their mother',
+  learner: 'A smiling young child with bright eyes in a warm, sunlit room',
+  skills: 'A parent reading a picture book with a young child in a library',
+}
 const ROADMAP_PHOTOS = { pregnancy: pregnancyPic, newborn: newbornPic, toddler: infantPic, learner: classPic, skills: skillsPic }
 
 export default function About() {
@@ -186,7 +193,7 @@ export default function About() {
             {future.stages.map((s) => (
               <li className="rm-stage" key={s.title}>
                 <div className="rm-pic">
-                  <img className="rm-photo" src={ROADMAP_PHOTOS[s.art]} alt={s.title} loading="lazy" decoding="async" />
+                  <img className="rm-photo" src={ROADMAP_PHOTOS[s.art]} alt={ROADMAP_ALT[s.art]} width="800" height={s.art === 'newborn' ? 1000 : 800} loading="lazy" decoding="async" />
                 </div>
                 <div className="rm-body">
                   <span className="rm-age">{s.age}</span>
