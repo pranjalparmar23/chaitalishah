@@ -20,7 +20,7 @@ const stageLine = (s) => [
   b(s.title),
   ` (${s.age}): ${s.d}`,
   s.status === 'building' ? ' This one is still in development.' : '',
-  ...(s.link ? [' ', out(`Join ${s.linkLabel} for ${s.price} →`, s.link)] : []),
+  ...(s.link ? [` ${s.terms}. `, out(`Join ${s.linkLabel} for ${s.price} →`, s.link)] : []),
 ]
 
 export const ANSWERS = {
@@ -123,7 +123,7 @@ export const ANSWERS = {
       p: [
         'The clarity call with Chaittali is free (30 minutes). For expecting parents, Conscious Creation Hub is ',
         b(HUB_PRICE),
-        '. ',
+        `, a one-time payment that gives 9 months of access from the date of payment. `,
         out('Join here →', HUB_URL),
       ],
     },
@@ -184,7 +184,7 @@ export const ANSWERS = {
   ],
   programmes: () => [
     { p: ['Chaittali’s roadmap runs from pregnancy to 9 years:'] },
-    { ul: future.stages.map((s) => [b(s.title), ` (${s.age})`, s.status === 'building' ? ', in development' : '', s.price ? `, ${s.price}` : '']) },
+    { ul: future.stages.map((s) => [b(s.title), ` (${s.age})`, s.status === 'building' ? ', in development' : '', s.price ? `, ${s.price} one-time` : '']) },
     { p: ['Say “find the right programme” and I’ll match one to your child’s age. See it all on the ', page('About page', '/about'), '.'] },
   ],
   recommend: ({ data }) => {
