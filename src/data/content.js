@@ -43,6 +43,10 @@ import ps7 from '../assets/series/7.jpg'
 // forwards to Chaittali's inbox). FormSubmit needs a one-time activation: the first message makes it email
 // CONTACT_EMAIL a confirmation link. Can be overridden at build time with VITE_LEAD_ENDPOINT.
 // Empty = nothing is sent or stored anywhere; the chatbot then asks without promising a follow-up.
+// Conscious Creation Hub (pregnancy and the first 1,000 days): live, paid course; checkout on TagMango.
+export const HUB_URL='https://tagmango.com/web/checkout/69e380752d052ab848e9e930'
+export const HUB_PRICE='₹999'
+export const HUB_TERMS='One-time payment, 9 months of access from the date of payment'
 export const CONTACT_EMAIL='chaitalikothari200@gmail.com'
 export const WHATSAPP_URL='https://wa.me/917977943995'
 export const WHATSAPP_NUMBER='+91 79779 43995'

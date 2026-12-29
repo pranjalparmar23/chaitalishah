@@ -7,7 +7,7 @@
 //   { ol: [[...], ...] } a numbered list      { small: [...] }  a small print line
 // and every [...] is a list of parts: a string, { b: 'bold' }, { label, to: '/path' } (page on this site)
 // or { label, href: 'https://…' } (outside link).
-import { BOOK_URL, CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL, site, socials } from '../data/content.js'
+import { BOOK_URL, CONTACT_EMAIL, HUB_PRICE, HUB_TERMS, HUB_URL, WHATSAPP_NUMBER, WHATSAPP_URL, site, socials } from '../data/content.js'
 import { future } from '../data/about.js'
 
 const b = (text) => ({ b: text })
@@ -19,7 +19,10 @@ const INSTAGRAM = socials.find(([id]) => id === 'instagram')[2]
 const stageLine = (s) => [
   b(s.title),
   ` (${s.age}): ${s.d}`,
-  s.status === 'building' ? ' This one is still in development.' : '',
+  s.status === 'building' ? ' This stage of the roadmap is still in development.' : '',
+  ...(s.art === 'pregnancy'
+    ? [' For now, expecting parents can join the Conscious Creation Hub course. ', b(HUB_PRICE), `. ${HUB_TERMS}. `, out('Join here →', HUB_URL)]
+    : []),
 ]
 
 export const ANSWERS = {
@@ -120,7 +123,15 @@ export const ANSWERS = {
   pricing: () => [
     {
       p: [
-        'The clarity call with Chaittali is free (30 minutes). I don’t have fees, batch dates or sign-up details for her other programmes here, and I don’t want to guess. The best way is a free 30-minute call where Chaittali can suggest what fits your child. ',
+        'The clarity call with Chaittali is free (30 minutes). For expecting parents, Conscious Creation Hub is ',
+        b(HUB_PRICE),
+        `, a one-time payment that gives 9 months of access from the date of payment. `,
+        out('Join here →', HUB_URL),
+      ],
+    },
+    {
+      p: [
+        'I don’t have fees, batch dates or sign-up details for her other programmes here, and I don’t want to guess. The best way is a free 30-minute call where Chaittali can suggest what fits your child. ',
         book('Book it here →'),
       ],
     },
