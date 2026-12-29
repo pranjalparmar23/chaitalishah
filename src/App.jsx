@@ -3,7 +3,6 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
 import Chatbot from './components/Chatbot.jsx'
-import WhatsAppFab from './components/WhatsAppFab.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Series from './pages/Series.jsx'
@@ -66,7 +65,6 @@ export default function App() {
       </main>
       <Footer />
       <Chatbot />
-      <WhatsAppFab />
     </>
   )
 }

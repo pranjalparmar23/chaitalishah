@@ -100,7 +100,7 @@ const RULES = {
     [/\b(?:location|address|venue|centre|center|city|timings?|timing)\b/, 3], [/\bwhere (?:are|is|do|can)\b/, 3], [/\bwhich city\b/, 4],
   ],
   pregnancy: [
-    [/\bpregnan\w+\b/, 4], [/\bconscious (?:creation )?hub\b|\btagmango\b/, 5], [/\bexpecting\b/, 4], [/\bgarbh\w*\b/, 4], [/\bgarbha sanskar\b/, 5], [/\bdue date\b/, 4], [/\bbaby bump\b/, 4],
+    [/\bpregnan\w+\b/, 4], [/\bconscious (?:creation )?hub\b/, 5], [/\bexpecting\b/, 4], [/\bgarbh\w*\b/, 4], [/\bgarbha sanskar\b/, 5], [/\bdue date\b/, 4], [/\bbaby bump\b/, 4],
     [/\bplanning (?:a|for a) baby\b|\bplanning to conceive\b|\btrying to conceive\b/, 4], [/\bbefore birth\b|\bwomb\b/, 4],
   ],
   programme: [

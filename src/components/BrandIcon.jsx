@@ -1,4 +1,4 @@
-import { siInstagram, siFacebook, siX, siThreads, siPinterest, siYoutube, siWhatsapp } from 'simple-icons'
+import { siInstagram, siFacebook, siX, siThreads, siPinterest, siYoutube } from 'simple-icons'
 
 // LinkedIn is no longer shipped by simple-icons, so its mark is inlined here.
 const LINKEDIN =
@@ -15,7 +15,6 @@ const PATHS = {
   threads: siThreads.path,
   pinterest: siPinterest.path,
   youtube: siYoutube.path,
-  whatsapp: siWhatsapp.path,
   linkedin: LINKEDIN,
 }
 
