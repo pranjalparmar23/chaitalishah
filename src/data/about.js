@@ -1,5 +1,3 @@
-import { HUB_URL, HUB_PRICE, HUB_TERMS } from './content.js'
-
 // About page content. The journey text is Chaittali's own wording; keep it in sync with what she approved.
 
 export const aboutIntro = {
@@ -233,11 +231,7 @@ export const future = {
       age: 'Pregnancy',
       title: 'Prepare together',
       d: 'Couples learn how emotions, sleep, movement and daily habits shape a baby’s brain before birth.',
-      status: 'live',
-      price: HUB_PRICE,
-      terms: HUB_TERMS,
-      link: HUB_URL,
-      linkLabel: 'Conscious Creation Hub',
+      status: 'building',
     },
     {
       art: 'newborn',

@@ -4,13 +4,13 @@ import Badge from '../components/Badge.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import SectionHead from '../components/SectionHead.jsx'
-import pregnancyPic from '../assets/series/1.jpg'
-import newbornPic from '../assets/zero9/1.jpg'
-import infantPic from '../assets/zero9/2.jpg'
-import classPic from '../assets/achievements/right-brainy-tots-offline.jpg'
-import skillsPic from '../assets/portrait-about.jpg'
+import pregnancyPic from '../assets/roadmap/pregnancy.jpg'
+import newbornPic from '../assets/roadmap/newborn.jpg'
+import infantPic from '../assets/roadmap/toddler.jpg'
+import classPic from '../assets/roadmap/learner.jpg'
+import skillsPic from '../assets/roadmap/skills.jpg'
 import portrait from '../assets/portrait-about.jpg'
-import { site, values, HUB_URL, HUB_PRICE, HUB_TERMS, WHATSAPP_URL, WHATSAPP_NUMBER } from '../data/content.js'
+import { site, values, WHATSAPP_URL, WHATSAPP_NUMBER } from '../data/content.js'
 import { aboutIntro, story, journey, finale, purpose, future } from '../data/about.js'
 
 // One stop on the My Journey timeline. The first paragraphs show; the rest opens with "Read more".
@@ -71,7 +71,7 @@ function Stop({ c, side }) {
   )
 }
 
-// Real photos for each stage of the roadmap (her own series covers and class photos).
+// Generic, free-to-use stock photos (Pexels licence) for each stage of the roadmap.
 const ROADMAP_PHOTOS = { pregnancy: pregnancyPic, newborn: newbornPic, toddler: infantPic, learner: classPic, skills: skillsPic }
 
 export default function About() {
@@ -192,12 +192,6 @@ export default function About() {
                   <span className="rm-age">{s.age}</span>
                   <h3>{s.title}</h3>
                   <p>{s.d}</p>
-                  {s.link && (
-                    <a className="rm-link" href={s.link} target="_blank" rel="noopener noreferrer">
-                      Join {s.linkLabel} · {s.price} →
-                    </a>
-                  )}
-                  {s.terms && <span className="rm-terms">{s.terms}</span>}
                   <span className={`rm-status ${s.status}`}>{s.status === 'live' ? 'Live today' : 'In development'}</span>
                 </div>
               </li>
@@ -245,20 +239,15 @@ export default function About() {
             <Sprig style={{ right: -30, bottom: -40, width: 220, transform: 'rotate(-10deg)' }} />
             <h2 className="t-display">Are You Pregnant?</h2>
             <p className="t-lg">
-              Conscious Creation Hub supports parents through pregnancy and the first 1,000 days of their child’s life.
+              A programme for parents through pregnancy and the first 1,000 days of their child’s life is in development. Message
+              Chaittali to hear when it opens.
             </p>
             <div className="cta">
-              <Btn kind="w" href={HUB_URL}>
-                Join Conscious Creation Hub · {HUB_PRICE}
-              </Btn>
-            </div>
-            <p className="cta-note">{HUB_TERMS}</p>
-            <p className="cta-note">
-              Questions? Message Chaittali on{' '}
-              <a className="wa-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <Btn kind="w" href={WHATSAPP_URL}>
                 WhatsApp {WHATSAPP_NUMBER}
-              </a>
-            </p>
+              </Btn>
+              <Btn kind="gw">Book a Free Clarity Call</Btn>
+            </div>
           </div>
         </div>
       </section>
