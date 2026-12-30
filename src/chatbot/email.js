@@ -4,6 +4,16 @@ export function isValidEmail(value) {
   return v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
 }
 
+// The chat asks for a phone number or an email id before anything else. Returns { kind: 'email' | 'phone', value }
+// (phone numbers are kept as typed but without spaces, dots, dashes or brackets), or null if it is neither.
+export function parseContact(value) {
+  const v = String(value).trim()
+  if (isValidEmail(v)) return { kind: 'email', value: v }
+  const digits = v.replace(/[\s().-]/g, '')
+  if (/^\+?\d{10,15}$/.test(digits) && !/^(\d)\1+$/.test(digits.replace('+', ''))) return { kind: 'phone', value: digits }
+  return null
+}
+
 // Works out what a form service's reply means. FormSubmit answers HTTP 200 even when it did NOT send the
 // message (for example "This form needs Activation"), so the body has to be read, not just the status.
 // Returns { ok: true } or { ok: false, reason: 'activation' | 'rejected' }.
