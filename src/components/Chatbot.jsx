@@ -5,7 +5,7 @@ import { CHIPS, followUps } from '../chatbot/intents.js'
 import { AGE_CHIPS } from '../chatbot/programmes.js'
 import { respond } from '../chatbot/engine.js'
 import { emailAsk, getAnswer, toText, welcome } from '../chatbot/answers.js'
-import { buildReport, isValidEmail, sendLead } from '../chatbot/email.js'
+import { buildReport, parseContact, sendLead } from '../chatbot/email.js'
 import { future } from '../data/about.js'
 import heroImg from '../assets/hero.jpg'
 
@@ -15,15 +15,15 @@ const bookLink = (label) => ({ label, href: BOOK_URL })
 const IDLE_MS = 45000
 
 // Sends Chaittali a summary and the whole conversation so far. Only when an endpoint is set, the visitor gave an
-// email and asked at least one question, and only when there is something new since the last send.
+// phone number or email and asked at least one question, and only when there is something new since the last send.
 function flushChat(log, chat, keepalive = false) {
-  if (!LEAD_ENDPOINT || !log.email || !log.events.length || chat.length === log.sent) return
+  if (!LEAD_ENDPOINT || !log.contact || !log.events.length || chat.length === log.sent) return
   const before = log.sent
   log.sent = chat.length
-  const { fields } = buildReport(log.email, log.events, chat)
+  const { fields } = buildReport(log.contact, log.events, chat)
   sendLead(
     LEAD_ENDPOINT,
-    { _subject: `Chatbot conversation: ${log.email}`, email: log.email, ...fields },
+    { _subject: `Chatbot conversation: ${log.contact}`, [log.kind === 'phone' ? 'phone' : 'email']: log.contact, ...fields },
     { keepalive },
   ).then((r) => {
     // A real failure is retried at the next send; a timeout usually means it arrived anyway.
@@ -40,7 +40,7 @@ export default function Chatbot() {
   const [stage, setStage] = useState('email') // 'email' first, then 'chat'
   const [error, setError] = useState('')
   const [suggest, setSuggest] = useState([]) // quick replies under the conversation
-  const log = useRef({ email: '', events: [], sent: 0 }) // what this visitor asked, for Chaittali's summary
+  const log = useRef({ contact: '', kind: '', events: [], sent: 0 }) // what this visitor asked, for Chaittali's summary
   const chat = useRef([]) // the whole conversation as plain text, [{who, text}]
   const mode = useRef('normal') // 'age' while waiting for the child's age
   const busy = useRef(false) // true from a question until its answer is shown: one question, one answer
@@ -132,7 +132,7 @@ export default function Chatbot() {
 
   const newChat = () => {
     flush()
-    log.current = { email: '', events: [], sent: 0 }
+    log.current = { contact: '', kind: '', events: [], sent: 0 }
     chat.current = []
     session.current += 1
     timers.current.forEach(clearTimeout)
@@ -184,57 +184,51 @@ export default function Chatbot() {
     }, 600)
   }
 
-  const submitEmail = async () => {
-    const v = draft.trim()
+  const submitContact = async () => {
+    const contact = parseContact(draft)
     if (busy.current) return
-    if (!isValidEmail(v)) {
-      setError('Please enter a valid email id, like name@example.com')
+    if (!contact) {
+      setError('Please enter a valid phone number or email id, like 98765 43210 or name@example.com')
       return
     }
+    const v = contact.value
+    const what = contact.kind === 'phone' ? 'phone number' : 'email'
     busy.current = true
     setError('')
     setDraft('')
     say('u', v)
-    if (LEAD_ENDPOINT) say('b', [{ p: ['Sending your email to Chaittali. This can take up to half a minute…'] }])
+    if (LEAD_ENDPOINT) say('b', [{ p: [`Sending your ${what} to Chaittali. This can take up to half a minute…`] }])
     setTyping(true)
     const s = session.current
     const result = await sendLead(LEAD_ENDPOINT, {
-      _subject: 'Chatbot: new visitor email',
-      email: v,
-      message: `${v} opened the chatbot and shared their email.`,
+      _subject: `Chatbot: new visitor ${what}`,
+      [contact.kind]: v,
+      message: `${v} opened the chatbot and shared their ${what}.`,
     })
     if (s !== session.current) return
     setTyping(false)
     busy.current = false
     // A timeout means no answer in time, not that sending failed: the message is usually delivered anyway.
-    if (result.ok || result.reason === 'timeout') log.current = { email: v, events: [], sent: 0 }
+    if (result.ok || result.reason === 'timeout') log.current = { contact: v, kind: contact.kind, events: [], sent: 0 }
     if (!LEAD_ENDPOINT) goToChat([{ p: ['Thanks!'] }])
-    else if (result.ok) goToChat([{ p: ['Thank you, Chaittali will connect with you by email.'] }])
+    else if (result.ok) goToChat([{ p: ['Thank you, Chaittali will get in touch with you.'] }])
     else if (result.reason === 'timeout') {
       goToChat(
-        [{ p: ['I’ve sent your email to Chaittali, but the confirmation is taking longer than usual. If you don’t hear back, you can ', bookLink('book a call with her'), ' anytime.'] }],
+        [{ p: ['I’ve sent your details to Chaittali, but the confirmation is taking longer than usual. If you don’t hear back, you can ', bookLink('book a call with her'), ' anytime.'] }],
         'In the meantime,',
       )
     } else {
       goToChat(
-        [{ p: ['I couldn’t pass your email to Chaittali just now. You can still ', bookLink('book a call with her'), ' anytime.'] }],
+        [{ p: ['I couldn’t pass your details to Chaittali just now. You can still ', bookLink('book a call with her'), ' anytime.'] }],
         'In the meantime,',
       )
     }
   }
 
-  const skipEmail = () => {
-    if (busy.current) return
-    setError('')
-    setDraft('')
-    say('u', 'Skip for now')
-    goToChat([{ p: [LEAD_ENDPOINT ? 'No problem, nothing is shared.' : 'No problem.'] }], 'Happy to help!')
-  }
-
   const submit = (e) => {
     e.preventDefault()
     if (stage === 'email') {
-      submitEmail()
+      submitContact()
       return
     }
     const v = draft
@@ -301,11 +295,6 @@ export default function Chatbot() {
           )}
         </div>
         <div className="cb-chips">
-          {open && stage === 'email' && (
-            <button type="button" onClick={skipEmail}>
-              Skip for now
-            </button>
-          )}
           {open &&
             stage === 'chat' &&
             suggest.map((c) => (
@@ -319,13 +308,14 @@ export default function Chatbot() {
             {error}
           </div>
         )}
-        <form className="cb-form" autoComplete={stage === 'email' ? 'email' : 'off'} noValidate onSubmit={submit}>
+        <form className="cb-form" autoComplete={stage === 'email' ? 'on' : 'off'} noValidate onSubmit={submit}>
           <input
             ref={inputRef}
-            type={stage === 'email' ? 'email' : 'text'}
-            inputMode={stage === 'email' ? 'email' : 'text'}
-            placeholder={stage === 'email' ? 'Your email id…' : 'Type your question…'}
-            aria-label={stage === 'email' ? 'Your email id' : 'Your question'}
+            type="text"
+            inputMode="text"
+            autoComplete={stage === 'email' ? 'email' : 'off'}
+            placeholder={stage === 'email' ? 'Phone number or email id…' : 'Type your question…'}
+            aria-label={stage === 'email' ? 'Your phone number or email id' : 'Your question'}
             maxLength={stage === 'email' ? 254 : 200}
             value={draft}
             onChange={(e) => {

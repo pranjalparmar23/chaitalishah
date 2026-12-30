@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { buildReport, interpretReply, isValidEmail, sendLead } from './email.js'
+import { buildReport, interpretReply, isValidEmail, parseContact, sendLead } from './email.js'
+import { emailAsk, toText } from './answers.js'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -12,6 +13,25 @@ describe('chat email step', () => {
   it('rejects things that are not an email', () => {
     for (const bad of ['', 'hello', 'a@b', 'a@b.c', '@x.com', 'a b@x.com', 'a@@x.com']) {
       expect(isValidEmail(bad)).toBe(false)
+    }
+  })
+
+  it('the chat asks for a phone number or an email and offers no way to skip', () => {
+    const text = toText(emailAsk(true))
+    expect(text).toMatch(/phone number or email/i)
+    expect(text).not.toMatch(/skip/i)
+  })
+
+  it('takes an email or a phone number as the way to reach the visitor', () => {
+    expect(parseContact(' Mom@Example.com ')).toEqual({ kind: 'email', value: 'Mom@Example.com' })
+    expect(parseContact('98765 43210')).toEqual({ kind: 'phone', value: '9876543210' })
+    expect(parseContact('+91 79779-43995')).toEqual({ kind: 'phone', value: '+917977943995' })
+    expect(parseContact('(022) 2345 6789')).toEqual({ kind: 'phone', value: '02223456789' })
+  })
+
+  it('rejects anything that is neither', () => {
+    for (const bad of ['', 'hello', '12345', '1234567890123456', '0000000000', '98765abc43', 'a@b', '+', '987-65']) {
+      expect(parseContact(bad), bad).toBe(null)
     }
   })
 
