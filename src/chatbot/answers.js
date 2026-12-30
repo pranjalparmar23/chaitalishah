@@ -154,7 +154,7 @@ export const ANSWERS = {
   formats: () => [
     {
       p: [
-        'Chaittali has trained 350 to 400 children in offline classes and more than 1,000 children online. Her Early Brain Development programme (birth to 3 years) is a digital school for parents, so you can follow it from home. I don’t have class locations or timings here, so the free call is the best place to ask. ',
+        'Chaittali has trained more than 1,000 children in total. 350 to 400 of them learned offline, in person, and the rest learned online. Her Early Brain Development programme (birth to 3 years) is a digital school for parents, so you can follow it from home. I don’t have class locations or timings here, so the free call is the best place to ask. ',
         book('Book it here →'),
       ],
     },
@@ -228,10 +228,12 @@ export const emailAsk = (collects) => [
   {
     p: [
       'Hi, I’m the Brainy Tots assistant 🌿',
-      collects ? ' May I have your email id? Chaittali can then connect with you by email.' : ' May I have your email id? Then you can ask me anything below.',
+      collects
+        ? ' May I have your phone number or email id? Chaittali can then get in touch with you.'
+        : ' May I have your phone number or email id? Then you can ask me anything below.',
     ],
   },
-  ...(collects ? [{ small: ['Your email and what you ask here are shared with Chaittali.'] }] : []),
+  ...(collects ? [{ small: ['Your phone number or email and what you ask here are shared with Chaittali.'] }] : []),
 ]
 
 export const welcome = (lead = '') => [

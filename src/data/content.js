@@ -3,7 +3,7 @@
 
 import bs1 from '../assets/brain/1.jpg'
 import wmcImg from '../assets/achievements/world-memory-championship.jpg'
-import msfiImg from '../assets/achievements/msfi-award.jpg'
+import msfiImg from '../assets/achievements/msfi-certificate.jpg'
 import garbhImg from '../assets/achievements/garbh-sanskar.jpg'
 import phonicsImg from '../assets/achievements/phonics-certificate.jpg'
 import nmcImg from '../assets/achievements/national-memory-championship.jpg'
@@ -94,11 +94,11 @@ export const achievementFeatures=[
  {id:'carnival',img:carnivalImg,ratio:'3 / 2',wide:true,kick:'My biggest offline event',t:'Brain Carnival',d:'A community event for Nagher Samaj, presented by Team Nagher with Right Brainy Tots, where children learn by playing and experimenting.',y:'Community',cap:'Brain Carnival · Nagher Utsav'},
  {id:'wmc',img:wmcImg,ratio:'3 / 4',kick:'On the world stage',t:'Official Arbiter, World Memory Championship (2023–2025)',d:'Served as an official arbiter at the world-level championship. Pictured on stage at the 2025 edition, 7 to 9 November 2025.',y:'2023–25',cap:'World Memory Championship 2025'},
  {id:'nmc',img:nmcImg,ratio:'9 / 14',kick:'On the national stage',t:'Official Arbiter, National Memory Championship (2024–2026)',d:'Served as an official arbiter at the national championship. Pictured at the Indian National Memory Championship 2026, 28 and 29 November 2026.',y:'2024–26',cap:'Indian National Memory Championship 2026'},
- {id:'msfi',img:msfiImg,ratio:'9 / 10',kick:'National recognition',t:'Executive Member, Memory Sports Federation of India',d:'Listed among the Executive Members of the national memory sports body. Pictured with a Certificate of Recognition and an Excellence Award from the World Memory Championship 2025.',y:'Executive Member',cap:'Certificate and Excellence Award',link:['See my profile on msf-india.org','https://www.msf-india.org/team-3']},
+ {id:'msfi',img:msfiImg,ratio:'1074 / 834',kick:'National recognition',t:'Executive Member, Memory Sports Federation of India',d:'Appointed an Executive Member of the national memory sports body, in recognition of commitment to excellence, leadership skills and dedication to its mission. Certificate of Appointment dated 26 November 2023, Navi Mumbai.',y:'Executive Member',cap:'Certificate of Appointment, MSFI',link:['See my profile on msf-india.org','https://www.msf-india.org/team-3']},
  {id:'garbh',img:garbhImg,ratio:'1600 / 1131',kick:'Certified',t:'Certified Garbha Sanskar Trainer',d:'Educational programs for parents of 0 to 3 year olds, doable from home. Completed a 10-day Garbhsanskar Trainer Workshop organised by Vedicvibe LLP.',y:'0–3 yrs',cap:'Certificate of Completion'},
  {id:'phonics',img:phonicsImg,ratio:'860 / 613',kick:'Certified',t:'Phonics Training Program, ClassMonitor',d:'Successfully completed ClassMonitor’s Phonics Training Program, a Certificate of Completion awarded in February 2024.',y:'Feb 2024',cap:'Certificate of Completion'},
- {id:'rbt-off',img:rbtOffImg,ratio:'5 / 4',kick:'Right Brainy Tots®',t:'Offline classes',d:'Hands-on brain development classes held in person. Between 350 and 400 children have been trained offline.',y:'350–400',cap:'Right Brainy Tots®, offline'},
- {id:'rbt-on',img:rbtOnImg,ratio:'905 / 425',kick:'Right Brainy Tots®',t:'Online classes',d:'Live online sessions that reach families wherever they are. More than 1,000 children have been trained online.',y:'1,000+',cap:'Right Brainy Tots®, online'},
+ {id:'rbt-off',img:rbtOffImg,ratio:'5 / 4',kick:'Right Brainy Tots®',t:'Offline classes',d:'Hands-on brain development classes held in person. 350 to 400 of our 1,000+ children were trained offline.',y:'350–400 of 1,000+',cap:'Right Brainy Tots®, offline'},
+ {id:'rbt-on',img:rbtOnImg,ratio:'905 / 425',kick:'Right Brainy Tots®',t:'Online classes',d:'Live online sessions that reach families wherever they are. The rest of our 1,000+ children were trained online.',y:'The rest of 1,000+',cap:'Right Brainy Tots®, online'},
  {id:'mba',art:'mba',ratio:'4 / 3',kick:'Education',t:'MBA in Human Resources',d:'Completed in 2015. Chose passion over a conventional corporate career to nurture the next generation.',y:'2015',cap:'MBA in Human Resources'}];
 export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478'],['email','Email','mailto:'+CONTACT_EMAIL]];
 export const associations=[
@@ -108,7 +108,6 @@ export const associations=[
  {name:'Right Brainy Tots®',logo:'rbt'},
  {name:'Brain Carnival',logo:'brainCarnival'},
  {name:'Sanatan Sanskar',logo:'sanatanSanskar'}];
-export const covers=[['#d9ddcf','#626c54','#323a2b'],['#c8ccbe','#59654f','#2a3124'],['#b6beaf','#6b7560','#323a2b'],['#e6e9de','#838b74','#46503d'],['#c8ccbe','#46503d','#2a3124']];
 export const nodeColors=['#323a2b','#3d4734','#46503d','#59654f','#626c54','#6b7560','#737d66'];
 export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Terms','https://calendly.com/terms']]; // bookings are handled by Calendly
 
