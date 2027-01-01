@@ -39,7 +39,7 @@ export default function Home() {
             </div>
             <div className="ring">
               <svg className="orbit" viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="43" fill="none" stroke="#46503d" strokeOpacity=".4" strokeDasharray="1.2 2.4" />
+                <circle cx="50" cy="50" r="43" fill="none" stroke="#5a2a48" strokeOpacity=".4" strokeDasharray="1.2 2.4" />
               </svg>
               {site.pillars.map((p, i) => (
                 <span
@@ -57,7 +57,7 @@ export default function Home() {
                 </span>
               ))}
               <div className="ph">
-                <img src={heroImg} alt="Chaittali Shahh, founder of Right Brainy Tots" width="760" height="760" />
+                <img src={heroImg} alt="Chaittali Shahh, founder of Right Brainy Tots" width="1000" height="1000" />
               </div>
             </div>
           </div>

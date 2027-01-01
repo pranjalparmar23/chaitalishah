@@ -108,7 +108,7 @@ export const associations=[
  {name:'Right Brainy Tots®',logo:'rbt'},
  {name:'Brain Carnival',logo:'brainCarnival'},
  {name:'Sanatan Sanskar',logo:'sanatanSanskar'}];
-export const nodeColors=['#323a2b','#3d4734','#46503d','#59654f','#626c54','#6b7560','#737d66'];
+export const nodeColors=['var(--n1)','var(--n2)','var(--n3)','var(--n4)','var(--n5)','var(--n6)','var(--n7)'];
 export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Terms','https://calendly.com/terms']]; // bookings are handled by Calendly
 
 // Instagram "Pregnancy Series": 7 videos in series order (the first is the main video of the series).
