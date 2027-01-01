@@ -611,3 +611,16 @@ button{font:inherit;color:inherit}
 .about-page .about-hero{padding-bottom:clamp(36px,5vw,64px)}
 .about-page .shead{margin-bottom:clamp(20px,3vw,34px)}
 .about-page .tl{margin-top:20px;gap:20px}
+
+/* Conscious Creation Hub feature on Home */
+.hubcard{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:clamp(20px,4vw,48px);align-items:center;background:var(--paper);border:1px solid rgba(var(--o800-rgb),.18);border-radius:28px;padding:clamp(18px,3vw,34px);box-shadow:var(--shadow)}
+.hub-logo{border-radius:22px;overflow:hidden;background:#faf8f2;aspect-ratio:1;display:grid;place-items:center}
+.hub-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.hub-tag{display:inline-block;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--o900);background:var(--s200);border-radius:99px;padding:6px 12px}
+.hub-body .t-display{margin-top:12px}
+.hub-line{font:italic 600 1.25rem/1.35 var(--fd);color:var(--o700);margin-top:8px}
+.hub-body p{max-width:520px}
+.hub-body p:not(.hub-line):not(.hub-note){margin-top:12px}
+.hub-body .cta{margin-top:20px}
+.hub-note{font-size:.9rem;margin-top:12px;color:var(--ink-2)}
+@media (max-width:720px){.hubcard{grid-template-columns:1fr}.hub-logo{max-width:300px;margin:0 auto;width:100%}}

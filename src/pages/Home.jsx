@@ -9,7 +9,8 @@ import FeaturedIn from '../components/FeaturedIn.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import ViewAll from '../components/ViewAll.jsx'
 import heroImg from '../assets/hero.jpg'
-import { site, pregnancySeries, parentReviews, nodeColors, INSTAGRAM_REELS_URL } from '../data/content.js'
+import hubLogo from '../assets/logos/conscious-creation-hub.jpg'
+import { site, pregnancySeries, parentReviews, nodeColors, INSTAGRAM_REELS_URL, HUB_URL, HUB_PRICE, HUB_TERMS } from '../data/content.js'
 
 const angle = (i) => ((-90 + (i * 360) / 7) * Math.PI) / 180
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
@@ -120,6 +121,28 @@ export default function Home() {
           </div>
           <div className="cta" style={{ justifyContent: 'center' }}>
             <Btn href={INSTAGRAM_REELS_URL}>Watch all videos on Instagram</Btn>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec hub-sec" id="conscious-creation-hub">
+        <div className="wrap">
+          <div className="hubcard">
+            <div className="hub-logo">
+              <img src={hubLogo} alt="Conscious Creation Hub logo: a watercolour brain with a baby and a growing plant" width="704" height="677" loading="lazy" />
+            </div>
+            <div className="hub-body">
+              <span className="hub-tag">For expecting and new parents</span>
+              <h2 className="t-display">Conscious Creation Hub</h2>
+              <p className="hub-line">Nurture with awareness, raise with love.</p>
+              <p>
+                Conscious Creation Hub supports parents through pregnancy and the first 1,000 days of their child’s life.
+              </p>
+              <div className="cta">
+                <Btn href={HUB_URL}>Join Conscious Creation Hub · {HUB_PRICE}</Btn>
+              </div>
+              <p className="hub-note">{HUB_TERMS}</p>
+            </div>
           </div>
         </div>
       </section>
