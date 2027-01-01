@@ -6,8 +6,9 @@ import brainCarnival from '../assets/logos/brain-carnival.jpg'
 import sanatanSanskar from '../assets/logos/sanatan-sanskar.jpg'
 import worldMemory from '../assets/logos/world-memory.jpg'
 import nationalMemory from '../assets/logos/national-memory.png'
+import hub from '../assets/logos/conscious-creation-hub.jpg'
 
-const LOGOS = { msfi, rbt, brainCarnival, sanatanSanskar, worldMemory, nationalMemory }
+const LOGOS = { msfi, rbt, brainCarnival, sanatanSanskar, worldMemory, nationalMemory, hub }
 
 function Item({ item, hidden }) {
   const src = item.logo ? LOGOS[item.logo] : null
