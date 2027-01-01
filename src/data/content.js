@@ -107,7 +107,8 @@ export const associations=[
  {name:'National Memory Championship',logo:'nationalMemory',big:true}, // 2026 year cropped out of the logo
  {name:'Right Brainy Tots®',logo:'rbt'},
  {name:'Brain Carnival',logo:'brainCarnival'},
- {name:'Sanatan Sanskar',logo:'sanatanSanskar'}];
+ {name:'Sanatan Sanskar',logo:'sanatanSanskar'},
+ {name:'Conscious Creation Hub',logo:'hub',big:true}];
 export const nodeColors=['var(--n1)','var(--n2)','var(--n3)','var(--n4)','var(--n5)','var(--n6)','var(--n7)'];
 export const legalLinks=[['Privacy Policy','https://calendly.com/privacy'],['Terms','https://calendly.com/terms']]; // bookings are handled by Calendly
 
