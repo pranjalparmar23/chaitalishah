@@ -9,6 +9,8 @@ import Series from './pages/Series.jsx'
 import Video from './pages/Video.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Reviews from './pages/Reviews.jsx'
+import Blog from './pages/Blog.jsx'
+import BlogPost from './pages/BlogPost.jsx'
 import Legal from './pages/Legal.jsx'
 import { applyMeta, metaForPath } from './lib/meta.js'
 
@@ -73,6 +75,8 @@ export default function App() {
           <Route path="/series/:sid/:n" element={<Video />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/reviews" element={<Reviews />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/privacy" element={<Legal doc="privacy" />} />
           <Route path="/terms" element={<Legal doc="terms" />} />
           <Route path="*" element={<Navigate to="/" replace />} />

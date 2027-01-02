@@ -16,6 +16,11 @@ const CTA_VARIANTS = {
     text: 'Chaittali has trained 1,000+ children, offline and online. Book a free 30-minute call to find the programme that fits your child’s age.',
     buttons: ['call', { to: '/series', label: 'Watch the series' }, 'whatsapp'],
   },
+  blog: {
+    title: 'Curious about your child’s brain development?',
+    text: 'Chaittali shares simple daily activities for every age. Watch her video series, or book a free 30-minute call.',
+    buttons: ['call', { to: '/series', label: 'Watch the series' }, 'whatsapp'],
+  },
   reviews: {
     title: 'Have a question before you start?',
     text: 'Ask Chaittali anything about ages, formats or where to begin. Message her on WhatsApp or book a free 30-minute call.',
