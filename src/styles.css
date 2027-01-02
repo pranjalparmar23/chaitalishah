@@ -1668,4 +1668,4 @@ html[data-theme="dark"] .brand-btn{margin-top:auto;align-self:flex-start}
 html[data-theme="dark"] .brand-art{position:absolute;inset:0;display:flex;align-items:flex-end;padding:22px 20px 26px;overflow:hidden;background:linear-gradient(160deg,var(--s200),var(--s300) 55%,var(--s400));color:var(--o800)}
 html[data-theme="dark"] .brand-art svg{position:absolute;opacity:.35;color:var(--o600)}
 html[data-theme="dark"] .brand-art span{position:relative;font:600 clamp(1.5rem,2.6vw,2rem)/1.15 var(--fd);color:var(--o900);max-width:12ch}
-html[data-theme="dark"] .bcrumb{display:inline-block;margin-bottom:14px;font-weight:800;font-size:.9rem;color:var(--o700);border-bottom:2px solid var(--s400);padding-bottom:2px}
+html[data-theme="dark"] .bcrumb{display:inline-block;margin-bottom:14px;font-weight:800;font-size:.9rem;color:#fafaeb;border-bottom:2px solid rgba(250,250,235,.55);padding-bottom:2px}
