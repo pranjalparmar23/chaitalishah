@@ -39,7 +39,7 @@ export default function Home() {
             </div>
             <div className="ring">
               <svg className="orbit" viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="43" fill="none" stroke="#5a2a48" strokeOpacity=".4" strokeDasharray="1.2 2.4" />
+                <circle cx="50" cy="50" r="43" fill="none" stroke="#55924c" strokeOpacity=".7" strokeDasharray="1.2 2.4" />
               </svg>
               {site.pillars.map((p, i) => (
                 <span
