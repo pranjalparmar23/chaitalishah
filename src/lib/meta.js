@@ -3,6 +3,7 @@
 // to write a real HTML file (with the same tags) for every address, so search engines see them without running JavaScript.
 import { SITE_URL, SITE_NAME, TITLE_SUFFIX, OG_IMAGE, OG_IMAGE_ALT, BASE_KEYWORDS, PAGES, clip, canonicalFor } from '../data/seo.js'
 import { seriesList } from '../data/series.js'
+import { blogPosts } from '../data/blog.js'
 import { socials, CONTACT_EMAIL, WHATSAPP_NUMBER } from '../data/content.js'
 
 const normalise = (path) => {
@@ -87,7 +88,8 @@ function pageNode(type, canonical, title, description) {
 }
 
 export function allRoutes() {
-  const routes = ['/', '/about', '/series', '/achievements', '/reviews', '/privacy', '/terms']
+  const routes = ['/', '/about', '/series', '/achievements', '/reviews', '/blog', '/privacy', '/terms']
+  for (const b of blogPosts) routes.push(`/blog/${b.slug}`)
   for (const s of seriesList) {
     routes.push(`/series/${s.id}`)
     for (const v of s.videos) routes.push(`/series/${s.id}/${v.n}`)
@@ -120,18 +122,30 @@ export function metaForPath(rawPath) {
       keywords = [video.t, ...(video.tags || []), series.short]
       crumbs = [['Series', '/series'], [series.short, `/series/${series.id}`], [video.t, path]]
     } else known = false
+  } else if (parts[0] === 'blog' && parts[1]) {
+    const post = blogPosts.find((b) => b.slug === parts[1])
+    if (post && parts.length === 2) {
+      title = `${clip(post.title, 50)} | ${SITE_NAME}`
+      h1 = post.title
+      description = post.metaDescription || clip(`${post.excerpt} A blog post by Chaittali Shahh.`)
+      keywords = [post.tag, 'Chaittali Shahh blog']
+      crumbs = [['Blog', '/blog'], [clip(post.title, 50), path]]
+      pageType = post.kind === 'feature' ? 'WebPage' : 'BlogPosting'
+    } else known = false
   } else if (PAGES[path]) {
     ;({ title, description, h1, keywords } = PAGES[path])
     crumbs = PAGES[path].breadcrumb ? [[PAGES[path].breadcrumb, path]] : []
     if (path === '/about') pageType = 'AboutPage'
-    if (path === '/series' || path === '/reviews') pageType = 'CollectionPage'
+    if (path === '/series' || path === '/reviews' || path === '/blog') pageType = 'CollectionPage'
   } else known = false
 
   if (!known) return { ...metaForPath('/'), known: false }
 
   const canonical = canonicalFor(path)
   const graph = baseGraph()
-  graph.push(pageNode(pageType, canonical, title, description))
+  const node = pageNode(pageType, canonical, title, description)
+  if (pageType === 'BlogPosting') Object.assign(node, { headline: h1, author: { '@id': PERSON_ID } })
+  graph.push(node)
   if (crumbs.length) graph.push(breadcrumb([['Home', '/'], ...crumbs]))
 
   return {
