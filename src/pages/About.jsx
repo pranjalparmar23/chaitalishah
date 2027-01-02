@@ -108,7 +108,7 @@ export default function About() {
               </div>
             </div>
             <div className="arch">
-              <img src={portrait} alt="Portrait of Chaittali Shahh" width="964" height="1120" />
+              <img src={portrait} alt="Portrait of Chaittali Shahh" width="900" height="1200" />
             </div>
           </div>
         </div>
