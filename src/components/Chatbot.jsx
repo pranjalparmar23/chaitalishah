@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Blocks } from './ChatAnswers.jsx'
-import { LEAD_ENDPOINT, BOOK_URL } from '../data/content.js'
+import { LEAD_ENDPOINT, FORM_ACCESS, BOOK_URL } from '../data/content.js'
 import { CHIPS, followUps } from '../chatbot/intents.js'
 import { AGE_CHIPS } from '../chatbot/programmes.js'
 import { respond } from '../chatbot/engine.js'
@@ -23,7 +23,7 @@ function flushChat(log, chat, keepalive = false) {
   const { fields } = buildReport(log.contact, log.events, chat)
   sendLead(
     LEAD_ENDPOINT,
-    { _subject: `Chatbot conversation: ${log.contact}`, [log.kind === 'phone' ? 'phone' : 'email']: log.contact, ...fields },
+    { ...FORM_ACCESS, subject: `Chatbot conversation: ${log.contact}`, from_name: 'chaittalishahh.com chatbot', [log.kind === 'phone' ? 'phone' : 'email']: log.contact, ...fields },
     { keepalive },
   ).then((r) => {
     // A real failure is retried at the next send; a timeout usually means it arrived anyway.
@@ -201,7 +201,9 @@ export default function Chatbot() {
     setTyping(true)
     const s = session.current
     const result = await sendLead(LEAD_ENDPOINT, {
-      _subject: `Chatbot: new visitor ${what}`,
+      ...FORM_ACCESS,
+      subject: `Chatbot: new visitor ${what}`,
+      from_name: 'chaittalishahh.com chatbot',
       [contact.kind]: v,
       message: `${v} opened the chatbot and shared their ${what}.`,
     })
