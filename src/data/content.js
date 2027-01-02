@@ -39,10 +39,6 @@ import ps5 from '../assets/series/5.jpg'
 import ps6 from '../assets/series/6.jpg'
 import ps7 from '../assets/series/7.jpg'
 
-// Where the chatbot sends a visitor's email and a short summary of their chat (a form-service URL that
-// forwards to Chaittali's inbox). FormSubmit needs a one-time activation: the first message makes it email
-// CONTACT_EMAIL a confirmation link. Can be overridden at build time with VITE_LEAD_ENDPOINT.
-// Empty = nothing is sent or stored anywhere; the chatbot then asks without promising a follow-up.
 // Conscious Creation Hub (pregnancy and the first 1,000 days): live, paid course; checkout on TagMango.
 export const HUB_URL='https://tagmango.com/web/checkout/69e380752d052ab848e9e930'
 export const HUB_PRICE='₹999'
@@ -50,12 +46,16 @@ export const HUB_TERMS='One-time payment, 9 months of access from the date of pa
 export const CONTACT_EMAIL='chaitalishah200@gmail.com'
 export const WHATSAPP_URL='https://wa.me/917977943995'
 export const WHATSAPP_NUMBER='+91 79779 43995'
-// Where the Reviews-page contact form sends parents' details (FormSubmit emails them to FORM_RECIPIENT).
-// FORM_RECIPIENT is the one place to change the inbox; FormSubmit then emails that address a one-time
-// activation link on the first submission. Can be overridden at build time with VITE_CONTACT_FORM_ENDPOINT.
-export const FORM_RECIPIENT='chaitalishah200@gmail.com'
-export const CONTACT_FORM_ENDPOINT=import.meta.env.VITE_CONTACT_FORM_ENDPOINT||`https://formsubmit.co/ajax/${FORM_RECIPIENT}`
-export const LEAD_ENDPOINT=import.meta.env.VITE_LEAD_ENDPOINT||`https://formsubmit.co/ajax/${CONTACT_EMAIL}`
+// The contact form on the Reviews page and the chatbot both send enquiries through Web3Forms, which emails them to
+// Chaittali's inbox (the address the access key was created with: chaitalishah200@gmail.com) and keeps a copy in its
+// dashboard. WEB3FORMS_KEY is Chaittali's free access key from web3forms.com. It is public by design (the service
+// documents that it may sit in page code), so it is safe to keep here. It can be overridden at build time with
+// VITE_WEB3FORMS_KEY. If the key is empty, nothing is sent anywhere: the form then shows that it could not send, and the chatbot
+// asks its questions without promising a follow-up.
+export const WEB3FORMS_KEY=import.meta.env.VITE_WEB3FORMS_KEY||'1158502d-ff2a-447b-b33a-eac39bfe184e'
+export const CONTACT_FORM_ENDPOINT=WEB3FORMS_KEY?'https://api.web3forms.com/submit':''
+export const LEAD_ENDPOINT=CONTACT_FORM_ENDPOINT
+export const FORM_ACCESS={access_key:WEB3FORMS_KEY} // spread into every message sent to that endpoint
 export const BOOK_URL='https://calendly.com/chaitalikothari200/30min'; // every "free 30-min call" button points here
 export const site={
  name:'Chaittali Shahh',

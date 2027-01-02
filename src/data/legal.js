@@ -16,10 +16,10 @@ export const legalDocs = {
         ]
       },
       {
-        "h": "FormSubmit",
+        "h": "Web3Forms",
         "blocks": [
           {
-            "p": "The form is sent to my email through FormSubmit (formsubmit.co), a third-party service. FormSubmit handles your entry on its own servers, which may be outside India, under its own privacy policy. I do not sell your information or use it for advertising."
+            "p": "The form and the chat are sent to my email through Web3Forms (web3forms.com), a third-party service that says it operates from India. It also records your IP address, browser details and the time you sent the form, and uses spam filters that may see your IP address and email. It stores entries in a database hosted by Amazon Web Services, which may process data in more than one region. Its own privacy policy applies. I do not sell your information or use it for advertising."
           }
         ]
       },
@@ -36,7 +36,7 @@ export const legalDocs = {
         "blocks": [
           {
             "ul": [
-              "The chat asks for your phone number or email. That and your conversation are sent to me by email through FormSubmit, so that I can reply.",
+              "The chat asks for your phone number or email. That and your conversation are sent to me by email through Web3Forms, so that I can reply.",
               "The site loads fonts from Google, so Google receives your IP address. It uses no analytics or advertising cookies.",
               "Links to WhatsApp, Instagram, YouTube and other sites lead to services with their own privacy policies.",
               "Reviews are shown with the parent's permission. They never include a child's name or photo."
@@ -48,7 +48,7 @@ export const legalDocs = {
         "h": "How long I keep your information",
         "blocks": [
           {
-            "p": "If we do not end up working together, I delete your form entry or chat conversation within 6 months."
+            "p": "If we do not end up working together, I delete your form entry or chat conversation from my email within 6 months. Web3Forms may keep its own copy for up to 3 years unless I delete it sooner. If you ask me to delete your information, I will delete it there too."
           }
         ]
       },
