@@ -8,6 +8,7 @@ import About from './pages/About.jsx'
 import Series from './pages/Series.jsx'
 import Video from './pages/Video.jsx'
 import Achievements from './pages/Achievements.jsx'
+import BrandPage from './pages/BrandPage.jsx'
 import Reviews from './pages/Reviews.jsx'
 import Blog from './pages/Blog.jsx'
 import BlogPost from './pages/BlogPost.jsx'
@@ -74,6 +75,7 @@ export default function App() {
           <Route path="/series/:sid" element={<Series />} />
           <Route path="/series/:sid/:n" element={<Video />} />
           <Route path="/achievements" element={<Achievements />} />
+          <Route path="/achievements/brands/:slug" element={<BrandPage />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />

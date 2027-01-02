@@ -39,7 +39,7 @@ export const legalDocs = {
               "The chat asks for your phone number or email. That and your conversation are sent to me by email through Web3Forms, so that I can reply.",
               "The site loads fonts from Google, so Google receives your IP address. It uses no analytics or advertising cookies.",
               "Links to WhatsApp, Instagram, YouTube and other sites lead to services with their own privacy policies.",
-              "Reviews are shown with the parent's permission. They never include a child's name or photo."
+              "Parent reviews are shown without names. You can ask me to remove a child's name or photo from this site at any time."
             ]
           }
         ]
