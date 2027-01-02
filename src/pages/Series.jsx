@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import SeriesMark from '../components/SeriesMark.jsx'
+import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
@@ -17,7 +17,7 @@ export default function Series() {
       <section className="phead">
         <Sprig style={{ right: -20, top: -20, width: 220, transform: 'rotate(200deg)' }} />
         <div className="wrap">
-          <SeriesMark align="left">Learn with me</SeriesMark>
+          <Badge icon="book">Learn With Me</Badge>
           <h1 className="t-hero sm">Watch &amp; Learn</h1>
           <p className="t-lg muted">
             Short videos on how a child’s brain grows, from the first days onwards. Pick a series, then open any video

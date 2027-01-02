@@ -1,21 +1,23 @@
 // Cover photos for the blog cards and reading pages. Photos by other people come from Unsplash (free to use under the
 // Unsplash License, no attribution required; credited here anyway). The IIDE feature uses a photo of Chaittali already on the site.
-import watercolor from '../assets/blog/right-brain-watercolor.jpg'
+import brainHalves from '../assets/blog/right-brain-paint.jpg'
+import iide from '../assets/blog/humans-of-iide.jpg'
 import rainbow from '../assets/blog/toddler-rainbow.jpg'
 import microphone from '../assets/blog/public-speaking-microphone.jpg'
 import sunrise from '../assets/blog/new-year-sunrise.jpg'
-import portrait from '../assets/portrait-about.jpg'
 
 export const blogCovers = {
   'why-is-right-brain-education-important': {
-    src: watercolor,
-    alt: 'A hand mixing green watercolour paint on a colourful palette',
-    credit: ['Fallon Michael', 'https://unsplash.com/photos/paint-palette-1yZI30karxI'],
+    src: brainHalves,
+    fit: 'contain', // show the whole picture (heart and music notes included) on any card shape
+    alt: 'A brain seen from above: the left half filled with maths, numbers and formulas, the right half bursting with colourful paint, a red heart and music notes',
+    credit: ['Tumisu', 'https://pixabay.com/illustrations/brain-left-logic-language-science-5662029/', 'on Pixabay', 'Illustration by '],
   },
   'humans-of-iide-chaitali-shah': {
-    src: portrait,
-    alt: 'Chaittali Shah smiling, with her arms folded',
-    pos: 'center 22%',
+    src: iide,
+    alt: 'Chaittali Shah in a green top, from the Humans of IIDE post',
+    tagTop: true, // the tag sits top right so it does not cover her name on the photo
+    credit: ['Photo: IIDE (@iideonline)', 'https://www.instagram.com/p/Cj72DovyPWv/', 'on Instagram'],
   },
   'activities-for-toddlers-concentration-and-patience': {
     src: rainbow,
