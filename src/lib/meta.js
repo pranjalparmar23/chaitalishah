@@ -87,7 +87,7 @@ function pageNode(type, canonical, title, description) {
 }
 
 export function allRoutes() {
-  const routes = ['/', '/about', '/series', '/achievements', '/reviews']
+  const routes = ['/', '/about', '/series', '/achievements', '/reviews', '/privacy', '/terms']
   for (const s of seriesList) {
     routes.push(`/series/${s.id}`)
     for (const v of s.videos) routes.push(`/series/${s.id}/${v.n}`)

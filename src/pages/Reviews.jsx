@@ -1,7 +1,7 @@
 import Badge from '../components/Badge.jsx'
 import Sprig from '../components/Sprig.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
-import CtaBand from '../components/CtaBand.jsx'
+import ContactForm from '../components/ContactForm.jsx'
 import { moreReviews } from '../data/content.js'
 
 export default function Reviews() {
@@ -24,7 +24,7 @@ export default function Reviews() {
           </div>
         </div>
       </section>
-      <CtaBand variant="reviews" />
+      <ContactForm />
     </>
   )
 }

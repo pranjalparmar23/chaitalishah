@@ -41,7 +41,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <Link to="/">The 7 pillars</Link>
+                <Link to="/#pillars">The 7 pillars</Link>
               </li>
               <li>
                 <Link to="/series">Watch the series</Link>
@@ -51,11 +51,9 @@ export default function Footer() {
           <div>
             <h4>Legal</h4>
             <ul>
-              {legalLinks.map(([label, url]) => (
+              {legalLinks.map(([label, to]) => (
                 <li key={label}>
-                  <a href={url} target="_blank" rel="noopener noreferrer">
-                    {label}
-                  </a>
+                  <Link to={to}>{label}</Link>
                 </li>
               ))}
             </ul>

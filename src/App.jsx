@@ -9,6 +9,7 @@ import Series from './pages/Series.jsx'
 import Video from './pages/Video.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Reviews from './pages/Reviews.jsx'
+import Legal from './pages/Legal.jsx'
 import { applyMeta, metaForPath } from './lib/meta.js'
 
 function sectionOf(pathname) {
@@ -17,14 +18,27 @@ function sectionOf(pathname) {
 }
 
 export default function App() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const section = sectionOf(pathname)
   const active = section
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     applyMeta(metaForPath(pathname))
   }, [pathname])
+
+  // A link such as /#pillars scrolls to that section (after the page has drawn); any other page change starts at the top.
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0)
+      return undefined
+    }
+    const t = setTimeout(() => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (el) el.scrollIntoView()
+      else window.scrollTo(0, 0)
+    }, 60)
+    return () => clearTimeout(t)
+  }, [pathname, hash])
 
   return (
     <>
@@ -59,6 +73,8 @@ export default function App() {
           <Route path="/series/:sid/:n" element={<Video />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/reviews" element={<Reviews />} />
+          <Route path="/privacy" element={<Legal doc="privacy" />} />
+          <Route path="/terms" element={<Legal doc="terms" />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
