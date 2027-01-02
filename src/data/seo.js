@@ -58,6 +58,14 @@ export const PAGES = {
     keywords: ['Right Brainy Tots reviews', 'parent reviews', 'brain development classes reviews'],
     breadcrumb: 'Reviews',
   },
+  '/blog': {
+    title: `Blog | ${TITLE_SUFFIX}`,
+    h1: 'Chaittali’s blog',
+    description:
+      'Blog posts by Chaittali Shahh (Chaitali Shah): right brain education, personal growth, travel and more, each linked to its original on Blogspot.',
+    keywords: ['Chaittali Shahh blog', 'right brain education blog', 'Chaitali Shah blog'],
+    breadcrumb: 'Blog',
+  },
   '/privacy': {
     title: `Privacy Policy | ${TITLE_SUFFIX}`,
     h1: 'Privacy Policy',
