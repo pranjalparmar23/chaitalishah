@@ -7,7 +7,7 @@ import { respond } from '../chatbot/engine.js'
 import { emailAsk, getAnswer, toText, welcome } from '../chatbot/answers.js'
 import { buildReport, parseContact, sendLead } from '../chatbot/email.js'
 import { future } from '../data/about.js'
-import heroImg from '../assets/hero.jpg'
+import avatarImg from '../assets/avatar.jpg'
 
 const bookLink = (label) => ({ label, href: BOOK_URL })
 
@@ -259,7 +259,7 @@ export default function Chatbot() {
         aria-hidden={!open}
       >
         <div className="cb-head">
-          <img src={heroImg} alt="" />
+          <img src={avatarImg} alt="" />
           <div>
             <b>Brainy Tots Assistant</b>
             <small>Here to help, 24/7</small>
