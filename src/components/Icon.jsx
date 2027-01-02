@@ -45,6 +45,13 @@ const PATHS = {
       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
     </>
   ),
+  pillars: (
+    <>
+      <path d="M3 21h18" />
+      <path d="M4 9h16L12 3 4 9z" />
+      <path d="M6.5 12v6M10 12v6M14 12v6M17.5 12v6" />
+    </>
+  ),
   clock: (
     <>
       <circle cx="12" cy="12" r="10" />

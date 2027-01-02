@@ -2,6 +2,7 @@ import Sprig from '../components/Sprig.jsx'
 import Btn from '../components/Btn.jsx'
 import Icon from '../components/Icon.jsx'
 import Stats from '../components/Stats.jsx'
+import { pillarPhotos } from '../data/pillarPhotos.js'
 import SectionHead from '../components/SectionHead.jsx'
 import PregnancyCard from '../components/PregnancyCard.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
@@ -101,17 +102,18 @@ export default function Home() {
         <div className="wrap">
           <SectionHead
             badge="The framework"
-            plain
+            icon="pillars"
             title="The 7 Pillars"
             sub="Every activity Chaittali shares is built on seven pillars that cover the whole child. The 15-minute daily ritual moves through all seven across a 7-day plan, so nothing gets missed."
           />
           <ol className="pcols">
             {site.pillars.map((p, i) => (
               <li key={p} className="pcol">
-                <span className="pcol-cap">
-                  <b>{i + 1}</b>
-                </span>
+                <span className="pcol-cap" />
                 <div className="pcol-body">
+                  <div className="pcol-photo">
+                    <img src={pillarPhotos[i].src} alt={pillarPhotos[i].alt} loading="lazy" decoding="async" style={{ objectPosition: pillarPhotos[i].pos }} />
+                  </div>
                   <h3>{p}</h3>
                   <p>{site.pillarNotes[i]}</p>
                 </div>
@@ -122,11 +124,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec" style={{ paddingTop: 0 }}>
+      <section className="sec">
         <div className="wrap">
           <SectionHead
-            badge="Learn with me"
-            plain
+            badge="Learn With Me"
+            icon="book"
             title="The Pregnancy Series"
             sub="7 videos on how a mother’s habits shape her baby’s brain"
           />
