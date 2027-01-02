@@ -58,6 +58,20 @@ export const PAGES = {
     keywords: ['Right Brainy Tots reviews', 'parent reviews', 'brain development classes reviews'],
     breadcrumb: 'Reviews',
   },
+  '/privacy': {
+    title: `Privacy Policy | ${TITLE_SUFFIX}`,
+    h1: 'Privacy Policy',
+    description: 'How chaittalishahh.com, the personal website of Chaittali Shah, uses the details you share through its contact form.',
+    keywords: ['privacy policy'],
+    breadcrumb: 'Privacy Policy',
+  },
+  '/terms': {
+    title: `Terms of Use | ${TITLE_SUFFIX}`,
+    h1: 'Terms of Use',
+    description: 'The terms for using chaittalishahh.com, the personal website of Chaittali Shah.',
+    keywords: ['terms of use'],
+    breadcrumb: 'Terms of Use',
+  },
 }
 
 // Cut text at a word boundary so descriptions stay within what search results show.
