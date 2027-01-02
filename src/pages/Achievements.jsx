@@ -3,7 +3,9 @@ import Sprig from '../components/Sprig.jsx'
 import Icon from '../components/Icon.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import MbaArt from '../components/MbaArt.jsx'
-import { achievementGroups, achievementFeatures, brandCollabs } from '../data/content.js'
+import BrandCard from '../components/BrandCard.jsx'
+import { achievementGroups, achievementFeatures } from '../data/content.js'
+import { brands, brandHasPage, brandPath } from '../data/brands.js'
 
 export default function Achievements() {
   return (
@@ -52,28 +54,32 @@ export default function Achievements() {
               )
             })}
           </div>
-          <div className="brands">
+          <div className="brands" id="brands">
             <div className="brands-head">
               <span className="kick">Collaborations</span>
               <h2>Brands I have collaborated with</h2>
               <p>Workshops, events and products I have shared with families, each with the reel to see it in action.</p>
             </div>
             <div className="brands-grid">
-              {brandCollabs.map((b) => (
-                <article className="brand" key={b.id}>
-                  <figure className="brand-photo">
-                    <img src={b.img} alt={b.cap} loading="lazy" decoding="async" style={b.pos ? { objectPosition: b.pos } : undefined} />
-                    <span className="brand-kick">{b.kick}</span>
-                  </figure>
-                  <div className="brand-body">
-                    <h3>{b.name}</h3>
-                    <p>{b.d}</p>
-                    <a className="btn btn-g sm brand-btn" href={b.reel} target="_blank" rel="noopener noreferrer">
-                      View on Instagram <span className="arr">→</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
+              {brands.map((b) => {
+                const first = b.collabs.find((c) => c.img) || b.collabs[0]
+                const multi = brandHasPage(b)
+                return (
+                  <BrandCard
+                    key={b.slug}
+                    img={first.img}
+                    pos={first.pos}
+                    alt={first.alt}
+                    artText={b.name}
+                    kick={multi ? `${b.collabs.length} collaborations` : first.kick}
+                    title={b.name}
+                    text={multi ? b.blurb : first.d}
+                    to={multi ? brandPath(b) : undefined}
+                    href={multi ? undefined : first.reel}
+                    label={multi ? `View ${b.collabs.length} collaborations` : 'View on Instagram'}
+                  />
+                )
+              })}
             </div>
           </div>
           {achievementGroups.map((g) => (
