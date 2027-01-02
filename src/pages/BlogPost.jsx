@@ -75,10 +75,11 @@ export default function BlogPost() {
               <img src={cover.src} alt={cover.alt} style={cover.pos ? { objectPosition: cover.pos } : undefined} />
               {cover.credit && (
                 <figcaption>
-                  Stock photo by{' '}
+                  {cover.credit[3] ?? (cover.credit[2] ? '' : 'Stock photo by ')}
                   <a href={cover.credit[1]} target="_blank" rel="noopener noreferrer">
-                    {cover.credit[0]} on Unsplash
+                    {cover.credit[0]}
                   </a>
+                  {cover.credit[2] ? ` ${cover.credit[2]}` : ' on Unsplash'}
                 </figcaption>
               )}
             </figure>

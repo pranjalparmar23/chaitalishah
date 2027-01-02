@@ -7,7 +7,7 @@ export default function BlogArt({ post, index = 0 }) {
   const cover = blogCovers[post.slug]
   if (cover) {
     return (
-      <div className="bart has-img">
+      <div className={`bart has-img${cover.tagTop ? ' tag-top' : ''}${cover.fit === 'contain' ? ' fit-contain' : ''}`}>
         <img src={cover.src} alt="" loading="lazy" decoding="async" style={cover.pos ? { objectPosition: cover.pos } : undefined} />
         <span className="btag">{post.tag}</span>
       </div>

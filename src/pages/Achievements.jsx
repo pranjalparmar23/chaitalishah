@@ -1,4 +1,5 @@
 import Badge from '../components/Badge.jsx'
+import SectionHead from '../components/SectionHead.jsx'
 import Sprig from '../components/Sprig.jsx'
 import Icon from '../components/Icon.jsx'
 import CtaBand from '../components/CtaBand.jsx'
@@ -55,11 +56,13 @@ export default function Achievements() {
             })}
           </div>
           <div className="brands" id="brands">
-            <div className="brands-head">
-              <span className="kick">Collaborations</span>
-              <h2>Brands I have collaborated with</h2>
-              <p>Workshops, events and products I have shared with families, each with the reel to see it in action.</p>
-            </div>
+            <SectionHead
+              badge="Collaborations"
+              icon="users"
+              title="Brands I have collaborated with"
+              sub="Workshops, events and products I have shared with families, each with the reel to see it in action."
+              className="brands-head"
+            />
             <div className="brands-grid">
               {brands.map((b) => {
                 const first = b.collabs.find((c) => c.img) || b.collabs[0]
