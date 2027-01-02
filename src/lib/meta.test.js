@@ -3,13 +3,14 @@ import { allRoutes, metaForPath, renderHead } from './meta.js'
 import { SITE_URL } from '../data/seo.js'
 import { seriesList } from '../data/series.js'
 import { blogPosts } from '../data/blog.js'
+import { brandPages } from '../data/brands.js'
 
 const routes = allRoutes()
 
 describe('page titles, descriptions and addresses', () => {
   it('covers every page, series and video', () => {
     const videos = seriesList.reduce((n, s) => n + s.videos.length, 0)
-    expect(routes.length).toBe(8 + blogPosts.length + seriesList.length + videos)
+    expect(routes.length).toBe(8 + blogPosts.length + brandPages.length + seriesList.length + videos)
     expect(new Set(routes).size).toBe(routes.length)
   })
 

@@ -10,12 +10,6 @@ import nmcImg from '../assets/achievements/national-memory-championship.jpg'
 import carnivalImg from '../assets/achievements/brain-carnival.jpg'
 import rbtOffImg from '../assets/achievements/right-brainy-tots-offline.jpg'
 import rbtOnImg from '../assets/achievements/right-brainy-tots-online.jpg'
-import domsImg from '../assets/achievements/doms-world-art-day.jpg'
-import heroBooksImg from '../assets/achievements/make-me-hero-books.jpg'
-import kukdukooImg from '../assets/achievements/kukdukoo-fest.jpg'
-import marshmallowImg from '../assets/achievements/marshmallow-kids-at-play.jpg'
-import godrejImg from '../assets/achievements/godrej-laffaire.jpg'
-import troovyImg from '../assets/achievements/troovy-foods.jpg'
 import bs2 from '../assets/brain/2.jpg'
 import bs3 from '../assets/brain/3.jpg'
 import bs4 from '../assets/brain/4.jpg'
@@ -112,14 +106,6 @@ export const achievementFeatures=[
  {id:'rbt-off',img:rbtOffImg,ratio:'5 / 4',kick:'Right Brainy Tots®',t:'Offline classes',d:'Hands-on brain development classes held in person. 350 to 400 of our 1,000+ children were trained offline.',y:'350–400 of 1,000+',cap:'Right Brainy Tots®, offline'},
  {id:'rbt-on',img:rbtOnImg,ratio:'905 / 425',kick:'Right Brainy Tots®',t:'Online classes',d:'Live online sessions that reach families wherever they are. The rest of our 1,000+ children were trained online.',y:'The rest of 1,000+',cap:'Right Brainy Tots®, online'},
  {id:'mba',art:'mba',ratio:'4 / 3',kick:'Education',t:'MBA in Human Resources',d:'Completed in 2015. Chose passion over a conventional corporate career to nurture the next generation.',y:'2015',cap:'MBA in Human Resources'}];
-// Brands she has collaborated with. The picture is the cover of her own reel; the cards are not links, like the other achievements.
-export const brandCollabs=[
- {id:'doms',img:domsImg,kick:'Invited speaker',name:'DOMS',d:'Invited as a speaker for DOMS’ World Art Day celebration, a workshop at their Art Studio.',cap:'World Art Day with DOMS',reel:'https://www.instagram.com/reel/DXJoPvZDIMj/'},
- {id:'makemehero',img:heroBooksImg,kick:'Brand collaboration',name:'Make Me Hero Books',d:'A birthday gift idea: a personalised storybook that makes the child the hero of 14 professions.',cap:'The perfect birthday gift',reel:'https://www.instagram.com/reel/De_YzeUzUzy/'},
- {id:'kukdukoo',img:kukdukooImg,pos:'center top',nocap:true,kick:'Brand collaboration',name:'Kukdukoo Fest',d:'A day of play, shows, games and superhero moments at Kukdukoo Fest in Mumbai.',cap:'Kukdukoo Fest, Mumbai',reel:'https://www.instagram.com/reel/DeCrcnEzqeG/'},
- {id:'marshmallow',img:marshmallowImg,pos:'38% center',nocap:true,kick:'Brand collaboration',name:'Marshmallow Kids at Play',d:'A playdate at Marshmallow, a new play area in Chembur, with Central Mumbai Divas.',cap:'Marshmallow Kids at Play, Chembur',reel:'https://www.instagram.com/reel/C_GHIzXPsm9/'},
- {id:'godrej',img:godrejImg,pos:'center 35%',kick:'Event invite',name:'Godrej L’Affaire 2024',d:'Invited by Woodpecker Media to an evening of brands and creators in Mumbai.',cap:'Godrej L’Affaire 2024',reel:'https://www.instagram.com/reel/C5Yp3Euxfoe/'},
- {id:'troovy',img:troovyImg,pos:'center 30%',kick:'Brand collaboration',name:'Troovy Foods',d:'A kids’ tiffin made with Troovy’s natural, preservative-free and sugar-free sauces.',cap:'Troovy tiffin time',reel:'https://www.instagram.com/reel/DDMPIX3yl5y/'}]
 export const socials=[['instagram','Instagram','https://www.instagram.com/chaittali_shahh'],['facebook','Facebook','https://www.facebook.com/chaitalikothari'],['x','X','https://x.com/Chaittalishahh'],['threads','Threads','https://www.threads.com/@chaittali_shahh'],['pinterest','Pinterest','https://www.pinterest.com/chaitalishah25/'],['linkedin','LinkedIn','https://www.linkedin.com/in/chaitali-shah-b2602951/'],['youtube','YouTube','https://youtube.com/@chaitalikothari478'],['email','Email','mailto:'+CONTACT_EMAIL]];
 export const associations=[
  {name:'Memory Sports Federation of India',logo:'msfi'}, // logo from msf-india.org

@@ -4,6 +4,7 @@
 import { SITE_URL, SITE_NAME, TITLE_SUFFIX, OG_IMAGE, OG_IMAGE_ALT, BASE_KEYWORDS, PAGES, clip, canonicalFor } from '../data/seo.js'
 import { seriesList } from '../data/series.js'
 import { blogPosts } from '../data/blog.js'
+import { brandPages, brandPath } from '../data/brands.js'
 import { socials, CONTACT_EMAIL, WHATSAPP_NUMBER } from '../data/content.js'
 
 const normalise = (path) => {
@@ -90,6 +91,7 @@ function pageNode(type, canonical, title, description) {
 export function allRoutes() {
   const routes = ['/', '/about', '/series', '/achievements', '/reviews', '/blog', '/privacy', '/terms']
   for (const b of blogPosts) routes.push(`/blog/${b.slug}`)
+  for (const b of brandPages) routes.push(brandPath(b))
   for (const s of seriesList) {
     routes.push(`/series/${s.id}`)
     for (const v of s.videos) routes.push(`/series/${s.id}/${v.n}`)
@@ -131,6 +133,16 @@ export function metaForPath(rawPath) {
       keywords = [post.tag, 'Chaittali Shahh blog']
       crumbs = [['Blog', '/blog'], [clip(post.title, 50), path]]
       pageType = post.kind === 'feature' ? 'WebPage' : 'BlogPosting'
+    } else known = false
+  } else if (parts[0] === 'achievements' && parts[1] === 'brands' && parts[2]) {
+    const brand = brandPages.find((b) => b.slug === parts[2])
+    if (brand && parts.length === 3) {
+      title = `${brand.name} collaborations | ${SITE_NAME}`
+      h1 = brand.name
+      description = clip(`${brand.name}: ${brand.blurb} Brand collaborations by Chaittali Shahh.`)
+      keywords = [brand.name, `${brand.name} collaboration`]
+      crumbs = [['Achievements', '/achievements'], [brand.name, path]]
+      pageType = 'CollectionPage'
     } else known = false
   } else if (PAGES[path]) {
     ;({ title, description, h1, keywords } = PAGES[path])
