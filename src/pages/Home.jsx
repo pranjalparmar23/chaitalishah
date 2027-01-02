@@ -64,7 +64,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="ritual" id="pillars">
+      <section className="ritual">
         <div className="wrap">
           <div>
             <b>The 15-minute daily ritual</b>
@@ -93,23 +93,40 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="pillrow" aria-label="The 7 pillars">
-            {site.pillars.map((p, i) => (
-              <span key={p}>
-                <b>{i + 1}</b>
-                {p}
-              </span>
-            ))}
-          </div>
           <ViewAll to="/about">Learn more about my journey</ViewAll>
+        </div>
+      </section>
+
+      <section className="sec pillsec" id="pillars">
+        <div className="wrap">
+          <SectionHead
+            badge="The framework"
+            plain
+            title="The 7 Pillars"
+            sub="Every activity Chaittali shares is built on seven pillars that cover the whole child. The 15-minute daily ritual moves through all seven across a 7-day plan, so nothing gets missed."
+          />
+          <ol className="pcols">
+            {site.pillars.map((p, i) => (
+              <li key={p} className="pcol">
+                <span className="pcol-cap">
+                  <b>{i + 1}</b>
+                </span>
+                <div className="pcol-body">
+                  <h3>{p}</h3>
+                  <p>{site.pillarNotes[i]}</p>
+                </div>
+                <span className="pcol-base" />
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <SectionHead
-            badge="Learn With Me"
-            icon="play"
+            badge="Learn with me"
+            plain
             title="The Pregnancy Series"
             sub="7 videos on how a mother’s habits shape her baby’s brain"
           />

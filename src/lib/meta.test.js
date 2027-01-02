@@ -8,7 +8,7 @@ const routes = allRoutes()
 describe('page titles, descriptions and addresses', () => {
   it('covers every page, series and video', () => {
     const videos = seriesList.reduce((n, s) => n + s.videos.length, 0)
-    expect(routes.length).toBe(5 + seriesList.length + videos)
+    expect(routes.length).toBe(7 + seriesList.length + videos)
     expect(new Set(routes).size).toBe(routes.length)
   })
 
