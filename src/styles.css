@@ -1420,7 +1420,19 @@ html[data-theme="dark"] .themebtn:hover{background:#3f4c26;color:#fff}
 .pcol-body p{margin:0;font-size:.95rem;line-height:1.55;color:var(--o800)}
 .pcol-base{height:24px;margin:0 -6px;border-radius:3px 3px 10px 10px;background:linear-gradient(180deg,var(--s200),var(--s300));border:1px solid var(--s300)}
 @media (max-width:959px){.pcol{flex-basis:calc((100% - var(--g)) / 2)}}
-@media (max-width:560px){.pcols{gap:30px}.pcol{flex-basis:100%}.pillsec{scroll-margin-top:84px}}
+@media (max-width:560px){
+  .pcols{gap:18px;margin-top:30px}
+  .pcol{flex-basis:100%}
+  .pillsec{scroll-margin-top:84px}
+  /* compact phone card: small photo on the left, title and text on the right */
+  .pcol-cap{height:12px;margin-top:8px}
+  .pcol-cap::before{top:-8px;height:8px}
+  .pcol-base{height:14px}
+  .pcol-body{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;align-items:start;text-align:left;padding:14px 14px 16px}
+  .pcol-photo{grid-row:1 / span 2;margin:0;border-radius:12px}
+  .pcol-body h3{margin:2px 0 4px;font-size:1.05rem}
+  .pcol-body p{font-size:.88rem;line-height:1.45}
+}
 
 /* ================= Contact form (Reviews page) ================= */
 .cform{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:clamp(24px,4vw,48px);border-radius:32px;background:var(--s100);border:1px solid var(--s200)}
@@ -1656,4 +1668,4 @@ html[data-theme="dark"] .brand-btn{margin-top:auto;align-self:flex-start}
 html[data-theme="dark"] .brand-art{position:absolute;inset:0;display:flex;align-items:flex-end;padding:22px 20px 26px;overflow:hidden;background:linear-gradient(160deg,var(--s200),var(--s300) 55%,var(--s400));color:var(--o800)}
 html[data-theme="dark"] .brand-art svg{position:absolute;opacity:.35;color:var(--o600)}
 html[data-theme="dark"] .brand-art span{position:relative;font:600 clamp(1.5rem,2.6vw,2rem)/1.15 var(--fd);color:var(--o900);max-width:12ch}
-html[data-theme="dark"] .bcrumb{display:inline-block;margin-bottom:14px;font-weight:800;font-size:.9rem;color:var(--o700);border-bottom:2px solid var(--s400);padding-bottom:2px}
+html[data-theme="dark"] .bcrumb{display:inline-block;margin-bottom:14px;font-weight:800;font-size:.9rem;color:#fafaeb;border-bottom:2px solid rgba(250,250,235,.55);padding-bottom:2px}
