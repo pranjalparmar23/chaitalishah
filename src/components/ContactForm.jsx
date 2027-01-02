@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Sprig from './Sprig.jsx'
 import { isValidEmail, parseContact, sendLead } from '../chatbot/email.js'
 import { Link } from 'react-router-dom'
-import { CONTACT_FORM_ENDPOINT, WHATSAPP_URL, WHATSAPP_NUMBER, BOOK_URL } from '../data/content.js'
+import { CONTACT_FORM_ENDPOINT, FORM_ACCESS, WHATSAPP_URL, WHATSAPP_NUMBER, BOOK_URL } from '../data/content.js'
 
 // Reasons for contact, grouped by who is writing. `kids: true` means the person is a parent or guardian, so the
 // child's age is asked; everyone else (expecting parents, schools, brands, events) is not asked for a child's age.
@@ -41,7 +41,7 @@ const REASON_GROUPS = [
 ]
 const ASKS_AGE = (reason) => REASON_GROUPS.some((g) => g.kids && g.items.includes(reason))
 
-const EMPTY = { name: '', phone: '', email: '', age: '', reason: '', consent: false, _honey: '' }
+const EMPTY = { name: '', phone: '', email: '', age: '', reason: '', consent: false, botcheck: '' }
 
 
 // The "Reason for contact" list. A custom list (not the browser's own select menu, whose position the operating
@@ -173,7 +173,7 @@ function check(v) {
   return e
 }
 
-// Reviews page: parents leave their details and the enquiry is emailed to Chaittali through FormSubmit.
+// Reviews page: parents leave their details and the enquiry is emailed to Chaittali through Web3Forms.
 export default function ContactForm() {
   const [v, setV] = useState(EMPTY)
   const [errors, setErrors] = useState({})
@@ -186,14 +186,14 @@ export default function ContactForm() {
     const e = check(v)
     setErrors(e)
     if (Object.keys(e).length) return
-    if (v._honey) return // a bot filled the hidden field: pretend success, send nothing
+    if (v.botcheck) return // a bot filled the hidden field: pretend success, send nothing
     setState({ kind: 'sending' })
     const phone = parseContact(v.phone).value
     const res = await sendLead(CONTACT_FORM_ENDPOINT, {
       source: 'Website contact form (Reviews page)',
-      _subject: 'New enquiry from chaittalishahh.com',
-      _template: 'table',
-      _captcha: 'false',
+      ...FORM_ACCESS,
+      subject: 'New enquiry from chaittalishahh.com',
+      from_name: 'chaittalishahh.com contact form',
       name: v.name.trim(),
       phone,
       email: v.email.trim(),
@@ -261,7 +261,7 @@ export default function ContactForm() {
                 <input id="cf-age" name="child_age" type="text" maxLength={40} placeholder="e.g. 8 months or 3 years" value={v.age} onChange={set('age')} aria-invalid={!!errors.age} aria-describedby={errors.age ? 'cf-age-e' : undefined} />
                 {errors.age && <span className="cf-err" id="cf-age-e">{errors.age}</span>}
               </div>
-              <input className="cf-honey" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" value={v._honey} onChange={set('_honey')} />
+              <input className="cf-honey" type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" value={v.botcheck} onChange={set('botcheck')} />
               <div className={`cf-consent${errors.consent ? ' bad' : ''}`}>
                 <label>
                   <input type="checkbox" checked={v.consent} onChange={set('consent')} aria-invalid={!!errors.consent} />

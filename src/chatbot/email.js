@@ -14,8 +14,9 @@ export function parseContact(value) {
   return null
 }
 
-// Works out what a form service's reply means. FormSubmit answers HTTP 200 even when it did NOT send the
-// message (for example "This form needs Activation"), so the body has to be read, not just the status.
+// Works out what a form service's reply means. Some form services answer HTTP 200 even when they did NOT send
+// the message (FormSubmit did, with "This form needs Activation"; Web3Forms answers { success: true|false }), so the body
+// has to be read, not just the status.
 // Returns { ok: true } or { ok: false, reason: 'activation' | 'rejected' }.
 export function interpretReply(status, bodyText) {
   let body = null
@@ -32,8 +33,8 @@ export function interpretReply(status, bodyText) {
 }
 
 // Posts a message to the configured form-service endpoint (Formspree style: JSON in, inbox out).
-// Resolves { ok, reason }. With no endpoint nothing is sent anywhere. FormSubmit often takes 20 seconds or
-// more to answer (measured: ~20 s) even though the message is delivered, so the default wait is 40 s. After
+// Resolves { ok, reason }. With no endpoint nothing is sent anywhere. The old service (FormSubmit) often took
+// 20 seconds or more to answer even though the message was delivered, so the default wait is still 40 s. After
 // `timeoutMs` it resolves { ok: false, reason: 'timeout' } (the message may still arrive: the request is not
 // cancelled), which callers must not present as a plain failure.
 // `keepalive` lets a send finish while the page is closing.
